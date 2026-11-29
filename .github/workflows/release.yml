@@ -17,10 +17,14 @@ jobs:
           repository: wh1laye/Kryonux
           path: kryonux
           persist-credentials: false
+      - name: Move Kryonux out of the recipe tree
+        run: |
+          mv "$GITHUB_WORKSPACE/kryonux" "$RUNNER_TEMP/kryonux"
+          echo "KRYONUX_DIR=$RUNNER_TEMP/kryonux" >> "$GITHUB_ENV"
       - name: Build kpkg
-        run: make -C kryonux/kpkg
+        run: make -C "$KRYONUX_DIR"/kpkg
       - name: Check every recipe, a missing SHA256 blocks the release
-        run: KRYONUX_DIR="$PWD/kryonux" KPKG="$PWD/kryonux/kpkg/kpkg" bash tools/test-recipes.sh
+        run: KPKG="$KRYONUX_DIR/kpkg/kpkg" bash tools/test-recipes.sh
   publish:
     needs: check
     runs-on: ubuntu-latest

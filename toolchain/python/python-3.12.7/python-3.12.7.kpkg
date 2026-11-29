@@ -6,4 +6,10 @@ SRC_URI="https://www.python.org/ftp/python/3.12.7/Python-3.12.7.tar.xz"
 SHA256="24887b92e2afd4a2ac602419ad4b596372f67ac9b077190f459aba390faf5550"
 DEPEND="system/zlib system/bzip2 system/xz-utils system/openssl"
 RDEPEND="system/zlib system/bzip2 system/xz-utils system/openssl"
-BUILD_FLAGS="--enable-shared --with-ensurepip=install"
+BUILD_FLAGS="--enable-shared --without-ensurepip"
+
+install() {
+  unset MAKEFLAGS
+  make -j1 DESTDIR="$DESTDIR" install
+  ln -sf python3 "$DESTDIR/usr/bin/python"
+}

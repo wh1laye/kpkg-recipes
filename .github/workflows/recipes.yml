@@ -12,9 +12,13 @@ jobs:
         with:
           repository: wh1laye/Kryonux
           path: kryonux
+      - name: Move Kryonux out of the recipe tree
+        run: |
+          mv "$GITHUB_WORKSPACE/kryonux" "$RUNNER_TEMP/kryonux"
+          echo "KRYONUX_DIR=$RUNNER_TEMP/kryonux" >> "$GITHUB_ENV"
       - name: Test kpkg
-        run: sudo env "PATH=$PATH" bash kryonux/tools/test-kpkg.sh kryonux/kpkg
+        run: sudo env "PATH=$PATH" bash "$KRYONUX_DIR"/tools/test-kpkg.sh "$KRYONUX_DIR"/kpkg
       - name: Build kpkg
-        run: make -C kryonux/kpkg
+        run: make -C "$KRYONUX_DIR"/kpkg
       - name: Check recipes
-        run: KRYONUX_DIR="$PWD/kryonux" KPKG="$PWD/kryonux/kpkg/kpkg" bash tools/test-recipes.sh
+        run: KPKG="$KRYONUX_DIR/kpkg/kpkg" bash tools/test-recipes.sh

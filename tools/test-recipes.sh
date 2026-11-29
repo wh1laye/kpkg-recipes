@@ -4,6 +4,17 @@ set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$(dirname "$HERE")
 KPKG=${KPKG:-kpkg}
+KDIR=""
+if [ -n "${KRYONUX_DIR:-}" ] && [ -d "$KRYONUX_DIR" ]; then
+  KDIR=$(cd "$KRYONUX_DIR" && pwd)
+  case $KDIR/ in "$REPO"/*) ;; *) KDIR="" ;; esac
+fi
+CHECK_ROOT=$REPO
+if [ -n "$KDIR" ]; then
+  CHECK_ROOT=$(mktemp -d)
+  trap 'rm -rf "$CHECK_ROOT"' EXIT
+  (cd "$REPO" && tar cf - --exclude=./.git --exclude=".${KDIR#"$REPO"}" .) | tar xf - -C "$CHECK_ROOT"
+fi
 CATS="system fs network toolchain build tools libs boot init admin"
 
 command -v "$KPKG" >/dev/null 2>&1 || [ -x "$KPKG" ] || { echo "kpkg is not available, set KPKG=/path/to/kpkg" >&2; exit 1; }
@@ -39,10 +50,10 @@ while IFS= read -r f; do
       *) err "$rel" "dependency $d must be category/name" ;;
     esac
   done
-done < <(find "$REPO" -name '*.kpkg' -not -path '*/.git/*' -not -path "$REPO/kryonux/*" | sort)
+done < <(find "$REPO" -name '*.kpkg' -not -path '*/.git/*' -not -path "$REPO/kryonux/*" ${KDIR:+-not -path "$KDIR/*"} | sort)
 
 if [ -e "$REPO/.gitmodules" ]; then err ".gitmodules" "a leftover from the old repository, remove it"; fi
-for old in $(grep -rIil -E 'cloud(pkg|os)' "$REPO" --exclude-dir=.git --exclude-dir=kryonux --exclude=CHANGELOG.md --exclude=test-recipes.sh 2>/dev/null || true); do err "${old#"$REPO"/}" "contains an old CloudPkg or CloudOS name, remove the file or rename it"; done
+for old in $(grep -rIil -E 'cloud(pkg|os)' "$REPO" --exclude-dir=.git --exclude-dir=kryonux ${KDIR:+--exclude-dir="$(basename "$KDIR")"} --exclude=CHANGELOG.md --exclude=test-recipes.sh 2>/dev/null || true); do err "${old#"$REPO"/}" "contains an old CloudPkg or CloudOS name, remove the file or rename it"; done
 for wf in "$REPO"/.github/workflows/*.yml; do
   [ -f "$wf" ] || continue
   case $(basename "$wf") in recipes.yml|fill-checksums.yml|release.yml) ;; *) err "${wf#"$REPO"/}" "unknown workflow, only recipes.yml, fill-checksums.yml and release.yml belong here" ;; esac
@@ -56,7 +67,7 @@ if [ -n "${KRYONUX_DIR:-}" ] && [ -f "$KRYONUX_DIR/tools/stage3/kryonux-packages
 fi
 
 if [ -n "${KRYONUX_DIR:-}" ] || command -v "$KPKG" >/dev/null 2>&1 || [ -x "$KPKG" ]; then
-  if tree_out=$("$KPKG" check "$REPO" 2>&1); then :; else
+  if tree_out=$("$KPKG" check "$CHECK_ROOT" 2>&1); then :; else
     bad=$(printf '%s\n' "$tree_out" | grep '^kpkg: /\|unknown category\|has no recipe\|SHA256' || true)
     while IFS= read -r l; do
       [ -n "$l" ] || continue

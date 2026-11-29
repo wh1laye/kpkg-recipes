@@ -12,13 +12,17 @@ jobs:
         with:
           repository: wh1laye/Kryonux
           path: kryonux
+      - name: Move Kryonux out of the recipe tree
+        run: |
+          mv "$GITHUB_WORKSPACE/kryonux" "$RUNNER_TEMP/kryonux"
+          echo "KRYONUX_DIR=$RUNNER_TEMP/kryonux" >> "$GITHUB_ENV"
       - name: Build kpkg
-        run: make -C kryonux/kpkg
+        run: make -C "$KRYONUX_DIR"/kpkg
       - name: Download sources and write SHA256
         run: |
-          files=$(grep -L '^SHA256=' $(find . -name '*.kpkg' -not -path './kryonux/*' | sort) || true)
+          files=$(grep -L '^SHA256=' $(find . -name '*.kpkg' | sort) || true)
           [ -n "$files" ] || { echo "every recipe already has a checksum"; exit 0; }
-          ./kryonux/kpkg/kpkg checksum $files || { echo "::error::some sources could not be downloaded or checked, no checksums are committed"; exit 1; }
+          "$KRYONUX_DIR/kpkg/kpkg" checksum $files || { echo "::error::some sources could not be downloaded or checked, no checksums are committed"; exit 1; }
           still=$(grep -L '^SHA256="[0-9a-fA-F]\{64\}' $files || true)
           [ -z "$still" ] || { echo "::error::no checksum was written for: $still"; exit 1; }
       - name: Commit
