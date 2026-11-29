@@ -17,6 +17,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 - `test-recipes.sh` runs `kpkg check` on the whole tree
 
 #### Fixed
+- `system/zlib-1.3.1` is fetched from the official GitHub release instead of `zlib.net/fossils`, which ended in a SHA256 mismatch
 - `libs/popt` downloaded over plain `http://`
 
 ### 🍳 Recipes
