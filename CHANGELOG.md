@@ -6,6 +6,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ### 🍳 Recipes
 #### Changed
+- `libs/popt/popt-1.19` downloads from `ftp.osuosl.org`, because the SSL certificate of `ftp.rpm.org` is broken
 - `release` runs `tools/check-sources.sh` before signing and publishing: every source URL must be reachable and match the SHA256 of its recipe, otherwise the release fails
 - `release`, `recipes` and `fill-checksums` clone Kryonux into `$RUNNER_TEMP/kryonux` and pass it as `KRYONUX_DIR`, so `kpkg check` no longer reports `unknown category kryonux`; `tools/test-recipes.sh` checks a copy of the tree without `KRYONUX_DIR` when that directory is inside the tree
 - `toolchain/python/python-3.12.7` builds without `ensurepip` and installs with a single job (`make -j1`), and links `python` to `python3`
