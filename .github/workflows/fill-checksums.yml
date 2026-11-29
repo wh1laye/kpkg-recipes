@@ -18,9 +18,10 @@ jobs:
         run: |
           files=$(grep -L '^SHA256=' $(find . -name '*.kpkg' -not -path './kryonux/*' | sort) || true)
           [ -n "$files" ] || { echo "every recipe already has a checksum"; exit 0; }
-          ./kryonux/kpkg/kpkg checksum $files || echo "::warning::some sources could not be downloaded, see the log"
+          ./kryonux/kpkg/kpkg checksum $files || { echo "::error::some sources could not be downloaded or checked, no checksums are committed"; exit 1; }
+          still=$(grep -L '^SHA256="[0-9a-fA-F]\{64\}' $files || true)
+          [ -z "$still" ] || { echo "::error::no checksum was written for: $still"; exit 1; }
       - name: Commit
-        if: always()
         run: |
           git config user.name "The Kryonux Project"
           git config user.email "actions@users.noreply.github.com"

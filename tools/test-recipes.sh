@@ -9,7 +9,6 @@ CATS="system fs network toolchain build tools libs boot init admin"
 command -v "$KPKG" >/dev/null 2>&1 || [ -x "$KPKG" ] || { echo "kpkg is not available, set KPKG=/path/to/kpkg" >&2; exit 1; }
 
 fail=0
-pending=0
 total=0
 err() { printf 'FAIL  %s: %s\n' "$1" "$2"; fail=$((fail+1)); }
 
@@ -29,11 +28,10 @@ while IFS= read -r f; do
   if grep -qE '^(KEYWORDS|CATEGORY|EAPI|inherit)\b|^src_|^pkg_' "$f"; then err "$rel" "Gentoo style keys or function names are not allowed"; fi
   out=$("$KPKG" lint "$f" 2>&1) && rc=0 || rc=$?
   if [ "$rc" != 0 ]; then
-    if [ "$(printf '%s\n' "$out" | grep -vc 'SHA256 is missing')" = 0 ]; then
-      pending=$((pending+1))
-    else
-      err "$rel" "$(printf '%s' "$out" | grep -v 'SHA256 is missing' | head -3 | tr '\n' ' ')"
-    fi
+    err "$rel" "$(printf '%s' "$out" | head -3 | tr '\n' ' ')"
+  fi
+  if [ "$rc" = 0 ] && grep -q '^SRC_URI=' "$f" && ! grep -qE '^SHA256="?[0-9a-fA-F]{64}' "$f"; then
+    err "$rel" "SHA256 is missing or empty, a recipe without a checksum is never released"
   fi
   for d in $(sed -n 's/^\(DEPEND\|RDEPEND\)="\(.*\)"/\2/p' "$f"); do
     case $d in
@@ -59,7 +57,11 @@ fi
 
 if [ -n "${KRYONUX_DIR:-}" ] || command -v "$KPKG" >/dev/null 2>&1 || [ -x "$KPKG" ]; then
   if tree_out=$("$KPKG" check "$REPO" 2>&1); then :; else
-    printf '%s\n' "$tree_out" | grep -v 'SHA256 is missing' | grep '^kpkg: /\|unknown category\|has no recipe' | while IFS= read -r l; do printf 'FAIL  tree: %s\n' "$l"; done
+    bad=$(printf '%s\n' "$tree_out" | grep '^kpkg: /\|unknown category\|has no recipe\|SHA256' || true)
+    while IFS= read -r l; do
+      [ -n "$l" ] || continue
+      err "tree" "$l"
+    done <<< "$bad"
   fi
 fi
 if [ -f "$REPO/tools/fastfetch/fastfetch-2.70.0/files/config.jsonc" ] && [ -n "${KRYONUX_DIR:-}" ] && ! cmp -s "$REPO/tools/fastfetch/fastfetch-2.70.0/files/config.jsonc" "$KRYONUX_DIR/tools/stage3/fastfetch.jsonc"; then err "tools/fastfetch" "files/config.jsonc differs from tools/stage3/fastfetch.jsonc"; fi
@@ -69,5 +71,5 @@ if [ -f "$REPO/README.md" ]; then
   [ "${shown:-}" = "$total" ] || err "README.md" "recipe count is ${shown:-missing}, the tree has $total"
 fi
 
-printf '\nrecipes: %d checked, %d waiting for a checksum, %d failed\n' "$total" "$pending" "$fail"
+printf '\nrecipes: %d checked, %d failed\n' "$total" "$fail"
 [ "$fail" = 0 ] || exit 1

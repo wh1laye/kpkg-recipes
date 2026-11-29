@@ -6,6 +6,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ### 🍳 Recipes
 #### Changed
+- `tools/test-recipes.sh` fails on a missing or empty SHA256 and on tree check errors instead of counting recipes as waiting; `fill-checksums` fails when a source cannot be downloaded and commits nothing then; `release` signs and publishes the tree only after the `check` job has run `tools/test-recipes.sh` successfully
 - The README shows only the number of recipes instead of listing them, and `test-recipes.sh` checks that the number is correct
 - `release.yml` uses a pinned `actions/checkout`, checks the signing key, signs with or without a password and verifies the signature against `kpkg-recipes.pub` before publishing
 
