@@ -6,6 +6,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ### 🍳 Recipes
 #### Changed
+- `release` runs `tools/check-sources.sh` before signing and publishing: every source URL must be reachable and match the SHA256 of its recipe, otherwise the release fails
 - `release`, `recipes` and `fill-checksums` clone Kryonux into `$RUNNER_TEMP/kryonux` and pass it as `KRYONUX_DIR`, so `kpkg check` no longer reports `unknown category kryonux`; `tools/test-recipes.sh` checks a copy of the tree without `KRYONUX_DIR` when that directory is inside the tree
 - `toolchain/python/python-3.12.7` builds without `ensurepip` and installs with a single job (`make -j1`), and links `python` to `python3`
 - `tools/test-recipes.sh` fails on a missing or empty SHA256 and on tree check errors instead of counting recipes as waiting; `fill-checksums` fails when a source cannot be downloaded and commits nothing then; `release` signs and publishes the tree only after the `check` job has run `tools/test-recipes.sh` successfully

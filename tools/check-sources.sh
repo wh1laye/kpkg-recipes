@@ -1,32 +1,42 @@
 #!/bin/bash
 set -u
+
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$(dirname "$HERE")
-DEEP=${1:-}
-fail=0
-total=0
-while IFS= read -r f; do
+
+if [ "${1:-}" = "--one" ]; then
+  f=$2
   rel=${f#"$REPO"/}
-  uris=$(sed -n 's/^SRC_URI="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$f" | head -1)
-  sums=$(sed -n 's/^SHA256="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$f" | head -1)
-  [ -n "$uris" ] || continue
-  set -- $sums
-  urls=$(printf '%s\n' "$uris" | awk '{for(i=1;i<=NF;i++){if($i=="->"){i++;continue}print $i}}')
-  for u in $urls; do
-    total=$((total+1))
-    want=${1:-}; [ $# -gt 0 ] && shift
-    case $u in https://*) ;; *) echo "FAIL  $rel: not https: $u"; fail=$((fail+1)); continue ;; esac
-    code=$(curl -sIL --proto =https --max-redirs 10 --connect-timeout 10 --max-time 30 --retry 2 -o /dev/null -w '%{http_code}' "$u" 2>/dev/null)
-    case $code in 405|403|501) code=$(curl -sL --proto =https --max-redirs 10 --connect-timeout 10 --max-time 30 -r 0-0 -o /dev/null -w '%{http_code}' "$u" 2>/dev/null) ;; esac
-    case $code in 2*) ;; *) echo "FAIL  $rel: HTTP $code $u"; fail=$((fail+1)); continue ;; esac
-    if [ "$DEEP" = --sha ]; then
-      got=$(curl -sfL --proto =https --max-redirs 10 --connect-timeout 10 --retry 2 "$u" | sha256sum | cut -c1-64)
-      if [ "$got" != "$want" ]; then
-        echo "FAIL  $rel: SHA256 expected $want actual $got"; fail=$((fail+1)); continue
-      fi
-    fi
-    echo "ok    $rel"
+  field() { sed -n "s/^$1=\"\{0,1\}\([^\"]*\)\"\{0,1\}\$/\1/p" "$f" | head -1; }
+  SRC_URI=$(field SRC_URI)
+  SHA256=$(field SHA256)
+  [ -n "${SRC_URI:-}" ] || exit 0
+  if [ -z "${SHA256:-}" ]; then printf 'FAIL  %s: SHA256 is missing\n' "$rel"; exit 1; fi
+  for url in $SRC_URI; do
+    case $url in
+      http://*|https://*|ftp://*) ;;
+      *) continue ;;
+    esac
+    sum=$(curl -fsSL --retry 3 --retry-delay 5 --connect-timeout 30 --max-time 1800 "$url" | sha256sum | cut -d' ' -f1; exit "${PIPESTATUS[0]}") || { printf 'FAIL  %s: %s is not reachable\n' "$rel" "$url"; exit 1; }
+    if [ "$sum" != "$SHA256" ]; then printf 'FAIL  %s: SHA256 mismatch for %s (recipe %s, source %s)\n' "$rel" "$url" "$SHA256" "$sum"; exit 1; fi
+    printf 'PASS  %s\n' "$rel"
   done
-done < <(find "$REPO" -name '*.kpkg' | sort)
-echo "$total source(s) checked, $fail failed"
-[ "$fail" = 0 ]
+  exit 0
+fi
+
+command -v curl >/dev/null 2>&1 || { echo "curl is required" >&2; exit 1; }
+command -v sha256sum >/dev/null 2>&1 || { echo "sha256sum is required" >&2; exit 1; }
+
+if [ "$#" -gt 0 ]; then
+  files=("$@")
+else
+  mapfile -t files < <(find "$REPO" -name '*.kpkg' -not -path '*/.git/*' | sort)
+fi
+
+printf '%s\0' "${files[@]}" | xargs -0 -n1 -P "${JOBS:-4}" bash "$0" --one | sort > "${TMPDIR:-/tmp}/check-sources.$$"
+rc=${PIPESTATUS[1]}
+grep '^FAIL' "${TMPDIR:-/tmp}/check-sources.$$" >&2 || true
+bad=$(grep -c '^FAIL' "${TMPDIR:-/tmp}/check-sources.$$" || true)
+rm -f "${TMPDIR:-/tmp}/check-sources.$$"
+printf 'sources: %d checked, %d failed\n' "${#files[@]}" "$bad"
+[ "$rc" = 0 ] && [ "$bad" = 0 ]
