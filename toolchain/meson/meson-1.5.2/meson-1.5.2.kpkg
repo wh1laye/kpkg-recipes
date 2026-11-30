@@ -12,9 +12,14 @@ configure() {
 }
 
 build() {
-  python3 setup.py build
+  true
 }
 
 install() {
-  python3 setup.py install --root="$DESTDIR" --prefix=/usr --optimize=1 --skip-build
+  site="$(python3 -c 'import sysconfig; print(sysconfig.get_path("purelib", vars={"base": "/usr", "platbase": "/usr"}))')"
+  install -d "$DESTDIR$site" "$DESTDIR/usr/bin"
+  cp -r mesonbuild "$DESTDIR$site/mesonbuild"
+  printf '%s\n' '#!/usr/bin/python3' 'import sys' 'from mesonbuild.mesonmain import main' 'sys.exit(main())' > "$DESTDIR/usr/bin/meson"
+  chmod 755 "$DESTDIR/usr/bin/meson"
+  python3 -m compileall -q -d "$site/mesonbuild" "$DESTDIR$site/mesonbuild"
 }

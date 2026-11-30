@@ -6,4 +6,4 @@ SRC_URI="https://mirrors.edge.kernel.org/pub/linux/utils/kernel/kmod/kmod-33.tar
 SHA256="dc768b3155172091f56dc69430b5481f2d76ecd9ccb54ead8c2540dbcf5ea9bc"
 DEPEND="system/zlib system/xz-utils"
 RDEPEND="system/zlib system/xz-utils"
-BUILD_FLAGS="--sysconfdir=/etc --with-zlib --with-xz --without-openssl"
+BUILD_FLAGS="--sysconfdir=/etc --with-zlib --with-xz --without-zstd --without-openssl --disable-manpages --disable-gtk-doc --disable-static"

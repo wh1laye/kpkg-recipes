@@ -5,6 +5,21 @@ All notable changes to the Kryonux recipe tree are recorded here.
 ## [v0.0.1] - 2026-11-25
 
 ### 🍳 Recipes
+#### Fixed
+- `system/util-linux` configures with `--disable-liblastlog2`, `--disable-lastlog2` and `--disable-pam-lastlog2`, because stage 3 has no `sqlite3` and `configure` stopped with `liblastlog2 selected, but required sqlite3 library not available`; it also pins `--without-udev` (no cycle with `eudev`), `--without-selinux`, `--without-audit`, `--without-libmagic`, `--without-cap-ng`, `--without-smack`, `--without-readline`, `--disable-asciidoc`, `--disable-poman`, `--disable-nls` and `--disable-makeinstall-chown` / `--disable-makeinstall-setuid`, so the staged image has no root owners or setuid bits
+- `system/shadow` builds with `--without-libpam`, `--without-selinux`, `--without-audit`, `--without-acl`, `--without-attr`, `--without-tcb`, `--without-nscd`, `--without-sssd`, `--disable-man` and `--disable-nls`
+- `system/coreutils` passes `BUILD_FLAGS` to `configure` and pins `--without-openssl`, `--without-libgmp`, `--disable-libcap` and `--disable-nls`, so it never links libraries that are missing from `RDEPEND`
+- `system/eudev` depends on `toolchain/pkgconf` for `libkmod` and builds with `--disable-selinux`, `--disable-introspection` and `--disable-gtk-doc`
+- `system/file` builds with only `zlib` (`--disable-bzlib`, `--disable-xzlib`, `--disable-zstdlib`, `--disable-lzlib`, `--disable-libseccomp`)
+- `system/kmod` builds with `--without-zstd`, `--disable-manpages` and `--disable-gtk-doc`
+- `system/lvm2` builds `device-mapper` without `readline`, `nls`, `dbus`, `systemd` journal and udev background jobs
+- `system/psmisc` builds with `--disable-selinux`, `--disable-apparmor` and `--disable-nls`
+- `system/bash` builds with `--disable-nls`
+- `fs/btrfs-progs` builds with `--disable-convert`, `--disable-libudev`, `--disable-zstd` and `--disable-lzo`
+- `libs/json-c` depends on `toolchain/cmake` and builds with `-DDISABLE_WERROR=ON`
+- `toolchain/meson` installs without `setuptools`, which `toolchain/python` does not ship (`--without-ensurepip`): it copies `mesonbuild` into `site-packages` and writes `/usr/bin/meson`
+
+### 🍳 Recipes
 #### Changed
 - `libs/popt/popt-1.19` downloads from `ftp.osuosl.org`, because the SSL certificate of `ftp.rpm.org` is broken
 - `release` runs `tools/check-sources.sh` before signing and publishing: every source URL must be reachable and match the SHA256 of its recipe, otherwise the release fails

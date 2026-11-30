@@ -8,7 +8,7 @@ DEPEND="toolchain/pkgconf system/util-linux"
 RDEPEND="system/util-linux"
 
 configure() {
-  ./configure --prefix=/usr --disable-selinux --enable-pkgconfig --disable-udev_sync
+  ./configure --prefix=/usr --disable-selinux --disable-readline --disable-nls --enable-pkgconfig --disable-udev_sync --disable-udev-systemd-background-jobs --disable-notify-dbus --disable-dbus-service --disable-systemd-journal
 }
 
 build() {
