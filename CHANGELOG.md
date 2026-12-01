@@ -6,6 +6,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ### 🍳 Recipes
 #### Fixed
+- `system/util-linux` pins `--bindir=/usr/bin`, `--sbindir=/usr/sbin` and `--libdir=/usr/lib`: its configure defaults to `/bin`, `/sbin` and `/lib`, so the staged image held real `bin`, `sbin` and `lib` directories that cannot be copied over the usr-merged symlinks of the root filesystem and the install stopped after `make install`
 - `system/util-linux` configures with `--disable-liblastlog2`, `--disable-lastlog2` and `--disable-pam-lastlog2`, because stage 3 has no `sqlite3` and `configure` stopped with `liblastlog2 selected, but required sqlite3 library not available`; it also pins `--without-udev` (no cycle with `eudev`), `--without-selinux`, `--without-audit`, `--without-libmagic`, `--without-cap-ng`, `--without-smack`, `--without-readline`, `--disable-asciidoc`, `--disable-poman`, `--disable-nls` and `--disable-makeinstall-chown` / `--disable-makeinstall-setuid`, so the staged image has no root owners or setuid bits
 - `system/shadow` builds with `--without-libpam`, `--without-selinux`, `--without-audit`, `--without-acl`, `--without-attr`, `--without-tcb`, `--without-nscd`, `--without-sssd`, `--disable-man` and `--disable-nls`
 - `system/coreutils` passes `BUILD_FLAGS` to `configure` and pins `--without-openssl`, `--without-libgmp`, `--disable-libcap` and `--disable-nls`, so it never links libraries that are missing from `RDEPEND`
