@@ -6,6 +6,7 @@ SRC_URI="https://github.com/Duncaen/OpenDoas/releases/download/v6.8.2/opendoas-6
 SHA256="28dca29adec5f4336465812d9e2243f599e62a78903de71c24f0cd6fe667edac"
 DEPEND="toolchain/bison"
 RDEPEND="system/glibc"
+ROOT_INSTALL="1"
 
 configure() {
   ./configure --prefix=/usr --sysconfdir=/etc --without-pam --with-timestamp

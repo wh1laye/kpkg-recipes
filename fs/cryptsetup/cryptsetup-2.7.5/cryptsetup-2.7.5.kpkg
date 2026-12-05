@@ -7,3 +7,8 @@ SHA256="d2be4395b8f503b0ebf4b2d81db90c35a97050a358ee21fe62a0dfb66e5d5522"
 DEPEND="libs/json-c libs/popt system/lvm2 system/openssl system/util-linux toolchain/pkgconf"
 RDEPEND="libs/json-c libs/popt system/lvm2 system/openssl system/util-linux"
 BUILD_FLAGS="--disable-ssh-token --disable-asciidoc --with-crypto_backend=openssl --disable-static"
+
+configure() {
+  export PKG_CONFIG_PATH=/usr/lib/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/share/pkgconfig
+  ./configure --prefix=/usr ${BUILD_FLAGS}
+}

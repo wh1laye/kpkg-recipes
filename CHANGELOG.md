@@ -6,6 +6,14 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ### 🍳 Recipes
 #### Fixed
+- `system/lvm2` installs with `-j1` (parallel install raced on `dmsetup.o`)
+- `system/shadow` installs as root and merges `/bin`, `/sbin`, `/lib` into `/usr` so the merged-usr root is not overwritten
+- `admin/doas` installs as root so its owner change succeeds
+- `init/openrc` drops the `termcap` option that Meson 0.54 no longer knows
+- `tools/nano` downloads from `ftpmirror.gnu.org` (the upstream host timed out)
+- `libs/json-c` installs into `/usr/lib` so `pkg-config` finds it, and `fs/cryptsetup` searches the standard pkg-config directories
+- `network/iputils` depends on `libs/libcap` and the Meson toolchain
+- `system/readline` links its shared libraries against `ncursesw`, and `network/nftables` depends on `system/ncurses`, so the readline link check passes
 - `tools/check-sources.sh` retries on any connection error and falls back to official mirrors (`cdn.kernel.org`, `ftp.gnu.org`) when the primary host times out; the SHA256 of the downloaded file must still match the recipe
 - `system/util-linux` installs as root so the `wall` and `mount` ownership hooks no longer fail as the build user
 - `system/ncurses` installs `libncurses.so` linker scripts for the wide-character build so `system/bash` links with `-lncurses`

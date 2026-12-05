@@ -7,3 +7,11 @@ SHA256="3feb7171f16a84ee82ca18a36d7b9be109a52c04f492a053331d7d1095007c35"
 DEPEND="system/ncurses"
 RDEPEND="system/ncurses"
 BUILD_FLAGS="--with-curses --disable-static"
+
+build() {
+  make SHLIB_LIBS="-lncursesw" -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make SHLIB_LIBS="-lncursesw" DESTDIR="$DESTDIR" install
+}

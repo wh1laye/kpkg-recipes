@@ -16,5 +16,5 @@ build() {
 }
 
 install() {
-  make DESTDIR="$DESTDIR" install_device-mapper
+  make -j1 DESTDIR="$DESTDIR" install_device-mapper
 }
