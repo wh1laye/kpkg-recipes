@@ -6,6 +6,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ### 🍳 Recipes
 #### Fixed
+- `network/iputils` skips the HTML manual pages (`-DBUILD_HTML_MANS=false`) so Meson no longer needs `xsltproc`
 - `system/lvm2` installs with `-j1` (parallel install raced on `dmsetup.o`)
 - `system/shadow` installs as root and merges `/bin`, `/sbin`, `/lib` into `/usr` so the merged-usr root is not overwritten
 - `admin/doas` installs as root so its owner change succeeds
