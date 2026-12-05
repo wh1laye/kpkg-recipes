@@ -3,6 +3,7 @@ VERSION=1.1.6
 DESCRIPTION="Multitouch protocol translation library"
 LICENSE="MIT"
 SRC_URI="https://bitmath.org/code/mtdev/mtdev-1.1.6.tar.bz2"
+SHA256="15d7b28da8ac71d8bc8c9287c2045fd174267bc740bec10cfda332dc1204e0e0"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf"
 RDEPEND="system/glibc"
 BUILD_FLAGS="--disable-static"
