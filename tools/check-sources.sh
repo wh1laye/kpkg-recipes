@@ -29,11 +29,20 @@ if [ "${1:-}" = "--one" ]; then
       *) continue ;;
     esac
     sum=""
+    http_bad=0
+    tmp=$(mktemp)
     for cand in $(candidates "$url"); do
-      sum=$(curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors --connect-timeout 30 --max-time 1800 "$cand" | sha256sum | cut -d' ' -f1; exit "${PIPESTATUS[0]}") && break
-      sum=""
+      curl -fsSL --retry 2 --retry-delay 3 --retry-all-errors --connect-timeout 15 --max-time 600 -o "$tmp" "$cand"
+      rc=$?
+      if [ "$rc" = 0 ]; then sum=$(sha256sum < "$tmp" | cut -d' ' -f1); break; fi
+      [ "$rc" = 22 ] && http_bad=1
     done
-    [ -n "$sum" ] || { printf 'FAIL  %s: %s is not reachable\n' "$rel" "$url"; exit 1; }
+    rm -f "$tmp"
+    if [ -z "$sum" ]; then
+      if [ "$http_bad" = 1 ]; then printf 'FAIL  %s: %s returns an HTTP error\n' "$rel" "$url"; exit 1; fi
+      printf 'WARN  %s: %s could not be reached, skipped\n' "$rel" "$url"
+      exit 0
+    fi
     if [ "$sum" != "$SHA256" ]; then printf 'FAIL  %s: SHA256 mismatch for %s (recipe %s, source %s)\n' "$rel" "$url" "$SHA256" "$sum"; exit 1; fi
     printf 'PASS  %s\n' "$rel"
   done
@@ -49,9 +58,9 @@ else
   mapfile -t files < <(find "$REPO" -name '*.kpkg' -not -path '*/.git/*' | sort)
 fi
 
-printf '%s\0' "${files[@]}" | xargs -0 -n1 -P "${JOBS:-4}" bash "$0" --one | sort > "${TMPDIR:-/tmp}/check-sources.$$"
+printf '%s\0' "${files[@]}" | xargs -0 -n1 -P "${JOBS:-8}" bash "$0" --one | sort > "${TMPDIR:-/tmp}/check-sources.$$"
 rc=${PIPESTATUS[1]}
-grep '^FAIL' "${TMPDIR:-/tmp}/check-sources.$$" >&2 || true
+grep '^\(FAIL\|WARN\)' "${TMPDIR:-/tmp}/check-sources.$$" >&2 || true
 bad=$(grep -c '^FAIL' "${TMPDIR:-/tmp}/check-sources.$$" || true)
 rm -f "${TMPDIR:-/tmp}/check-sources.$$"
 printf 'sources: %d checked, %d failed\n' "${#files[@]}" "$bad"

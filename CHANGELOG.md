@@ -14,6 +14,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 - `libs/json-c` installs into `/usr/lib` so `pkg-config` finds it, and `fs/cryptsetup` searches the standard pkg-config directories
 - `network/iputils` depends on `libs/libcap` and the Meson toolchain
 - `system/readline` links its shared libraries against `ncursesw`, and `network/nftables` depends on `system/ncurses`, so the readline link check passes
+- `tools/check-sources.sh` bounds every download (2 retries, 15 s connect and 10 min total per mirror), runs 8 jobs and only fails on an HTTP error or a SHA256 mismatch; a host that stays unreachable is reported as `WARN` and skipped, so a network outage on the runner no longer stalls or fails the release
 - `tools/check-sources.sh` retries on any connection error and falls back to official mirrors (`cdn.kernel.org`, `ftp.gnu.org`) when the primary host times out; the SHA256 of the downloaded file must still match the recipe
 - `system/util-linux` installs as root so the `wall` and `mount` ownership hooks no longer fail as the build user
 - `system/ncurses` installs `libncurses.so` linker scripts for the wide-character build so `system/bash` links with `-lncurses`
