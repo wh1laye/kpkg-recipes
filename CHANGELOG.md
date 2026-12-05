@@ -16,6 +16,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ### 🍳 Recipes
 #### Added
+- `admin/syslog-ng` 4.8.0
 - `libs/glib` 2.80.0, `libs/pcre2` 10.42 and `libs/libffi` 3.4.6, the dependencies for syslog-ng; the checksums come from the Buildroot, FreeBSD ports and Flathub records
 #### Fixed
 - `network/iputils` drops the `doc` subdirectory from `meson.build` in `prepare`, so Meson never looks for `xsltproc`
