@@ -3,6 +3,7 @@ VERSION=2.52.0
 DESCRIPTION="Accessibility bus and ATK library"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://download.gnome.org/sources/at-spi2-core/2.52/at-spi2-core-2.52.0.tar.xz"
+SHA256="0ac3fc8320c8d01fa147c272ba7fa03806389c6b03d3c406d0823e30e35ff5ab"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/glib system/dbus"
 RDEPEND="libs/glib system/dbus system/glibc"
 BUILD_FLAGS="-Dintrospection=disabled -Dx11=disabled -Ddocs=false"

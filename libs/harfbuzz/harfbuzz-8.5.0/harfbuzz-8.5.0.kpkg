@@ -3,6 +3,7 @@ VERSION=8.5.0
 DESCRIPTION="Text shaping engine"
 LICENSE="MIT"
 SRC_URI="https://github.com/harfbuzz/harfbuzz/releases/download/8.5.0/harfbuzz-8.5.0.tar.xz"
+SHA256="77e4f7f98f3d86bf8788b53e6832fb96279956e1c3961988ea3d4b7ca41ddc27"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/freetype libs/glib"
 RDEPEND="libs/freetype libs/glib system/glibc"
 BUILD_FLAGS="-Dtests=disabled -Ddocs=disabled -Dglib=enabled -Dfreetype=enabled -Dicu=disabled -Dgobject=disabled -Dcairo=disabled -Dintrospection=disabled -Dbenchmark=disabled"

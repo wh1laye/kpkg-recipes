@@ -3,6 +3,7 @@ VERSION=1.17.0
 DESCRIPTION="XML descriptions of the X protocol"
 LICENSE="MIT"
 SRC_URI="https://xorg.freedesktop.org/archive/individual/proto/xcb-proto-1.17.0.tar.xz"
+SHA256="2c1bacd2110f4799f74de6ebb714b94cf6f80fb112316b1219480fd22562148c"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf toolchain/python"
 RDEPEND="system/glibc"
 

@@ -3,6 +3,7 @@ VERSION=46.0
 DESCRIPTION="GNOME Adwaita icon theme"
 LICENSE="LGPL-3.0-or-later OR CC-BY-SA-3.0"
 SRC_URI="https://download.gnome.org/sources/adwaita-icon-theme/46/adwaita-icon-theme-46.0.tar.xz"
+SHA256="4bcb539bd75d64da385d6fa08cbaa9ddeaceb6ac8e82b85ba6c41117bf5ba64e"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/hicolor-icon-theme"
 RDEPEND="libs/hicolor-icon-theme system/glibc"
 

@@ -3,6 +3,7 @@ VERSION=1.18.0
 DESCRIPTION="2D graphics library"
 LICENSE="LGPL-2.1-only OR MPL-1.1"
 SRC_URI="https://cairographics.org/releases/cairo-1.18.0.tar.xz"
+SHA256="243a0736b978a33dee29f9cca7521733b78a65b5418206fef7bd1c3d4cf10b64"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/pixman libs/libpng libs/freetype libs/fontconfig libs/glib system/zlib"
 RDEPEND="libs/pixman libs/libpng libs/freetype libs/fontconfig libs/glib system/zlib system/glibc"
 BUILD_FLAGS="-Dtests=disabled -Dxlib=disabled -Dxcb=disabled -Dxlib-xcb=disabled -Dzlib=enabled -Dpng=enabled -Dfreetype=enabled -Dfontconfig=enabled -Dglib=enabled -Dgtk2-utils=disabled -Dspectre=disabled -Dsymbol-lookup=disabled"

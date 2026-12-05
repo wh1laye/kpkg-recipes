@@ -3,6 +3,7 @@ VERSION=2.4.120
 DESCRIPTION="Direct Rendering Manager userspace library"
 LICENSE="MIT"
 SRC_URI="https://dri.freedesktop.org/libdrm/libdrm-2.4.120.tar.xz"
+SHA256="3bf55363f76c7250946441ab51d3a6cc0ae518055c0ff017324ab76cdefb327a"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf"
 RDEPEND="system/glibc"
 BUILD_FLAGS="-Dintel=disabled -Dradeon=disabled -Damdgpu=disabled -Dnouveau=disabled -Dvmwgfx=disabled -Dfreedreno=disabled -Dvc4=disabled -Detnaviv=disabled -Dcairo-tests=disabled -Dvalgrind=disabled -Dman-pages=disabled -Dtests=false -Dudev=false"

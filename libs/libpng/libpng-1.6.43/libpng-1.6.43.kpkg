@@ -3,6 +3,7 @@ VERSION=1.6.43
 DESCRIPTION="PNG reference library"
 LICENSE="Libpng"
 SRC_URI="https://downloads.sourceforge.net/libpng/libpng-1.6.43.tar.xz"
+SHA256="6a5ca0652392a2d7c9db2ae5b40210843c0bbc081cbd410825ab00cc59f14a6c"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf system/zlib"
 RDEPEND="system/zlib system/glibc"
 BUILD_FLAGS="--disable-static"

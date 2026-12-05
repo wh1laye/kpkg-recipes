@@ -3,6 +3,7 @@ VERSION=2.13.2
 DESCRIPTION="Font rendering library"
 LICENSE="FTL OR GPL-2.0-or-later"
 SRC_URI="https://download.savannah.gnu.org/releases/freetype/freetype-2.13.2.tar.xz"
+SHA256="12991c4e55c506dd7f9b765933e62fd2be2e06d421505d7950a132e4f1bb484d"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf system/zlib libs/libpng"
 RDEPEND="system/zlib libs/libpng system/glibc"
 BUILD_FLAGS="--disable-static --with-harfbuzz=no --with-brotli=no --with-bzip2=no"

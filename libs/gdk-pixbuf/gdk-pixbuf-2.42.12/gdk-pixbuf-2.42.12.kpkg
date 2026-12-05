@@ -3,6 +3,7 @@ VERSION=2.42.12
 DESCRIPTION="Image loading library"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://download.gnome.org/sources/gdk-pixbuf/2.42/gdk-pixbuf-2.42.12.tar.xz"
+SHA256="b9505b3445b9a7e48ced34760c3bcb73e966df3ac94c95a148cb669ab748e3c7"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/glib libs/libpng libs/shared-mime-info"
 RDEPEND="libs/glib libs/libpng libs/shared-mime-info system/glibc"
 BUILD_FLAGS="-Dman=false -Dintrospection=disabled -Dinstalled_tests=false -Dtiff=disabled -Djpeg=disabled -Dothers=disabled -Dgtk_doc=false"

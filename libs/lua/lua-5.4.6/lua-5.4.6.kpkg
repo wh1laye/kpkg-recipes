@@ -3,6 +3,7 @@ VERSION=5.4.6
 DESCRIPTION="Lightweight scripting language"
 LICENSE="MIT"
 SRC_URI="https://www.lua.org/ftp/lua-5.4.6.tar.gz"
+SHA256="7d5ea1b9cb6aa0b59ca3dde1c6adcb57ef83a1ba8e5432c0ecd06bf439b3ad88"
 DEPEND="system/readline system/ncurses"
 RDEPEND="system/readline system/ncurses system/glibc"
 
