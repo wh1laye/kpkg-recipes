@@ -6,4 +6,4 @@ SRC_URI="https://github.com/OpenRC/openrc/archive/refs/tags/0.54.tar.gz -> openr
 SHA256="c84ff1d8e468c043fe136d11d3d34d6bb28328267d1352526a5d18cdf4c60fb0"
 DEPEND="toolchain/meson toolchain/ninja toolchain/pkgconf system/ncurses"
 RDEPEND="system/ncurses"
-BUILD_FLAGS="-Dos=Linux -Dpam=false -Dsysvinit=false -Dselinux=disabled -Daudit=disabled"
+BUILD_FLAGS="--libdir=lib -Dos=Linux -Dpam=false -Dsysvinit=false -Dselinux=disabled -Daudit=disabled"
