@@ -1,0 +1,19 @@
+PACKAGE=xcb-proto
+VERSION=1.17.0
+DESCRIPTION="XML descriptions of the X protocol"
+LICENSE="MIT"
+SRC_URI="https://xorg.freedesktop.org/archive/individual/proto/xcb-proto-1.17.0.tar.xz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf toolchain/python"
+RDEPEND="system/glibc"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var 
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

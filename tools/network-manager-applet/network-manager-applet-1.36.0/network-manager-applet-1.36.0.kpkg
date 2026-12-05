@@ -1,0 +1,20 @@
+PACKAGE=network-manager-applet
+VERSION=1.36.0
+DESCRIPTION="NetworkManager tray applet and connection editor"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://download.gnome.org/sources/network-manager-applet/1.36/network-manager-applet-1.36.0.tar.xz"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf network/networkmanager libs/gtk3 libs/glib"
+RDEPEND="network/networkmanager libs/gtk3 libs/glib system/glibc"
+BUILD_FLAGS="-Dwwan=false -Dselinux=false -Dappindicator=no -Dlibnma_gtk4=false -Dgcr=false -Dintrospection=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

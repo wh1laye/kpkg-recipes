@@ -1,0 +1,22 @@
+PACKAGE=cups
+VERSION=2.4.7
+DESCRIPTION="Common Unix printing system"
+LICENSE="Apache-2.0"
+SRC_URI="https://github.com/OpenPrinting/cups/releases/download/v2.4.7/cups-2.4.7-source.tar.gz"
+SHA256="dd54228dd903526428ce7e37961afaed230ad310788141da75cebaa08362cf6c"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf system/zlib"
+RDEPEND="system/zlib system/glibc"
+BUILD_FLAGS="--disable-gnutls --disable-avahi --disable-pam --disable-gssapi --disable-libusb --disable-systemd --with-rcdir=no --with-cups-user=root --with-cups-group=root --with-system-groups=root"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+  install -Dm755 "$FILESDIR/cupsd.initd" "$DESTDIR/etc/init.d/cupsd"
+}

@@ -1,0 +1,20 @@
+PACKAGE=libinput
+VERSION=1.25.0
+DESCRIPTION="Input device handling library"
+LICENSE="MIT"
+SRC_URI="https://gitlab.freedesktop.org/libinput/libinput/-/archive/1.25.0/libinput-1.25.0.tar.gz"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/libevdev libs/mtdev system/eudev"
+RDEPEND="libs/libevdev libs/mtdev system/eudev system/glibc"
+BUILD_FLAGS="-Dlibwacom=false -Ddebug-gui=false -Dtests=false -Ddocumentation=false -Dinstall-tests=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

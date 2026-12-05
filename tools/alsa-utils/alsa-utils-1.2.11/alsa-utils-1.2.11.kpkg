@@ -1,0 +1,20 @@
+PACKAGE=alsa-utils
+VERSION=1.2.11
+DESCRIPTION="ALSA utilities"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://www.alsa-project.org/files/pub/utils/alsa-utils-1.2.11.tar.bz2"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/alsa-lib system/ncurses"
+RDEPEND="libs/alsa-lib system/ncurses system/glibc"
+BUILD_FLAGS="--disable-alsaconf --disable-bat --disable-xmlto --disable-nls --with-udev-rules-dir=/usr/lib/udev/rules.d"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

@@ -1,0 +1,20 @@
+PACKAGE=fribidi
+VERSION=1.0.13
+DESCRIPTION="Unicode bidirectional algorithm library"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://github.com/fribidi/fribidi/releases/download/v1.0.13/fribidi-1.0.13.tar.xz"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf"
+RDEPEND="system/glibc"
+BUILD_FLAGS="-Ddocs=false -Dtests=false -Dbin=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

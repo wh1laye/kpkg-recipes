@@ -1,0 +1,20 @@
+PACKAGE=alsa-lib
+VERSION=1.2.11
+DESCRIPTION="ALSA sound library"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://www.alsa-project.org/files/pub/lib/alsa-lib-1.2.11.tar.bz2"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf"
+RDEPEND="system/glibc"
+BUILD_FLAGS="--disable-static --without-debug --disable-python"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

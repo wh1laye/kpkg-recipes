@@ -1,0 +1,20 @@
+PACKAGE=freetype
+VERSION=2.13.2
+DESCRIPTION="Font rendering library"
+LICENSE="FTL OR GPL-2.0-or-later"
+SRC_URI="https://download.savannah.gnu.org/releases/freetype/freetype-2.13.2.tar.xz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf system/zlib libs/libpng"
+RDEPEND="system/zlib libs/libpng system/glibc"
+BUILD_FLAGS="--disable-static --with-harfbuzz=no --with-brotli=no --with-bzip2=no"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

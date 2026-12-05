@@ -16,6 +16,10 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ### 🍳 Recipes
 #### Added
+- X11 and Xwayland: `libs/xorgproto`, `xtrans`, `libXau`, `libXdmcp`, `xcb-proto`, `libxcb`, `libX11`, `libxkbfile`, `libfontenc`, `libXfont2`, `libxshmfence`, `libxcvt`, `libepoxy`, `xcb-util-wm`, `tools/xkbcomp` and `xwayland`; `wlroots` now builds with Xwayland support
+- GTK 3 stack and portals: `libs/libxml2`, `shared-mime-info`, `hicolor-icon-theme`, `adwaita-icon-theme`, `gdk-pixbuf`, `at-spi2-core`, `gtk3`, `json-glib`, `fuse3`, `inih`, `tools/bubblewrap`, `xdg-desktop-portal`, `xdg-desktop-portal-wlr`, `network-manager-applet` and `system/elogind` with its OpenRC script
+- the Wayland desktop stack: `libs/libdrm`, `wayland`, `wayland-protocols`, `xkeyboard-config`, `libxkbcommon`, `libevdev`, `mtdev`, `libinput`, `pixman`, `libpng`, `freetype`, `harfbuzz`, `fontconfig`, `fribidi`, `cairo`, `pango`, `hwdata`, `python-markupsafe`, `python-mako`, `mesa` (software rendering), `wlroots`, `tllist`, `fcft`, `lua`, `alsa-lib`, `libndp`, `libnl`, `tools/sway`, `swaybg`, `swayidle`, `swaylock`, `wl-clipboard`, `foot`, `alsa-utils`, `system/font-dejavu`, `font-noto`, `pipewire`, `wireplumber`, `network/networkmanager`, `wpa_supplicant`, `bluez` and `admin/cups`, with OpenRC scripts for NetworkManager, BlueZ and CUPS; the `SHA256` fields are written by `tools/fill-sha256.sh`
+- `libs/expat` 2.6.2, `system/dbus` 1.14.10 and `system/seatd` 0.9.1 with OpenRC init scripts, the session layer of the desktop profile; `tools/fill-sha256.sh` writes the missing `SHA256` fields
 - `admin/syslog-ng` 4.8.0
 - `libs/glib` 2.80.0, `libs/pcre2` 10.42 and `libs/libffi` 3.4.6, the dependencies for syslog-ng; the checksums come from the Buildroot, FreeBSD ports and Flathub records
 #### Fixed

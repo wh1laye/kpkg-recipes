@@ -1,0 +1,21 @@
+PACKAGE=wayland
+VERSION=1.23.0
+DESCRIPTION="Wayland display server protocol and library"
+LICENSE="MIT"
+SRC_URI="https://gitlab.freedesktop.org/wayland/wayland/-/releases/1.23.0/downloads/wayland-1.23.0.tar.xz"
+SHA256="05b3e1574d3e67626b5974f862f36b5b427c7ceeb965cb36a4e6c2d342e45ab2"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/libffi libs/expat"
+RDEPEND="libs/libffi libs/expat system/glibc"
+BUILD_FLAGS="-Ddocumentation=false -Dtests=false -Ddtd_validation=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

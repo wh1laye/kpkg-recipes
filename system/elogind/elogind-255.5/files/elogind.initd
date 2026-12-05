@@ -1,0 +1,11 @@
+#!/sbin/openrc-run
+
+description="Login and seat management daemon"
+command=/usr/lib/elogind/elogind
+command_background=true
+pidfile=/run/elogind.pid
+
+depend() {
+  need dbus
+  after bootmisc
+}

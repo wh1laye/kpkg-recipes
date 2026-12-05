@@ -1,0 +1,20 @@
+PACKAGE=pango
+VERSION=1.52.2
+DESCRIPTION="Text layout and rendering library"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://download.gnome.org/sources/pango/1.52/pango-1.52.2.tar.xz"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/glib libs/harfbuzz libs/fribidi libs/fontconfig libs/cairo libs/freetype"
+RDEPEND="libs/glib libs/harfbuzz libs/fribidi libs/fontconfig libs/cairo libs/freetype system/glibc"
+BUILD_FLAGS="-Dintrospection=disabled -Ddocumentation=false -Dbuild-testsuite=false -Dbuild-examples=false -Dxft=disabled -Dsysprof=disabled -Dlibthai=disabled"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

@@ -1,0 +1,19 @@
+PACKAGE=hicolor-icon-theme
+VERSION=0.17
+DESCRIPTION="Default fallback icon theme"
+LICENSE="GPL-2.0-only"
+SRC_URI="https://icon-theme.freedesktop.org/releases/hicolor-icon-theme-0.17.tar.xz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf"
+RDEPEND="system/glibc"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var 
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

@@ -1,0 +1,21 @@
+PACKAGE=libX11
+VERSION=1.8.9
+DESCRIPTION="Xlib client library"
+LICENSE="MIT"
+SRC_URI="https://xorg.freedesktop.org/archive/individual/lib/libX11-1.8.9.tar.xz"
+SHA256="779d8f111d144ef93e2daa5f23a762ce9555affc99592844e71c4243d3bd3262"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/xorgproto libs/xtrans libs/libxcb"
+RDEPEND="libs/xorgproto libs/xtrans libs/libxcb system/glibc"
+BUILD_FLAGS="--disable-static --disable-specs --without-xmlto --without-fop --without-xsltproc"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

@@ -1,0 +1,21 @@
+PACKAGE=bluez
+VERSION=5.72
+DESCRIPTION="Bluetooth protocol stack"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://www.kernel.org/pub/linux/bluetooth/bluez-5.72.tar.xz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf system/dbus libs/glib system/eudev"
+RDEPEND="system/dbus libs/glib system/eudev system/glibc"
+BUILD_FLAGS="--disable-static --disable-systemd --disable-manpages --disable-cups --disable-mesh --disable-obex --disable-test --enable-library"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+  install -Dm755 "$FILESDIR/bluetooth.initd" "$DESTDIR/etc/init.d/bluetooth"
+}

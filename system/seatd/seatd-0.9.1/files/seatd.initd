@@ -1,0 +1,12 @@
+#!/sbin/openrc-run
+
+description="Seat management daemon"
+command=/usr/bin/seatd
+command_args="${command_args:--g seat}"
+command_background=true
+pidfile=/run/seatd.pid
+
+depend() {
+  need localmount
+  after bootmisc
+}

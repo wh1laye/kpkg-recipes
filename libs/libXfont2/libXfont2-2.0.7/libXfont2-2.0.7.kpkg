@@ -1,0 +1,20 @@
+PACKAGE=libXfont2
+VERSION=2.0.7
+DESCRIPTION="X font library"
+LICENSE="MIT"
+SRC_URI="https://xorg.freedesktop.org/archive/individual/lib/libXfont2-2.0.7.tar.xz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/freetype libs/libfontenc libs/xtrans libs/xorgproto"
+RDEPEND="libs/freetype libs/libfontenc libs/xtrans libs/xorgproto system/glibc"
+BUILD_FLAGS="--disable-static --disable-devel-docs --without-xmlto --without-fop --without-xsltproc"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

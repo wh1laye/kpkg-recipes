@@ -1,0 +1,20 @@
+PACKAGE=libxcb
+VERSION=1.17.0
+DESCRIPTION="X protocol C binding"
+LICENSE="MIT"
+SRC_URI="https://xorg.freedesktop.org/archive/individual/lib/libxcb-1.17.0.tar.xz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/xcb-proto libs/libXau libs/libXdmcp toolchain/python"
+RDEPEND="libs/xcb-proto libs/libXau libs/libXdmcp system/glibc"
+BUILD_FLAGS="--disable-static --without-doxygen"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

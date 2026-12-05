@@ -1,0 +1,19 @@
+PACKAGE=wl-clipboard
+VERSION=2.2.1
+DESCRIPTION="Command line clipboard for Wayland"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://github.com/bugaevc/wl-clipboard/archive/refs/tags/v2.2.1.tar.gz -> wl-clipboard-2.2.1.tar.gz"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/wayland libs/wayland-protocols"
+RDEPEND="libs/wayland libs/wayland-protocols system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release 
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

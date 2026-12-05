@@ -1,0 +1,20 @@
+PACKAGE=libxkbcommon
+VERSION=1.6.0
+DESCRIPTION="Keyboard handling library"
+LICENSE="MIT"
+SRC_URI="https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.6.0.tar.gz -> libxkbcommon-1.6.0.tar.gz"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/wayland libs/wayland-protocols libs/xkeyboard-config toolchain/bison"
+RDEPEND="libs/wayland libs/wayland-protocols libs/xkeyboard-config system/glibc"
+BUILD_FLAGS="-Denable-x11=false -Denable-docs=false -Denable-tools=false -Denable-wayland=true"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

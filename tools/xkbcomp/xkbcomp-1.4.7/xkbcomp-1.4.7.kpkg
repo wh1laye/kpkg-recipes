@@ -1,0 +1,19 @@
+PACKAGE=xkbcomp
+VERSION=1.4.7
+DESCRIPTION="X keyboard description compiler"
+LICENSE="MIT"
+SRC_URI="https://xorg.freedesktop.org/archive/individual/app/xkbcomp-1.4.7.tar.xz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/libxkbfile libs/libX11 libs/xorgproto"
+RDEPEND="libs/libxkbfile libs/libX11 libs/xorgproto system/glibc"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var 
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

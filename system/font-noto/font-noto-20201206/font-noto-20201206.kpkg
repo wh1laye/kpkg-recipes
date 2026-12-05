@@ -1,0 +1,24 @@
+PACKAGE=font-noto
+VERSION=20201206
+DESCRIPTION="Noto Sans, Sans Mono and Serif fonts"
+LICENSE="OFL-1.1"
+SRC_URI="https://github.com/googlefonts/noto-fonts/archive/refs/tags/v20201206-phase3.tar.gz -> noto-fonts-20201206.tar.gz"
+DEPEND=""
+RDEPEND="system/glibc"
+
+configure() {
+  true
+}
+
+build() {
+  true
+}
+
+install() {
+  install -d "$DESTDIR/usr/share/fonts/noto"
+  find . -path '*unhinted*' \( -name 'NotoSans-*.ttf' -o -name 'NotoSansMono-*.ttf' -o -name 'NotoSerif-*.ttf' \) -exec install -m644 {} "$DESTDIR/usr/share/fonts/noto/" \;
+}
+
+post_install() {
+  fc-cache -f >/dev/null 2>&1 || true
+}

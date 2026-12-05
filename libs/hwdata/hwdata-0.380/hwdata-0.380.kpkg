@@ -1,0 +1,19 @@
+PACKAGE=hwdata
+VERSION=0.380
+DESCRIPTION="Hardware identification and configuration data"
+LICENSE="GPL-2.0-or-later OR XFree86-1.0"
+SRC_URI="https://github.com/vcrhonek/hwdata/archive/refs/tags/v0.380.tar.gz -> hwdata-0.380.tar.gz"
+DEPEND="toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  ./configure --prefix=/usr --datadir=/usr/share --disable-blacklist
+}
+
+build() {
+  true
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

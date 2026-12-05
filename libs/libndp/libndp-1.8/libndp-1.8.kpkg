@@ -1,0 +1,24 @@
+PACKAGE=libndp
+VERSION=1.8
+DESCRIPTION="Neighbor Discovery Protocol library"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://github.com/jpirko/libndp/archive/refs/tags/v1.8.tar.gz -> libndp-1.8.tar.gz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf toolchain/autoconf toolchain/automake toolchain/libtool"
+RDEPEND="system/glibc"
+BUILD_FLAGS="--disable-static"
+
+prepare() {
+  ./autogen.sh
+}
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

@@ -1,0 +1,22 @@
+PACKAGE=lua
+VERSION=5.4.6
+DESCRIPTION="Lightweight scripting language"
+LICENSE="MIT"
+SRC_URI="https://www.lua.org/ftp/lua-5.4.6.tar.gz"
+DEPEND="system/readline system/ncurses"
+RDEPEND="system/readline system/ncurses system/glibc"
+
+configure() {
+  true
+}
+
+build() {
+  make MYCFLAGS=-fPIC linux -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make INSTALL_TOP="$DESTDIR/usr" install
+  install -d "$DESTDIR/usr/lib/pkgconfig"
+  printf 'prefix=/usr\nlibdir=${prefix}/lib\nincludedir=${prefix}/include\nName: Lua\nDescription: Lua language engine\nVersion: 5.4.6\nLibs: -L${libdir} -llua -lm -ldl\nCflags: -I${includedir}\n' > "$DESTDIR/usr/lib/pkgconfig/lua-5.4.pc"
+  ln -sf lua-5.4.pc "$DESTDIR/usr/lib/pkgconfig/lua.pc"
+}

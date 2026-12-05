@@ -1,0 +1,11 @@
+#!/sbin/openrc-run
+
+description="Bluetooth daemon"
+command=/usr/libexec/bluetooth/bluetoothd
+command_background=true
+pidfile=/run/bluetoothd.pid
+
+depend() {
+  need dbus
+  after bootmisc
+}

@@ -1,0 +1,19 @@
+PACKAGE=adwaita-icon-theme
+VERSION=46.0
+DESCRIPTION="GNOME Adwaita icon theme"
+LICENSE="LGPL-3.0-or-later OR CC-BY-SA-3.0"
+SRC_URI="https://download.gnome.org/sources/adwaita-icon-theme/46/adwaita-icon-theme-46.0.tar.xz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/hicolor-icon-theme"
+RDEPEND="libs/hicolor-icon-theme system/glibc"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var 
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

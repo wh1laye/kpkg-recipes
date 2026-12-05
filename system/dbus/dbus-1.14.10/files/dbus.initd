@@ -1,0 +1,17 @@
+#!/sbin/openrc-run
+
+description="D-Bus system message bus"
+command=/usr/bin/dbus-daemon
+command_args="--system --nofork --nopidfile"
+command_background=true
+pidfile=/run/dbus.pid
+
+depend() {
+  need localmount
+  after bootmisc
+}
+
+start_pre() {
+  checkpath -d -m 0755 -o messagebus:messagebus /run/dbus
+  dbus-uuidgen --ensure=/etc/machine-id
+}

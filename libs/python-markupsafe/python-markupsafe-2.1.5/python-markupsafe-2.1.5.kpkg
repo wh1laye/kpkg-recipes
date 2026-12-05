@@ -1,0 +1,20 @@
+PACKAGE=python-markupsafe
+VERSION=2.1.5
+DESCRIPTION="Safe string markup for Python"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/pallets/markupsafe/archive/refs/tags/2.1.5.tar.gz -> markupsafe-2.1.5.tar.gz"
+DEPEND="toolchain/python"
+RDEPEND="system/glibc"
+
+configure() {
+  true
+}
+
+build() {
+  true
+}
+
+install() {
+  install -d "$DESTDIR/usr/lib/python3.12/site-packages"
+  cp -r src/markupsafe "$DESTDIR/usr/lib/python3.12/site-packages/"
+}

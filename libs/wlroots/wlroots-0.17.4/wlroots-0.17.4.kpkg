@@ -1,0 +1,20 @@
+PACKAGE=wlroots
+VERSION=0.17.4
+DESCRIPTION="Modular Wayland compositor library"
+LICENSE="MIT"
+SRC_URI="https://gitlab.freedesktop.org/wlroots/wlroots/-/releases/0.17.4/downloads/wlroots-0.17.4.tar.gz"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/wayland libs/wayland-protocols libs/libdrm libs/libxkbcommon libs/libinput libs/pixman system/seatd system/eudev libs/mesa libs/hwdata libs/libxcb libs/xcb-util-wm tools/xwayland"
+RDEPEND="libs/wayland libs/wayland-protocols libs/libdrm libs/libxkbcommon libs/libinput libs/pixman system/seatd system/eudev libs/mesa libs/hwdata libs/libxcb libs/xcb-util-wm tools/xwayland system/glibc"
+BUILD_FLAGS="-Dxwayland=enabled -Dexamples=false -Dbackends=drm,libinput -Drenderers=gles2 -Dallocators=gbm"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

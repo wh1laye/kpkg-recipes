@@ -1,0 +1,19 @@
+PACKAGE=xorgproto
+VERSION=2024.1
+DESCRIPTION="X11 protocol headers"
+LICENSE="MIT"
+SRC_URI="https://xorg.freedesktop.org/archive/individual/lib/xorgproto-2024.1.tar.xz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf"
+RDEPEND="system/glibc"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var 
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

@@ -1,0 +1,12 @@
+#!/sbin/openrc-run
+
+description="CUPS print server"
+command=/usr/sbin/cupsd
+command_args="-f"
+command_background=true
+pidfile=/run/cupsd.pid
+
+depend() {
+  need localmount
+  after bootmisc
+}

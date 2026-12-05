@@ -27,7 +27,7 @@ category/name/name-version/name-version.kpkg
 
 Categories: `system`, `fs`, `network`, `toolchain`, `build`, `tools`, `libs`, `boot`, `init`, `admin`.
 
-The tree holds **86 recipes**. The release is signed with `minisign`; the public key is `kpkg-recipes.pub`, and `kpkg` trusts it as `/etc/kpkg/recipes.pub`.
+The tree holds **162 recipes**. The release is signed with `minisign`; the public key is `kpkg-recipes.pub`, and `kpkg` trusts it as `/etc/kpkg/recipes.pub`.
 
 ## ✅ Checksums and checks
 

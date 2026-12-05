@@ -1,0 +1,25 @@
+PACKAGE=wpa_supplicant
+VERSION=2.10
+DESCRIPTION="WPA and WPA2 supplicant"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://w1.fi/releases/wpa_supplicant-2.10.tar.gz"
+DEPEND="libs/libnl system/openssl system/dbus"
+RDEPEND="libs/libnl system/openssl system/dbus system/glibc"
+
+configure() {
+  cd wpa_supplicant
+  printf 'CONFIG_DRIVER_NL80211=y\nCONFIG_LIBNL32=y\nCONFIG_CTRL_IFACE=y\nCONFIG_CTRL_IFACE_DBUS_NEW=y\nCONFIG_BACKEND=file\nCONFIG_TLS=openssl\nCONFIG_IEEE80211W=y\nCONFIG_IEEE80211N=y\nCONFIG_IEEE80211AC=y\nCONFIG_READLINE=n\n' > .config
+}
+
+build() {
+  cd wpa_supplicant
+  make -j"${JOBS:-$(nproc)}" LIBDIR=/usr/lib BINDIR=/usr/sbin
+}
+
+install() {
+  cd wpa_supplicant
+  install -Dm755 wpa_supplicant "$DESTDIR/usr/sbin/wpa_supplicant"
+  install -Dm755 wpa_cli "$DESTDIR/usr/sbin/wpa_cli"
+  install -Dm644 dbus/fi.w1.wpa_supplicant1.service "$DESTDIR/usr/share/dbus-1/system-services/fi.w1.wpa_supplicant1.service"
+  install -Dm644 dbus/dbus-wpa_supplicant.conf "$DESTDIR/etc/dbus-1/system.d/wpa_supplicant.conf"
+}

@@ -1,0 +1,20 @@
+PACKAGE=fontconfig
+VERSION=2.15.0
+DESCRIPTION="Font configuration and customization library"
+LICENSE="MIT"
+SRC_URI="https://www.freedesktop.org/software/fontconfig/release/fontconfig-2.15.0.tar.xz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/freetype libs/expat toolchain/gperf"
+RDEPEND="libs/freetype libs/expat system/glibc"
+BUILD_FLAGS="--disable-static --disable-docs --disable-nls --with-default-fonts=/usr/share/fonts"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

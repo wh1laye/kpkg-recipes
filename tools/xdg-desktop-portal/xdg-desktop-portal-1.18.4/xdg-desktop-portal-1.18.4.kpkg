@@ -1,0 +1,20 @@
+PACKAGE=xdg-desktop-portal
+VERSION=1.18.4
+DESCRIPTION="Desktop integration portal service"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://github.com/flatpak/xdg-desktop-portal/releases/download/1.18.4/xdg-desktop-portal-1.18.4.tar.xz"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/glib libs/json-glib libs/fuse3 tools/bubblewrap libs/gdk-pixbuf"
+RDEPEND="libs/glib libs/json-glib libs/fuse3 tools/bubblewrap libs/gdk-pixbuf system/glibc"
+BUILD_FLAGS="-Ddocbook-docs=disabled -Dman-pages=disabled -Dsystemd=disabled -Dpipewire=disabled -Dgeoclue=disabled -Dpytest=disabled -Dlibportal=disabled"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

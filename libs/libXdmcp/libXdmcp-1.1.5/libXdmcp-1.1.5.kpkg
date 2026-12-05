@@ -1,0 +1,20 @@
+PACKAGE=libXdmcp
+VERSION=1.1.5
+DESCRIPTION="X display manager control protocol library"
+LICENSE="MIT"
+SRC_URI="https://xorg.freedesktop.org/archive/individual/lib/libXdmcp-1.1.5.tar.xz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/xorgproto"
+RDEPEND="libs/xorgproto system/glibc"
+BUILD_FLAGS="--disable-static"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

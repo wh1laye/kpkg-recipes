@@ -1,0 +1,20 @@
+PACKAGE=mtdev
+VERSION=1.1.6
+DESCRIPTION="Multitouch protocol translation library"
+LICENSE="MIT"
+SRC_URI="https://bitmath.org/code/mtdev/mtdev-1.1.6.tar.bz2"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf"
+RDEPEND="system/glibc"
+BUILD_FLAGS="--disable-static"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

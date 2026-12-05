@@ -1,0 +1,20 @@
+PACKAGE=bubblewrap
+VERSION=0.9.0
+DESCRIPTION="Unprivileged sandboxing tool"
+LICENSE="LGPL-2.0-or-later"
+SRC_URI="https://github.com/containers/bubblewrap/releases/download/v0.9.0/bubblewrap-0.9.0.tar.xz"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/libcap"
+RDEPEND="libs/libcap system/glibc"
+BUILD_FLAGS="-Dman=disabled -Dbash_completion=disabled -Dzsh_completion=disabled -Dtests=false -Dselinux=disabled"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}
