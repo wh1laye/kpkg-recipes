@@ -72,3 +72,15 @@ Copyright © 2026 The Kryonux Project. Released under the [GNU General Public Li
 📝 See the [CHANGELOG](CHANGELOG.md) for history.
 
 </div>
+
+## 🏭 Recipe factory
+
+The **recipe-factory** workflow runs every Monday and from the Actions tab. It reports outdated packages and unreachable archives, updates recipes and opens a Pull Request when the checks pass. Locally:
+
+```sh
+python3 tools/factory/factory.py check --urls
+python3 tools/factory/factory.py update --dry-run
+python3 tools/factory/factory.py new --type cmake --category libs --name foo --version 1.0 --uri 'https://example.org/foo-@VERSION@.tar.gz' --description 'Foo library' --license MIT
+```
+
+Templates: `autotools`, `cmake`, `meson`, `cargo`, `go` and `python`. Run `bash tools/factory/test-factory.sh` to test the tools offline.

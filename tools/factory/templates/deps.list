@@ -1,0 +1,6 @@
+autotools|toolchain/gcc toolchain/make|system/glibc
+cmake|toolchain/gcc toolchain/make toolchain/cmake|system/glibc
+meson|toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf|system/glibc
+cargo|toolchain/gcc toolchain/rust|system/glibc
+go|toolchain/gcc toolchain/go|system/glibc
+python|toolchain/python|toolchain/python

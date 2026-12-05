@@ -4,6 +4,15 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## [Unreleased]
 
+### 🤖 CI
+#### Added
+- `recipe-factory.yml` runs weekly and on demand: it reports outdated packages and unreachable archives, updates recipes, generates new recipes from templates, runs `kpkg lint`, the tree check and `tools/test-recipes.sh`, then opens a Pull Request
+- `tools/factory/factory.py` provides `check`, `update`, `new` and `validate`; `update` and `new` support `--dry-run`, and templates for autotools, cmake, meson, cargo, go and python live in `tools/factory/templates`
+- `tools/factory/test-factory.sh` tests the factory offline and runs in `recipes.yml`
+- `recipes.yml` runs on every push and Pull Request, runs `kpkg lint` on every recipe and `kpkg check .` for the dependency tree before `tools/test-recipes.sh`
+- `recipes-build.yml` test-builds the recipes changed in a Pull Request with `kpkg install` inside an isolated container without access to the host
+- `tools/changed-recipes.sh` lists the recipes changed against a base revision
+
 ### 🍳 Recipes
 #### Fixed
 - `network/iputils` skips the HTML manual pages (`-DBUILD_HTML_MANS=false`) so Meson no longer needs `xsltproc`

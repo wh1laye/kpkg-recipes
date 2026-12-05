@@ -56,7 +56,7 @@ if [ -e "$REPO/.gitmodules" ]; then err ".gitmodules" "a leftover from the old r
 for old in $(grep -rIil -E 'cloud(pkg|os)' "$REPO" --exclude-dir=.git --exclude-dir=kryonux ${KDIR:+--exclude-dir="$(basename "$KDIR")"} --exclude=CHANGELOG.md --exclude=test-recipes.sh 2>/dev/null || true); do err "${old#"$REPO"/}" "contains an old CloudPkg or CloudOS name, remove the file or rename it"; done
 for wf in "$REPO"/.github/workflows/*.yml; do
   [ -f "$wf" ] || continue
-  case $(basename "$wf") in recipes.yml|fill-checksums.yml|release.yml) ;; *) err "${wf#"$REPO"/}" "unknown workflow, only recipes.yml, fill-checksums.yml and release.yml belong here" ;; esac
+  case $(basename "$wf") in recipes.yml|recipes-build.yml|recipe-factory.yml|fill-checksums.yml|release.yml) ;; *) err "${wf#"$REPO"/}" "unknown workflow, only recipes.yml, recipes-build.yml, recipe-factory.yml, fill-checksums.yml and release.yml belong here" ;; esac
 done
 
 if [ -n "${KRYONUX_DIR:-}" ] && [ -f "$KRYONUX_DIR/tools/stage3/kryonux-packages.list" ]; then
