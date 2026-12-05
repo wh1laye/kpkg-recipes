@@ -2,6 +2,13 @@
 
 All notable changes to the Kryonux recipe tree are recorded here.
 
+## [Unreleased]
+
+### 🍳 Recipes
+#### Fixed
+- `system/util-linux` installs as root so the `wall` and `mount` ownership hooks no longer fail as the build user
+- `system/ncurses` installs `libncurses.so` linker scripts for the wide-character build so `system/bash` links with `-lncurses`
+
 ## [v0.0.1] - 2026-11-25
 
 ### 🍳 Recipes
