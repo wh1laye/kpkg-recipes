@@ -6,6 +6,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ### 🍳 Recipes
 #### Fixed
+- `tools/check-sources.sh` retries on any connection error and falls back to official mirrors (`cdn.kernel.org`, `ftp.gnu.org`) when the primary host times out; the SHA256 of the downloaded file must still match the recipe
 - `system/util-linux` installs as root so the `wall` and `mount` ownership hooks no longer fail as the build user
 - `system/ncurses` installs `libncurses.so` linker scripts for the wide-character build so `system/bash` links with `-lncurses`
 

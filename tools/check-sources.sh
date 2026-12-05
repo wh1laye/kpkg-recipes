@@ -12,12 +12,28 @@ if [ "${1:-}" = "--one" ]; then
   SHA256=$(field SHA256)
   [ -n "${SRC_URI:-}" ] || exit 0
   if [ -z "${SHA256:-}" ]; then printf 'FAIL  %s: SHA256 is missing\n' "$rel"; exit 1; fi
+  candidates() {
+    local u=$1 base
+    printf '%s\n' "$u"
+    base=${u##*/}
+    case $u in
+      https://mirrors.edge.kernel.org/pub/*) printf '%s\n' "https://cdn.kernel.org/pub/${u#https://mirrors.edge.kernel.org/pub/}" "https://www.kernel.org/pub/${u#https://mirrors.edge.kernel.org/pub/}" ;;
+      https://www.kernel.org/pub/*) printf '%s\n' "https://cdn.kernel.org/pub/${u#https://www.kernel.org/pub/}" ;;
+      https://www.nano-editor.org/dist/*) printf '%s\n' "https://ftpmirror.gnu.org/gnu/nano/$base" "https://ftp.gnu.org/gnu/nano/$base" ;;
+      https://ftpmirror.gnu.org/gnu/*) printf '%s\n' "https://ftp.gnu.org/gnu/${u#https://ftpmirror.gnu.org/gnu/}" ;;
+    esac
+  }
   for url in $SRC_URI; do
     case $url in
       http://*|https://*|ftp://*) ;;
       *) continue ;;
     esac
-    sum=$(curl -fsSL --retry 3 --retry-delay 5 --connect-timeout 30 --max-time 1800 "$url" | sha256sum | cut -d' ' -f1; exit "${PIPESTATUS[0]}") || { printf 'FAIL  %s: %s is not reachable\n' "$rel" "$url"; exit 1; }
+    sum=""
+    for cand in $(candidates "$url"); do
+      sum=$(curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors --connect-timeout 30 --max-time 1800 "$cand" | sha256sum | cut -d' ' -f1; exit "${PIPESTATUS[0]}") && break
+      sum=""
+    done
+    [ -n "$sum" ] || { printf 'FAIL  %s: %s is not reachable\n' "$rel" "$url"; exit 1; }
     if [ "$sum" != "$SHA256" ]; then printf 'FAIL  %s: SHA256 mismatch for %s (recipe %s, source %s)\n' "$rel" "$url" "$SHA256" "$sum"; exit 1; fi
     printf 'PASS  %s\n' "$rel"
   done
