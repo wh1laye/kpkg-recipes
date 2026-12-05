@@ -1,0 +1,22 @@
+PACKAGE=syslog-ng
+VERSION=4.8.0
+DESCRIPTION="Syslog daemon with advanced filtering and logging"
+HOMEPAGE="https://github.com/syslog-ng/syslog-ng"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://github.com/syslog-ng/syslog-ng/releases/download/syslog-ng-4.8.0/syslog-ng-4.8.0.tar.gz"
+DEPEND="libs/glib libs/pcre2 system/openssl system/zlib toolchain/gcc toolchain/make toolchain/pkgconf"
+RDEPEND="libs/glib libs/pcre2 system/glibc system/openssl system/zlib"
+BUILD_FLAGS="--with-ivykis=internal --disable-systemd --disable-python --disable-java --disable-java-modules --disable-mongodb --disable-amqp --disable-smtp --disable-http --disable-redis --disable-kafka --disable-geoip2 --disable-cpp --disable-grpc --disable-ebpf --disable-manpages --disable-static --disable-tests"
+
+configure() {
+  ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --libdir=/usr/lib --sbindir=/usr/sbin ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+  install -d "$DESTDIR/var/lib/syslog-ng"
+}

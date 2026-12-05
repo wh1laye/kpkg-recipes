@@ -1,0 +1,21 @@
+PACKAGE=pcre2
+VERSION=10.42
+DESCRIPTION="Perl compatible regular expression library"
+HOMEPAGE="https://github.com/PCRE2Project/pcre2"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.42/pcre2-10.42.tar.bz2"
+DEPEND="toolchain/gcc toolchain/make"
+RDEPEND="system/glibc"
+BUILD_FLAGS="--disable-static --enable-pcre2-16 --enable-pcre2-32"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}
