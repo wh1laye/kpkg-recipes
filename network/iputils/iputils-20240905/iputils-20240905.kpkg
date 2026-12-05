@@ -7,3 +7,7 @@ SHA256="055b4e6e4f298c97fd5848898099e59b4590db63fac3f7ad4fa796354ad44403"
 DEPEND="libs/libcap toolchain/meson toolchain/ninja toolchain/pkgconf"
 RDEPEND="libs/libcap system/glibc"
 BUILD_FLAGS="-DBUILD_MANS=false -DBUILD_HTML_MANS=false -DNO_SETCAP_OR_SUID=true -DUSE_GETTEXT=false -DUSE_IDN=false"
+
+prepare() {
+  sed -i "/subdir('doc')/d;/subdir(\"doc\")/d" meson.build
+}
