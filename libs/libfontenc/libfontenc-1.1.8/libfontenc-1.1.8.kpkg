@@ -3,6 +3,7 @@ VERSION=1.1.8
 DESCRIPTION="X font encoding library"
 LICENSE="MIT"
 SRC_URI="https://xorg.freedesktop.org/archive/individual/lib/libfontenc-1.1.8.tar.xz"
+SHA256="7b02c3d405236e0d86806b1de9d6868fe60c313628b38350b032914aa4fd14c6"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf system/zlib libs/xorgproto"
 RDEPEND="system/zlib libs/xorgproto system/glibc"
 BUILD_FLAGS="--disable-static"

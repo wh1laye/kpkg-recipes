@@ -3,6 +3,7 @@ VERSION=0.7.1
 DESCRIPTION="xdg-desktop-portal backend for wlroots"
 LICENSE="MIT"
 SRC_URI="https://github.com/emersion/xdg-desktop-portal-wlr/releases/download/v0.7.1/xdg-desktop-portal-wlr-0.7.1.tar.gz"
+SHA256="eec6e4be808e1a445e677dba1e20e5acb2f091825f5ff4c6ac49d5843b2185f9"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf system/pipewire libs/inih system/elogind libs/wayland libs/wayland-protocols tools/xdg-desktop-portal"
 RDEPEND="system/pipewire libs/inih system/elogind libs/wayland libs/wayland-protocols tools/xdg-desktop-portal system/glibc"
 BUILD_FLAGS="-Dsystemd=disabled -Dman-pages=disabled -Dsd-bus-provider=libelogind"

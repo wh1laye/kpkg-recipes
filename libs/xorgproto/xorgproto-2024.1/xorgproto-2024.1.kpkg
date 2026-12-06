@@ -3,6 +3,7 @@ VERSION=2024.1
 DESCRIPTION="X11 protocol headers"
 LICENSE="MIT"
 SRC_URI="https://xorg.freedesktop.org/archive/individual/proto/xorgproto-2024.1.tar.xz"
+SHA256="372225fd40815b8423547f5d890c5debc72e88b91088fbfb13158c20495ccb59"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf"
 RDEPEND="system/glibc"
 

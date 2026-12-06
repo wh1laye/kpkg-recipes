@@ -3,6 +3,7 @@ VERSION=0.4.2
 DESCRIPTION="XCB ICCCM and EWMH helpers"
 LICENSE="MIT"
 SRC_URI="https://xcb.freedesktop.org/dist/xcb-util-wm-0.4.2.tar.xz"
+SHA256="62c34e21d06264687faea7edbf63632c9f04d55e72114aa4a57bb95e4f888a0b"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/libxcb"
 RDEPEND="libs/libxcb system/glibc"
 BUILD_FLAGS="--disable-static"

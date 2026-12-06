@@ -3,6 +3,7 @@ VERSION=2.2.1
 DESCRIPTION="Command line clipboard for Wayland"
 LICENSE="GPL-3.0-or-later"
 SRC_URI="https://github.com/bugaevc/wl-clipboard/archive/refs/tags/v2.2.1.tar.gz -> wl-clipboard-2.2.1.tar.gz"
+SHA256="6eb8081207fb5581d1d82c4bcd9587205a31a3d47bea3ebeb7f41aa1143783eb"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/wayland libs/wayland-protocols"
 RDEPEND="libs/wayland libs/wayland-protocols system/glibc"
 
