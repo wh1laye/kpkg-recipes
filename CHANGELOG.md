@@ -18,6 +18,9 @@ All notable changes to the Kryonux recipe tree are recorded here.
 - `tools/changed-recipes.sh` lists the recipes changed against a base revision
 
 ### 🍳 Recipes
+#### Fixed
+- `libs/gtk3` and `libs/xorgproto` use the correct source URLs
+
 #### Added
 - X11 and Xwayland: `libs/xorgproto`, `xtrans`, `libXau`, `libXdmcp`, `xcb-proto`, `libxcb`, `libX11`, `libxkbfile`, `libfontenc`, `libXfont2`, `libxshmfence`, `libxcvt`, `libepoxy`, `xcb-util-wm`, `tools/xkbcomp` and `xwayland`; `wlroots` now builds with Xwayland support
 - GTK 3 stack and portals: `libs/libxml2`, `shared-mime-info`, `hicolor-icon-theme`, `adwaita-icon-theme`, `gdk-pixbuf`, `at-spi2-core`, `gtk3`, `json-glib`, `fuse3`, `inih`, `tools/bubblewrap`, `xdg-desktop-portal`, `xdg-desktop-portal-wlr`, `network-manager-applet` and `system/elogind` with its OpenRC script
