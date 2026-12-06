@@ -38,10 +38,13 @@ while IFS= read -r f; do
   if grep -qP '\t' "$f"; then err "$rel" "tabs are not allowed, use two spaces"; fi
   if grep -qE '^(KEYWORDS|CATEGORY|EAPI|inherit)\b|^src_|^pkg_' "$f"; then err "$rel" "Gentoo style keys or function names are not allowed"; fi
   out=$("$KPKG" lint "$f" 2>&1) && rc=0 || rc=$?
+  if [ "$rc" != 0 ] && [ "${REQUIRE_SHA256:-0}" != 1 ] && ! grep -q '^SHA256=' "$f" && [ -z "$(printf '%s\n' "$out" | grep -v 'SHA256 is missing' | grep -v '^[[:space:]]*$' || true)" ]; then
+    rc=0
+  fi
   if [ "$rc" != 0 ]; then
     err "$rel" "$(printf '%s' "$out" | head -3 | tr '\n' ' ')"
   fi
-  if [ "$rc" = 0 ] && grep -q '^SRC_URI=' "$f" && ! grep -qE '^SHA256="?[0-9a-fA-F]{64}' "$f"; then
+  if [ "$rc" = 0 ] && [ "${REQUIRE_SHA256:-0}" = 1 ] && grep -q '^SRC_URI=' "$f" && ! grep -qE '^SHA256="?[0-9a-fA-F]{64}' "$f"; then
     err "$rel" "SHA256 is missing or empty, a recipe without a checksum is never released"
   fi
   for d in $(sed -n 's/^\(DEPEND\|RDEPEND\)="\(.*\)"/\2/p' "$f"); do
@@ -69,6 +72,7 @@ fi
 if [ -n "${KRYONUX_DIR:-}" ] || command -v "$KPKG" >/dev/null 2>&1 || [ -x "$KPKG" ]; then
   if tree_out=$("$KPKG" check "$CHECK_ROOT" 2>&1); then :; else
     bad=$(printf '%s\n' "$tree_out" | grep '^kpkg: /\|unknown category\|has no recipe\|SHA256' || true)
+    [ "${REQUIRE_SHA256:-0}" = 1 ] || bad=$(printf '%s\n' "$bad" | grep -v 'SHA256 is missing' || true)
     while IFS= read -r l; do
       [ -n "$l" ] || continue
       err "tree" "$l"

@@ -5,6 +5,9 @@ All notable changes to the Kryonux recipe tree are recorded here.
 ## [Unreleased]
 
 ### 🤖 CI
+#### Fixed
+- `tools/test-recipes.sh` no longer fails a Pull Request for a missing `SHA256`, which `fill-checksums` writes later; `REQUIRE_SHA256=1` keeps it an error and `release.yml` sets it
+
 #### Added
 - `recipe-factory.yml` runs weekly and on demand: it reports outdated packages and unreachable archives, updates recipes, generates new recipes from templates, runs `kpkg lint`, the tree check and `tools/test-recipes.sh`, then opens a Pull Request
 - `tools/factory/factory.py` provides `check`, `update`, `new` and `validate`; `update` and `new` support `--dry-run`, and templates for autotools, cmake, meson, cargo, go and python live in `tools/factory/templates`
