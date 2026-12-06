@@ -24,7 +24,7 @@ jobs:
       - name: Build kpkg
         run: make -C "$KRYONUX_DIR"/kpkg
       - name: Check every recipe, a missing SHA256 blocks the release
-        run: KPKG="$KRYONUX_DIR/kpkg/kpkg" bash tools/test-recipes.sh
+        run: REQUIRE_SHA256=1 KPKG="$KRYONUX_DIR/kpkg/kpkg" bash tools/test-recipes.sh
       - name: Check every source URL is reachable and matches its SHA256
         run: bash tools/check-sources.sh
   publish:

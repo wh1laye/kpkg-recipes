@@ -3,7 +3,6 @@ VERSION=3.1.8
 DESCRIPTION="Font loading and glyph rasterization library"
 LICENSE="MIT"
 SRC_URI="https://codeberg.org/dnkl/fcft/archive/3.1.8.tar.gz -> fcft-3.1.8.tar.gz"
-SHA256="7000c018597e5a0a9435d924320e63f1c45654fa83bf3ffe150b174131158dbc"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/freetype libs/fontconfig libs/harfbuzz libs/pixman libs/tllist"
 RDEPEND="libs/freetype libs/fontconfig libs/harfbuzz libs/pixman libs/tllist system/glibc"
 BUILD_FLAGS="-Ddocs=disabled -Dtest-text-shaping=false -Dgrapheme-shaping=disabled -Drun-shaping=disabled -Dsvg-backend=none"

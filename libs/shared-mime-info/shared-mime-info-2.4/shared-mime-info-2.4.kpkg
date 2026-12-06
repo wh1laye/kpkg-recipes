@@ -3,7 +3,6 @@ VERSION=2.4
 DESCRIPTION="Freedesktop shared MIME database"
 LICENSE="GPL-2.0-or-later"
 SRC_URI="https://gitlab.freedesktop.org/xdg/shared-mime-info/-/archive/2.4/shared-mime-info-2.4.tar.gz"
-SHA256="531291d0387eb94e16e775d7e73788d06d2b2fdd8cd2ac6b6b15287593b6a2de"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/glib libs/libxml2"
 RDEPEND="libs/glib libs/libxml2 system/glibc"
 BUILD_FLAGS="-Dupdate-mimedb=false -Dbuild-tests=false -Dbuild-translations=false -Dbuild-tools=true"

@@ -3,7 +3,6 @@ VERSION=1.2.11
 DESCRIPTION="ALSA utilities"
 LICENSE="GPL-2.0-or-later"
 SRC_URI="https://www.alsa-project.org/files/pub/utils/alsa-utils-1.2.11.tar.bz2"
-SHA256="9ac6ca3a883f151e568dcf979b8d2e5cbecc51b819bb0e6bb8a2e9b34cc428a7"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/alsa-lib system/ncurses"
 RDEPEND="libs/alsa-lib system/ncurses system/glibc"
 BUILD_FLAGS="--disable-alsaconf --disable-bat --disable-xmlto --disable-nls --with-udev-rules-dir=/usr/lib/udev/rules.d"

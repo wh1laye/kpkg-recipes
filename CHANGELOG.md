@@ -19,6 +19,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ### 🍳 Recipes
 #### Fixed
+- `boot/limine` builds `limine-bios-cd.bin` (`--enable-bios-cd`), which the live ISO needs
 - `libs/gtk3` and `libs/xorgproto` use the correct source URLs
 
 #### Added

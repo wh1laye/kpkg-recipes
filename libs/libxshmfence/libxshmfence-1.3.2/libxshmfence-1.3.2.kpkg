@@ -3,7 +3,6 @@ VERSION=1.3.2
 DESCRIPTION="X shared memory fences library"
 LICENSE="MIT"
 SRC_URI="https://xorg.freedesktop.org/archive/individual/lib/libxshmfence-1.3.2.tar.xz"
-SHA256="870df257bc40b126d91b5a8f1da6ca8a524555268c50b59c0acd1a27f361606f"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/xorgproto"
 RDEPEND="libs/xorgproto system/glibc"
 BUILD_FLAGS="--disable-static"

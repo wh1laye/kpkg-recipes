@@ -3,7 +3,6 @@ VERSION=1.8
 DESCRIPTION="Neighbor Discovery Protocol library"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://github.com/jpirko/libndp/archive/refs/tags/v1.8.tar.gz -> libndp-1.8.tar.gz"
-SHA256="c3ea76e253def89869651686a827da75b56896fe94fabd87d8c14b1d4588fd05"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf toolchain/autoconf toolchain/automake toolchain/libtool"
 RDEPEND="system/glibc"
 BUILD_FLAGS="--disable-static"

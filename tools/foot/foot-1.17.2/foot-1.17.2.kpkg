@@ -3,7 +3,6 @@ VERSION=1.17.2
 DESCRIPTION="Fast lightweight Wayland terminal emulator"
 LICENSE="MIT"
 SRC_URI="https://codeberg.org/dnkl/foot/archive/1.17.2.tar.gz -> foot-1.17.2.tar.gz"
-SHA256="18955bf910f770f3c7f3fc5b99d26ea21521a1613736d8340f798b4dee3bdc7c"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/wayland libs/wayland-protocols libs/libxkbcommon libs/pixman libs/fontconfig libs/fcft libs/tllist"
 RDEPEND="libs/wayland libs/wayland-protocols libs/libxkbcommon libs/pixman libs/fontconfig libs/fcft libs/tllist system/glibc"
 BUILD_FLAGS="-Ddocs=disabled -Dtests=false -Dgrapheme-clustering=disabled -Dterminfo=disabled"

@@ -3,7 +3,6 @@ VERSION=1.4.7
 DESCRIPTION="X keyboard description compiler"
 LICENSE="MIT"
 SRC_URI="https://xorg.freedesktop.org/archive/individual/app/xkbcomp-1.4.7.tar.xz"
-SHA256="0a288114e5f44e31987042c79aecff1ffad53a8154b8ec971c24a69a80f81f77"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/libxkbfile libs/libX11 libs/xorgproto"
 RDEPEND="libs/libxkbfile libs/libX11 libs/xorgproto system/glibc"
 

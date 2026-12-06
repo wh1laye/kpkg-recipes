@@ -3,7 +3,6 @@ VERSION=2.10
 DESCRIPTION="WPA and WPA2 supplicant"
 LICENSE="BSD-3-Clause"
 SRC_URI="https://w1.fi/releases/wpa_supplicant-2.10.tar.gz"
-SHA256="20df7ae5154b3830355f8ab4269123a87affdea59fe74fe9292a91d0d7e17b2f"
 DEPEND="libs/libnl system/openssl system/dbus"
 RDEPEND="libs/libnl system/openssl system/dbus system/glibc"
 

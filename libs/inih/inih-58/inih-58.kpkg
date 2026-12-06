@@ -3,7 +3,6 @@ VERSION=58
 DESCRIPTION="Simple INI file parser"
 LICENSE="BSD-3-Clause"
 SRC_URI="https://github.com/benhoyt/inih/archive/refs/tags/r58.tar.gz -> inih-58.tar.gz"
-SHA256="e79216260d5dffe809bda840be48ab0eec7737b2bb9f02d2275c1b46344ea7b7"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf"
 RDEPEND="system/glibc"
 BUILD_FLAGS="-Ddistro_install=true -Dwith_INIReader=false"

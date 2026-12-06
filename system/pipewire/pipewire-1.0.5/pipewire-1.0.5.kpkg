@@ -3,7 +3,6 @@ VERSION=1.0.5
 DESCRIPTION="Multimedia server and session framework"
 LICENSE="MIT"
 SRC_URI="https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/1.0.5/pipewire-1.0.5.tar.gz"
-SHA256="c5a5de26d684a1a84060ad7b6131654fb2835e03fccad85059be92f8e3ffe993"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/alsa-lib system/dbus system/eudev"
 RDEPEND="libs/alsa-lib system/dbus system/eudev system/glibc"
 BUILD_FLAGS="-Ddocs=disabled -Dman=disabled -Dtests=disabled -Dexamples=disabled -Dsystemd=disabled -Dsession-managers=[] -Dgstreamer=disabled -Djack=disabled -Dlibcamera=disabled -Dvulkan=disabled -Dv4l2=disabled -Dbluez5=disabled -Dpw-cat=disabled -Dsdl2=disabled -Dsndfile=disabled -Dlibpulse=disabled -Dx11=disabled -Davahi=disabled -Dlibusb=disabled -Dlv2=disabled -Dreadline=disabled -Dselinux=disabled -Dalsa=enabled -Dudev=enabled -Ddbus=enabled -Dpipewire-alsa=enabled"

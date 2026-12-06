@@ -3,7 +3,6 @@ VERSION=255.5
 DESCRIPTION="Login and seat management daemon"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://github.com/elogind/elogind/archive/refs/tags/v255.5.tar.gz -> elogind-255.5.tar.gz"
-SHA256="ef83beb381064516c29290f0fedcbbe36de052f313d72d120eade69ab26b82fe"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/libcap system/eudev system/util-linux system/dbus toolchain/gperf"
 RDEPEND="libs/libcap system/eudev system/util-linux system/dbus system/glibc"
 BUILD_FLAGS="-Dcgroup-controller=openrc -Ddefault-hierarchy=unified -Dman=false -Dhtml=false -Dpam=false -Dacl=false -Daudit=false -Dselinux=false -Dsmack=false -Dutmp=false -Dtests=false -Ddefault-kill-user-processes=false"

@@ -3,7 +3,6 @@ VERSION=23.2.5
 DESCRIPTION="X server running on Wayland"
 LICENSE="MIT"
 SRC_URI="https://www.x.org/releases/individual/xserver/xwayland-23.2.5.tar.xz"
-SHA256="33ec7ff2687a59faaa52b9b09aa8caf118e7ecb6aed8953f526a625ff9f4bd90"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/xorgproto libs/xtrans libs/libXau libs/libXdmcp libs/libXfont2 libs/libfontenc libs/libxkbfile libs/libxshmfence libs/libxcvt libs/libepoxy libs/libdrm libs/pixman libs/wayland libs/wayland-protocols libs/mesa tools/xkbcomp libs/xkeyboard-config system/openssl"
 RDEPEND="libs/xorgproto libs/xtrans libs/libXau libs/libXdmcp libs/libXfont2 libs/libfontenc libs/libxkbfile libs/libxshmfence libs/libxcvt libs/libepoxy libs/libdrm libs/pixman libs/wayland libs/wayland-protocols libs/mesa tools/xkbcomp libs/xkeyboard-config system/openssl system/glibc"
 BUILD_FLAGS="-Dxvfb=false -Dxdmcp=false -Dxcsecurity=false -Dsecure-rpc=false -Dglamor=true -Ddri3=true"

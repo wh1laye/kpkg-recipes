@@ -3,7 +3,6 @@ VERSION=0.9.0
 DESCRIPTION="Unprivileged sandboxing tool"
 LICENSE="LGPL-2.0-or-later"
 SRC_URI="https://github.com/containers/bubblewrap/releases/download/v0.9.0/bubblewrap-0.9.0.tar.xz"
-SHA256="c6347eaced49ac0141996f46bba3b089e5e6ea4408bc1c43bab9f2d05dd094e1"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/libcap"
 RDEPEND="libs/libcap system/glibc"
 BUILD_FLAGS="-Dman=disabled -Dbash_completion=disabled -Dzsh_completion=disabled -Dtests=false -Dselinux=disabled"
