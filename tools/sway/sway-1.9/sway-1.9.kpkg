@@ -3,6 +3,7 @@ VERSION=1.9
 DESCRIPTION="i3 compatible Wayland compositor"
 LICENSE="MIT"
 SRC_URI="https://github.com/swaywm/sway/releases/download/1.9/sway-1.9.tar.gz"
+SHA256="a63b2df8722ee595695a0ec6c84bf29a055a9767e63d8e4c07ff568cb6ee0b51"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/wlroots libs/wayland libs/wayland-protocols libs/json-c libs/pcre2 libs/pango libs/cairo libs/libxkbcommon libs/libevdev"
 RDEPEND="libs/wlroots libs/wayland libs/wayland-protocols libs/json-c libs/pcre2 libs/pango libs/cairo libs/libxkbcommon libs/libevdev system/glibc"
 BUILD_FLAGS="-Dman-pages=disabled -Dgdk-pixbuf=disabled -Dtray=disabled -Dzsh-completions=false -Dbash-completions=false -Dfish-completions=false -Ddefault-wallpaper=false"

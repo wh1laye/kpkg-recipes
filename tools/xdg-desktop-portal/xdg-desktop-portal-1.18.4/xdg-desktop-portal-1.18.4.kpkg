@@ -3,6 +3,7 @@ VERSION=1.18.4
 DESCRIPTION="Desktop integration portal service"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://github.com/flatpak/xdg-desktop-portal/releases/download/1.18.4/xdg-desktop-portal-1.18.4.tar.xz"
+SHA256="b858aa1e74e80c862790dbb912906e6eab8b1e4db9339cd759473af62b461e65"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/glib libs/json-glib libs/fuse3 tools/bubblewrap libs/gdk-pixbuf"
 RDEPEND="libs/glib libs/json-glib libs/fuse3 tools/bubblewrap libs/gdk-pixbuf system/glibc"
 BUILD_FLAGS="-Ddocbook-docs=disabled -Dman-pages=disabled -Dsystemd=disabled -Dpipewire=disabled -Dgeoclue=disabled -Dpytest=disabled -Dlibportal=disabled"

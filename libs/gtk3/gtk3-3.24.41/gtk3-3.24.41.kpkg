@@ -3,6 +3,7 @@ VERSION=3.24.41
 DESCRIPTION="GTK 3 toolkit for Wayland"
 LICENSE="LGPL-2.0-or-later"
 SRC_URI="https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.41.tar.xz"
+SHA256="47da61487af3087a94bc49296fd025ca0bc02f96ef06c556e7c8988bd651b6fa"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/glib libs/cairo libs/pango libs/gdk-pixbuf libs/at-spi2-core libs/libepoxy libs/libxkbcommon libs/wayland libs/wayland-protocols libs/fribidi libs/fontconfig libs/harfbuzz libs/shared-mime-info libs/hicolor-icon-theme"
 RDEPEND="libs/glib libs/cairo libs/pango libs/gdk-pixbuf libs/at-spi2-core libs/libepoxy libs/libxkbcommon libs/wayland libs/wayland-protocols libs/fribidi libs/fontconfig libs/harfbuzz libs/shared-mime-info libs/hicolor-icon-theme system/glibc"
 BUILD_FLAGS="-Dx11_backend=false -Dwayland_backend=true -Dbroadway_backend=false -Dintrospection=false -Ddemos=false -Dexamples=false -Dtests=false -Dinstalled_tests=false -Dgtk_doc=false -Dman=false -Dcolord=no -Dcloudproviders=false -Dtracker3=false -Dprint_backends=file -Dxinerama=no"

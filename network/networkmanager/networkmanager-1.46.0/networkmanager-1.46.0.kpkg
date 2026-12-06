@@ -3,6 +3,7 @@ VERSION=1.46.0
 DESCRIPTION="Network connection manager"
 LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
 SRC_URI="https://download.gnome.org/sources/NetworkManager/1.46/NetworkManager-1.46.0.tar.xz"
+SHA256="722649e25362693b334371473802a729b0ec9ee283375096905f868808e74068"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/glib system/dbus system/eudev libs/libndp system/util-linux"
 RDEPEND="libs/glib system/dbus system/eudev libs/libndp system/util-linux system/glibc"
 BUILD_FLAGS="-Dsystemdsystemunitdir=no -Dsystemd_journal=false -Dsession_tracking=no -Dpolkit=false -Dmodem_manager=false -Dppp=false -Dovs=false -Dselinux=false -Dqt=false -Dintrospection=false -Dvapi=false -Ddocs=false -Dman=false -Dtests=no -Dnmtui=false -Dcrypto=null -Dlibaudit=no -Diwd=false -Dteamdctl=false -Debpf=false -Dnm_cloud_setup=false -Dlibpsl=false -Dconcheck=false"

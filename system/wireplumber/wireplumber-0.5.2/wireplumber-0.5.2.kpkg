@@ -3,6 +3,7 @@ VERSION=0.5.2
 DESCRIPTION="PipeWire session and policy manager"
 LICENSE="MIT"
 SRC_URI="https://gitlab.freedesktop.org/pipewire/wireplumber/-/archive/0.5.2/wireplumber-0.5.2.tar.gz"
+SHA256="24ecc2323f7c39fe577b50903c324cfcbb77b9ea2da01baffd3467c9dbad1d8a"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf system/pipewire libs/glib libs/lua"
 RDEPEND="system/pipewire libs/glib libs/lua system/glibc"
 BUILD_FLAGS="-Dsystem-lua=true -Ddoc=disabled -Dintrospection=disabled -Dtests=false -Dsystemd=disabled -Delogind=disabled"
