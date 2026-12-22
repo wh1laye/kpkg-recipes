@@ -4,6 +4,9 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## [Unreleased]
 
+### 🐛 Fixed
+- `system/kmod` 33 and `fs/e2fsprogs` 1.47.0 download from `cdn.kernel.org`, because `mirrors.edge.kernel.org` timed out
+
 ### 🤖 CI
 #### Fixed
 - `tools/test-recipes.sh` no longer fails a Pull Request for a missing `SHA256`, which `fill-checksums` writes later; `REQUIRE_SHA256=1` keeps it an error and `release.yml` sets it
