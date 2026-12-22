@@ -6,6 +6,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ### 🐛 Fixed
 - `system/kmod` 33 and `fs/e2fsprogs` 1.47.0 download from `cdn.kernel.org`, because `mirrors.edge.kernel.org` timed out
+- `libs/libinput` 1.25.0: corrected `SHA256` to match the upstream archive
 
 ### 🤖 CI
 #### Fixed
