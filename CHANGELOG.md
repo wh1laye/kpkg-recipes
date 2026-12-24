@@ -25,6 +25,12 @@ All notable changes to the Kryonux recipe tree are recorded here.
 - `tools/changed-recipes.sh` lists the recipes changed against a base revision
 
 ### 🍳 Recipes
+#### Added
+- `tools/crackpkcs12` 0.2.11
+- `network/redir` 3.3
+- `tools/t1utils` 1.42
+- `tools/rl` 0.2.7
+- `tools/mmv` 2.10
 #### Fixed
 - `boot/limine` builds `limine-bios-cd.bin` (`--enable-bios-cd`), which the live ISO needs
 - `libs/gtk3` and `libs/xorgproto` use the correct source URLs
