@@ -1,0 +1,20 @@
+PACKAGE=libsigc
+VERSION=2.12.1
+DESCRIPTION="Typed callback library for C++"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://download.gnome.org/sources/libsigc++/2.12/libsigc++-2.12.1.tar.xz"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf"
+RDEPEND=" system/glibc"
+BUILD_FLAGS="-Dbuild-documentation=false -Dbuild-examples=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

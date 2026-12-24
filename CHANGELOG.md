@@ -4,6 +4,13 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## [Unreleased]
 
+### 🤖 CI
+- `recipes-build` compiles only new and changed recipes inside the Kryonux stage3 and keeps the state and binary packages in the `build-cache` release
+- `fill-checksums` publishes vendored sources and starts the release and build workflows after its commit
+
+### 🖥️ Desktop profile
+- Added `tools/firefox` and `tools/pavucontrol` with their missing dependencies, so every package of the installer desktop list has a recipe; the new recipes get `SHA256` from `fill-checksums`
+
 ### 🎨 Logo
 - Added `tools/neofetch`: it always starts with the blue Kryonux logo, user options still override it
 - `tools/fastfetch` ships the new Kryonux logo, so an upgrade keeps it

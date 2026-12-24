@@ -1,0 +1,21 @@
+PACKAGE=firefox
+VERSION=153.9.0
+DESCRIPTION="Mozilla Firefox ESR web browser, Wayland build"
+LICENSE="MPL-2.0"
+SRC_URI="https://archive.mozilla.org/pub/firefox/releases/153.9.0esr/source/firefox-153.9.0esr.source.tar.xz"
+DEPEND="toolchain/gcc toolchain/make toolchain/llvm toolchain/rust toolchain/cbindgen toolchain/nodejs toolchain/nasm toolchain/python toolchain/perl toolchain/m4 toolchain/pkgconf tools/zip tools/unzip libs/gtk3 libs/glib libs/alsa-lib libs/pulseaudio libs/libffi system/dbus system/zlib"
+RDEPEND="libs/gtk3 libs/glib libs/alsa-lib libs/pulseaudio libs/libffi system/dbus system/zlib libs/fontconfig libs/freetype system/glibc"
+
+configure() {
+  printf '%s\n' 'ac_add_options --enable-application=browser' 'ac_add_options --prefix=/usr' 'ac_add_options --enable-release' 'ac_add_options --enable-default-toolkit=cairo-gtk3-wayland-only' 'ac_add_options --enable-audio-backends=pulseaudio' 'ac_add_options --without-wasm-sandboxed-libraries' 'ac_add_options --disable-debug-symbols' 'ac_add_options --disable-tests' 'ac_add_options --disable-updater' 'ac_add_options --disable-crashreporter' 'mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj' > mozconfig
+}
+
+build() {
+  export MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=none MOZBUILD_STATE_PATH="$PWD/.mozbuild" SHELL=/bin/bash CC=clang CXX=clang++
+  ./mach build
+}
+
+install() {
+  export MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=none MOZBUILD_STATE_PATH="$PWD/.mozbuild" SHELL=/bin/bash
+  DESTDIR="$DESTDIR" ./mach install
+}

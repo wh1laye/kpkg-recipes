@@ -1,0 +1,19 @@
+PACKAGE=unzip
+VERSION=6.0
+DESCRIPTION="Extract ZIP archives"
+LICENSE="Info-ZIP"
+SRC_URI="https://downloads.sourceforge.net/infozip/unzip60.tar.gz"
+DEPEND="toolchain/gcc toolchain/make"
+RDEPEND=" system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -f unix/Makefile generic CC="gcc -std=gnu89" LF2=""
+}
+
+install() {
+  command install -Dm755 unzip "$DESTDIR/usr/bin/unzip"
+}

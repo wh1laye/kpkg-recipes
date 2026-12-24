@@ -1,0 +1,20 @@
+PACKAGE=glibmm
+VERSION=2.66.8
+DESCRIPTION="C++ bindings for GLib"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://download.gnome.org/sources/glibmm/2.66/glibmm-2.66.8.tar.xz"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/glib libs/libsigc"
+RDEPEND="libs/glib libs/libsigc system/glibc"
+BUILD_FLAGS="-Dbuild-documentation=false -Dbuild-examples=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

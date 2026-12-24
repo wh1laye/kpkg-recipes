@@ -1,0 +1,99 @@
+name: recipes-build
+on:
+  push:
+    branches: [master]
+    paths: ['*/*/*/**', 'tools/ci-build.sh', '.github/workflows/recipes-build.yml']
+  workflow_dispatch:
+    inputs:
+      stage3_tag:
+        description: Kryonux release tag with the stage3 archive, empty for the newest
+        default: ""
+      rebuild_all:
+        description: forget what was built before
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: recipes-build
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: wh1laye/Kryonux
+          path: kryonux
+          persist-credentials: false
+      - name: Prepare the stage3 chroot
+        env:
+          TAG: ${{ inputs.stage3_tag }}
+        run: |
+          set -eu
+          mv kryonux "$RUNNER_TEMP/kryonux"
+          sudo apt-get update -qq && sudo apt-get install -y -qq minisign
+          tags=${TAG:-$(gh release list -R wh1laye/Kryonux -L 30 --json tagName -q '.[].tagName')}
+          for t in $tags; do
+            gh release download "$t" -R wh1laye/Kryonux -p 'kryonux-stage3-amd64-*.tar.xz' -p 'kryonux-stage3-amd64-*.tar.xz.minisig' -D "$RUNNER_TEMP/s3" && break
+          done
+          f=$(ls "$RUNNER_TEMP"/s3/*.tar.xz)
+          minisign -V -p "$RUNNER_TEMP/kryonux/docs/kryonux.pub" -m "$f"
+          sudo mkdir -p /mnt/kr
+          sudo tar --xattrs --numeric-owner -xpf "$f" -C /mnt/kr
+          sudo rm -rf "$f"
+      - name: Restore the build cache
+        env:
+          FRESH: ${{ inputs.rebuild_all }}
+        run: |
+          mkdir -p cache
+          [ "$FRESH" = true ] || gh release download build-cache -D cache || echo "no cache yet"
+          touch cache/build-state.txt
+      - name: Build new and changed recipes
+        timeout-minutes: 320
+        run: |
+          set -eu
+          R=/mnt/kr
+          sudo mkdir -p "$R/var/db/repos/kpkg-recipes" "$R/var/cache/kpkg/binpkgs" "$R/var/tmp/ci-logs" "$R/var/tmp/kpkg-src"
+          tar --exclude=.git --exclude=cache -cf - . | sudo tar --no-same-owner -xf - -C "$R/var/db/repos/kpkg-recipes"
+          sudo cp -R "$RUNNER_TEMP/kryonux/kpkg/." "$R/var/tmp/kpkg-src/"
+          sudo cp cache/build-state.txt "$R/var/tmp/build-state.txt"
+          find cache -type f ! -name build-state.txt -exec sudo cp -t "$R/var/cache/kpkg/binpkgs" {} +
+          cat > "$RUNNER_TEMP/enter.sh" <<'EOS'
+          R=/mnt/kr
+          mount --make-rprivate / && mount --bind "$R" "$R" && mount --rbind /dev "$R/dev" && mount -t proc proc "$R/proc" && mount --rbind /sys "$R/sys" && mount -t tmpfs tmpfs "$R/run" || exit 1
+          rm -f "$R/etc/resolv.conf"
+          cat /etc/resolv.conf > "$R/etc/resolv.conf"
+          exec chroot "$R" /usr/bin/env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin HOME=/root TERM=xterm LANG=C.UTF-8 bash -c 'make -C /var/tmp/kpkg-src && KPKG=/var/tmp/kpkg-src/kpkg bash /var/db/repos/kpkg-recipes/tools/ci-build.sh /var/db/repos/kpkg-recipes /var/tmp/build-state.txt'
+          EOS
+          sudo unshare -m bash "$RUNNER_TEMP/enter.sh"
+      - name: Save the build cache
+        if: always()
+        run: |
+          R=/mnt/kr
+          [ -f "$R/var/tmp/build-state.txt" ] || exit 0
+          mkdir -p out
+          sudo cp "$R/var/tmp/build-state.txt" out/
+          sudo find "$R/var/cache/kpkg/binpkgs" -type f -size -2000M -exec cp -t out {} +
+          sudo chown -R "$USER" out
+          gh release view build-cache >/dev/null 2>&1 || gh release create build-cache --latest=false --title build-cache --notes "State and binary packages of recipes-build"
+          gh release upload build-cache out/* --clobber
+          cat "$R/var/tmp/ci-logs/report.txt" >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: build-logs
+          path: /mnt/kr/var/tmp/ci-logs
+          if-no-files-found: ignore
+      - name: Continue in a new run when time ran out
+        if: always()
+        run: |
+          r=$(tail -n 1 /mnt/kr/var/tmp/ci-logs/report.txt 2>/dev/null || true)
+          case $r in
+            "built=0 "*|*" left=0"|"") ;;
+            built=*) gh workflow run recipes-build.yml ;;
+          esac
