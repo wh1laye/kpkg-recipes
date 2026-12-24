@@ -1,0 +1,10 @@
+PACKAGE=e16-themes
+VERSION=1.0.3
+DESCRIPTION="All the official E16 themes"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://downloads.sourceforge.net/enlightenment/e16-themes-1.0.3.tar.gz"
+SHA256="24d53dad6308d409c51fccd4a2733a6d3e1e41f8954ac4bf5f75d596012f5bfc"
+HOMEPAGE="https://www.enlightenment.org"
+DEPEND="toolchain/gcc toolchain/make"
+RDEPEND="system/glibc"
+BUILD_FLAGS="--disable-static"

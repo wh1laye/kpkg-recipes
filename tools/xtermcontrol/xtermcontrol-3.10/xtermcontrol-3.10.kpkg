@@ -1,0 +1,10 @@
+PACKAGE=xtermcontrol
+VERSION=3.10
+DESCRIPTION="xtermcontrol enables dynamic control of XFree86 xterm properties"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://www.thrysoee.dk/xtermcontrol/xtermcontrol-3.10.tar.gz"
+SHA256="3eb97b1d9d8aae1bad4fe2c41ca3a3dbb10d2d67e6ca4599aa1f631a40503dee"
+HOMEPAGE="https://www.thrysoee.dk/xtermcontrol/"
+DEPEND="toolchain/gcc toolchain/make"
+RDEPEND="system/glibc"
+BUILD_FLAGS="--disable-static"

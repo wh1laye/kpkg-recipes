@@ -1,0 +1,10 @@
+PACKAGE=pgpdump
+VERSION=0.38
+DESCRIPTION="A PGP packet visualizer"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://www.mew.org/~kazu/proj/pgpdump/pgpdump-0.38.tar.gz"
+SHA256="a0c919aaede3191ea13528ff4ef9377c2ff7288343ff1815d4c65eff8ad1b6ec"
+HOMEPAGE="https://www.mew.org/~kazu/proj/pgpdump/"
+DEPEND="system/bzip2 system/zlib toolchain/gcc toolchain/make"
+RDEPEND="system/bzip2 system/glibc system/zlib"
+BUILD_FLAGS="--disable-static"

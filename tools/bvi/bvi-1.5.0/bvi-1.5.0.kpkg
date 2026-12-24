@@ -1,0 +1,10 @@
+PACKAGE=bvi
+VERSION=1.5.0
+DESCRIPTION="Display-oriented editor for binary files, based on the vi texteditor"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://downloads.sourceforge.net/bvi/bvi-1.5.0.src.tar.gz"
+SHA256="6540716a1a3b2b9711635108da14b26baea488881d4a682121c0bddbba6b74cb"
+HOMEPAGE="https://bvi.sourceforge.net/"
+DEPEND="system/ncurses toolchain/gcc toolchain/make"
+RDEPEND="system/glibc system/ncurses"
+BUILD_FLAGS="--disable-static"
