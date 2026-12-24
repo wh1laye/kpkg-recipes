@@ -1,0 +1,19 @@
+PACKAGE=cbindgen
+VERSION=0.29.4
+DESCRIPTION="Generate C headers from Rust code"
+LICENSE="MPL-2.0"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/cbindgen-0.29.4-vendored.tar.gz"
+DEPEND="toolchain/rust toolchain/gcc"
+RDEPEND="toolchain/gcc system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  cargo build --release --offline --locked -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  command install -Dm755 target/release/cbindgen "$DESTDIR/usr/bin/cbindgen"
+}

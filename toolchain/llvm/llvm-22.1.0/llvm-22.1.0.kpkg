@@ -1,0 +1,19 @@
+PACKAGE=llvm
+VERSION=22.1.0
+DESCRIPTION="LLVM compiler with clang and lld"
+LICENSE="Apache-2.0 WITH LLVM-exception"
+SRC_URI="https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.0/llvm-project-22.1.0.src.tar.xz"
+DEPEND="toolchain/gcc toolchain/cmake toolchain/ninja toolchain/python system/zlib"
+RDEPEND="system/zlib system/glibc"
+
+configure() {
+  cmake -S llvm -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DLLVM_ENABLE_PROJECTS="clang;lld" -DLLVM_TARGETS_TO_BUILD=X86 -DLLVM_BUILD_LLVM_DYLIB=ON -DLLVM_LINK_LLVM_DYLIB=ON -DLLVM_INSTALL_UTILS=ON -DLLVM_INCLUDE_TESTS=OFF -DLLVM_INCLUDE_BENCHMARKS=OFF
+}
+
+build() {
+  cmake --build build -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

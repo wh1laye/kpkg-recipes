@@ -1,0 +1,19 @@
+PACKAGE=zip
+VERSION=3.0
+DESCRIPTION="Create ZIP archives"
+LICENSE="Info-ZIP"
+SRC_URI="https://downloads.sourceforge.net/infozip/zip30.tar.gz"
+DEPEND="toolchain/gcc toolchain/make"
+RDEPEND=" system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -f unix/Makefile generic CC="gcc -std=gnu89"
+}
+
+install() {
+  command install -Dm755 zip "$DESTDIR/usr/bin/zip"
+}

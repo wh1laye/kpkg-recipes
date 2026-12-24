@@ -1,0 +1,20 @@
+PACKAGE=libsndfile
+VERSION=1.2.2
+DESCRIPTION="Library for sampled sound files"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf"
+RDEPEND=" system/glibc"
+BUILD_FLAGS="--disable-external-libs --disable-mpeg --disable-full-suite"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

@@ -1,0 +1,19 @@
+PACKAGE=libvorbis
+VERSION=1.3.7
+DESCRIPTION="Vorbis audio codec library"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://downloads.xiph.org/releases/vorbis/libvorbis-1.3.7.tar.xz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/libogg"
+RDEPEND="libs/libogg system/glibc"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

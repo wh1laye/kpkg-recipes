@@ -1,0 +1,20 @@
+PACKAGE=pangomm
+VERSION=2.46.4
+DESCRIPTION="C++ bindings for Pango"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://download.gnome.org/sources/pangomm/2.46/pangomm-2.46.4.tar.xz"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/pango libs/glibmm libs/cairomm"
+RDEPEND="libs/pango libs/glibmm libs/cairomm system/glibc"
+BUILD_FLAGS="-Dbuild-documentation=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

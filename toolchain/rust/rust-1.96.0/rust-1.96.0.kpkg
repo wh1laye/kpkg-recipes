@@ -1,0 +1,28 @@
+PACKAGE=rust
+VERSION=1.96.0
+DESCRIPTION="Rust compiler and cargo"
+LICENSE="Apache-2.0 OR MIT"
+SRC_URI="https://static.rust-lang.org/dist/rustc-1.96.0-src.tar.xz https://static.rust-lang.org/dist/rustc-1.95.0-x86_64-unknown-linux-gnu.tar.xz https://static.rust-lang.org/dist/cargo-1.95.0-x86_64-unknown-linux-gnu.tar.xz https://static.rust-lang.org/dist/rust-std-1.95.0-x86_64-unknown-linux-gnu.tar.xz"
+DEPEND="toolchain/gcc toolchain/make toolchain/cmake toolchain/python toolchain/llvm toolchain/pkgconf system/openssl system/zlib"
+RDEPEND="toolchain/llvm toolchain/gcc system/openssl system/zlib system/glibc"
+
+prepare() {
+  for p in rustc cargo rust-std; do
+    ./$p-1.95.0-x86_64-unknown-linux-gnu/install.sh --prefix="$PWD/stage0" --disable-ldconfig
+  done
+}
+
+configure() {
+  cd rustc-1.96.0-src
+  ./configure --prefix=/usr --sysconfdir=/etc --release-channel=stable --enable-extended --tools=cargo --enable-vendor --disable-docs --llvm-config=/usr/bin/llvm-config --enable-llvm-link-shared --local-rust-root="$PWD/../stage0"
+}
+
+build() {
+  cd rustc-1.96.0-src
+  python3 x.py build -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  cd rustc-1.96.0-src
+  DESTDIR="$DESTDIR" python3 x.py install
+}
