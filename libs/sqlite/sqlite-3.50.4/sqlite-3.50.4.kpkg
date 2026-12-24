@@ -1,0 +1,7 @@
+PACKAGE=sqlite
+VERSION=3.50.4
+DESCRIPTION="Embedded SQL database engine"
+LICENSE="blessing"
+SRC_URI="https://www.sqlite.org/2025/sqlite-autoconf-3500400.tar.gz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf system/zlib"
+RDEPEND="system/glibc system/zlib"

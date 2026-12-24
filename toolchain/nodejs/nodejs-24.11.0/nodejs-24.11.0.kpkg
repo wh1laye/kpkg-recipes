@@ -1,0 +1,20 @@
+PACKAGE=nodejs
+VERSION=24.11.0
+DESCRIPTION="Node.js JavaScript runtime"
+LICENSE="MIT"
+SRC_URI="https://nodejs.org/dist/v24.11.0/node-v24.11.0.tar.xz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf toolchain/python system/openssl system/zlib"
+RDEPEND="system/glibc system/openssl system/zlib"
+BUILD_FLAGS="--shared-openssl --shared-zlib"
+
+configure() {
+  ./configure --prefix=/usr ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}
