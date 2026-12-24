@@ -3,6 +3,7 @@ VERSION=24.11.0
 DESCRIPTION="Node.js JavaScript runtime"
 LICENSE="MIT"
 SRC_URI="https://nodejs.org/dist/v24.11.0/node-v24.11.0.tar.xz"
+SHA256="cf9c906d46446471f955b1f2c6ace8a461501d82d27e1ae8595dcb3b0e2c312a"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf toolchain/python system/openssl system/zlib"
 RDEPEND="system/glibc system/openssl system/zlib"
 BUILD_FLAGS="--shared-openssl --shared-zlib"
