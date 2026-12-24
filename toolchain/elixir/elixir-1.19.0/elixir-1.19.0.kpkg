@@ -3,6 +3,7 @@ VERSION=1.19.0
 DESCRIPTION="Elixir programming language"
 LICENSE="Apache-2.0"
 SRC_URI="https://github.com/elixir-lang/elixir/archive/refs/tags/v1.19.0.tar.gz -> elixir-1.19.0.tar.gz"
+SHA256="99a684045b49f9c5005a1aa8278e1bac8c3769e0a5a13c05ef80b69113029234"
 DEPEND="toolchain/erlang toolchain/make"
 RDEPEND="toolchain/erlang system/glibc"
 

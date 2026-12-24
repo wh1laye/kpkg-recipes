@@ -1,0 +1,18 @@
+${c1}oooooooo            +oooooooo+
+${c1}oddddddo${c4}:::${c1}       +oddddddo+${c4}::::
+${c1}oddddddo${c4}:::${c1}     +oddddddo+${c4}::::
+${c1}oddddddo${c4}:::${c1}   yoddddddo+${c4}::::
+${c1}oddddddo${c4}:::${c1} yoddddddo+${c4}::::
+${c1}oddddddo${c4}::${c1}yodddddoo+${c4}::::
+${c2}odddddddyoddddddy+${c4}::::
+${c2}odddddddddddddd+${c4}::::
+${c2}odddddddddddddddy${c4}:
+${c2}odddddddoddddddddo+
+${c2}oddddddo${c4}:${c2}yoddddddddy+
+${c2}oddddddo${c4}:::${c2}yodddddmmoy${c4}:
+${c3}oddddddo${c4}:::${c3}  yoddmmmmmoy
+${c3}oddddddo${c4}:::${c3}    yommmmmmmo+
+${c3}oddddddo${c4}:::${c3}      yommmmmmmy+
+${c3}oddddddo${c4}:::${c3}        yommmmmmoy${c4}:
+${c3}oooooooo${c4}:::${c3}          yooooooooy
+${c3}  ${c4}:::::::::${c3}            ${c4}::::::::::

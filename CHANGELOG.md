@@ -4,6 +4,12 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## [Unreleased]
 
+### 🎨 Logo
+- Added `tools/neofetch`: it always starts with the blue Kryonux logo, user options still override it
+- `tools/fastfetch` ships the new Kryonux logo, so an upgrade keeps it
+- `tools/fastfetch` now depends on `toolchain/cmake`, which its build needs
+- Removed the committed Python cache of `tools/factory`
+
 ### 🍳 Languages
 - Added `toolchain/ruby`, `php`, `nodejs`, `erlang`, `elixir`, `libs/libyaml` and `sqlite`
 - `libs/shared-mime-info` uses the `.tar.bz2` archive and its `SHA256`

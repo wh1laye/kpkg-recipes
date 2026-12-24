@@ -3,6 +3,7 @@ VERSION=8.4.14
 DESCRIPTION="PHP command line interpreter"
 LICENSE="PHP-3.01"
 SRC_URI="https://www.php.net/distributions/php-8.4.14.tar.xz"
+SHA256="bac90ee7cf738e814c89b6b27d4d2c4b70e50942a420837e1a22f5fd5f9867a3"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf system/openssl system/zlib libs/libxml2 libs/sqlite"
 RDEPEND="system/glibc system/openssl system/zlib libs/libxml2 libs/sqlite"
 BUILD_FLAGS="--with-openssl --with-zlib --disable-cgi"
