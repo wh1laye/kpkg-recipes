@@ -8,6 +8,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 - `tools/factory/gentoo.py` ports simple Gentoo packages (EAPI 8, no custom phases) into recipes and checks the archive against the `Manifest`; the `gentoo-port` workflow runs it and opens a Pull Request
 
 ### 🐛 Fixed
+- `libs/libinput` 1.25.0: use the `SHA256` of the `.tar.gz` archive
 - `system/kmod` 33 and `fs/e2fsprogs` 1.47.0 download from `cdn.kernel.org`, because `mirrors.edge.kernel.org` timed out
 - `libs/libinput` 1.25.0: corrected `SHA256` to match the upstream archive
 
