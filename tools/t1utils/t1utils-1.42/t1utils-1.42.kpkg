@@ -1,0 +1,10 @@
+PACKAGE=t1utils
+VERSION=1.42
+DESCRIPTION="Type 1 Font utilities"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://www.lcdf.org/type/t1utils-1.42.tar.gz"
+SHA256="61877935b1987044ddff4bb90a05200ca7164678a355e170bf5f1a5556cc9f29"
+HOMEPAGE="https://www.lcdf.org/type/#t1utils"
+DEPEND="toolchain/gcc toolchain/make"
+RDEPEND="system/glibc"
+BUILD_FLAGS="--disable-static"

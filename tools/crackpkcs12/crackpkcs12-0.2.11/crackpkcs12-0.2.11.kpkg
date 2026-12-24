@@ -1,0 +1,9 @@
+PACKAGE=crackpkcs12
+VERSION=0.2.11
+DESCRIPTION="Multithreaded program to crack PKCS#12 files"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://downloads.sourceforge.net/crackpkcs12/crackpkcs12-0.2.11.tar.gz"
+SHA256="9cfd0aa1160545810404fff60234c7b6372ce7fcf9df392a7944366cae3fbf25"
+DEPEND="system/openssl toolchain/gcc toolchain/make"
+RDEPEND="system/glibc system/openssl"
+BUILD_FLAGS="--disable-static"

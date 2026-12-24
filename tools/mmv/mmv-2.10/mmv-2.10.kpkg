@@ -1,0 +1,10 @@
+PACKAGE=mmv
+VERSION=2.10
+DESCRIPTION="Move/copy/append/link multiple files according to a set of wildcard patterns"
+LICENSE="LGPL-2.0-only"
+SRC_URI="https://github.com/rrthomas/mmv/releases/download/v2.10/mmv-2.10.tar.gz"
+SHA256="2bbba14c099b512b4a7e9effacec53caa06998069d108a5669ff424ffc879d03"
+HOMEPAGE="https://github.com/rrthomas/mmv"
+DEPEND="toolchain/gcc toolchain/make"
+RDEPEND="system/glibc"
+BUILD_FLAGS="--disable-static"
