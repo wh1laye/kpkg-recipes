@@ -3,6 +3,7 @@ VERSION=0.30
 DESCRIPTION="Event sound library"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://deb.debian.org/debian/pool/main/libc/libcanberra/libcanberra_0.30.orig.tar.xz -> libcanberra-0.30.tar.xz"
+SHA256="c2b671e67e0c288a69fc33dc1b6f1b534d07882c2aceed37004bf48c601afa72"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf toolchain/libtool libs/libvorbis libs/gtk3 libs/alsa-lib"
 RDEPEND="libs/libvorbis libs/gtk3 libs/alsa-lib toolchain/libtool system/glibc"
 BUILD_FLAGS="--disable-oss --enable-alsa --disable-pulse --disable-gstreamer --disable-tdb --disable-udev --disable-gtk --enable-gtk3 --disable-gtk-doc --disable-lynx"

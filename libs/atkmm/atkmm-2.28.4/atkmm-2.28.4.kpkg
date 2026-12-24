@@ -3,6 +3,7 @@ VERSION=2.28.4
 DESCRIPTION="C++ bindings for ATK"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://download.gnome.org/sources/atkmm/2.28/atkmm-2.28.4.tar.xz"
+SHA256="0a142a8128f83c001efb8014ee463e9a766054ef84686af953135e04d28fdab3"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/at-spi2-core libs/glibmm"
 RDEPEND="libs/at-spi2-core libs/glibmm system/glibc"
 BUILD_FLAGS="-Dbuild-documentation=false"

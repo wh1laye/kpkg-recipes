@@ -3,6 +3,7 @@ VERSION=0.29.4
 DESCRIPTION="Generate C headers from Rust code"
 LICENSE="MPL-2.0"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/cbindgen-0.29.4-vendored.tar.gz"
+SHA256="de87fa120f3760600bbb22a9328e1bdfeaaccc0bfcfa6d28d846c62a3e570c2e"
 DEPEND="toolchain/rust toolchain/gcc"
 RDEPEND="toolchain/gcc system/glibc"
 

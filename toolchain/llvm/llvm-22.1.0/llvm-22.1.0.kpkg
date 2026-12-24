@@ -3,6 +3,7 @@ VERSION=22.1.0
 DESCRIPTION="LLVM compiler with clang and lld"
 LICENSE="Apache-2.0 WITH LLVM-exception"
 SRC_URI="https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.0/llvm-project-22.1.0.src.tar.xz"
+SHA256="25d2e2adc4356d758405dd885fcfd6447bce82a90eb78b6b87ce0934bd077173"
 DEPEND="toolchain/gcc toolchain/cmake toolchain/ninja toolchain/python system/zlib"
 RDEPEND="system/zlib system/glibc"
 

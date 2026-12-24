@@ -3,6 +3,7 @@ VERSION=1.2.2
 DESCRIPTION="Library for sampled sound files"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz"
+SHA256="3799ca9924d3125038880367bf1468e53a1b7e3686a934f098b7e1d286cdb80e"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf"
 RDEPEND=" system/glibc"
 BUILD_FLAGS="--disable-external-libs --disable-mpeg --disable-full-suite"

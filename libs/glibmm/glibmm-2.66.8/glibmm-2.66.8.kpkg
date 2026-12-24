@@ -3,6 +3,7 @@ VERSION=2.66.8
 DESCRIPTION="C++ bindings for GLib"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://download.gnome.org/sources/glibmm/2.66/glibmm-2.66.8.tar.xz"
+SHA256="64f11d3b95a24e2a8d4166ecff518730f79ecc27222ef41faf7c7e0340fc9329"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/glib libs/libsigc"
 RDEPEND="libs/glib libs/libsigc system/glibc"
 BUILD_FLAGS="-Dbuild-documentation=false -Dbuild-examples=false"
