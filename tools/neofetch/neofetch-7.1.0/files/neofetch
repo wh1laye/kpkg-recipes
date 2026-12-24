@@ -1,0 +1,3 @@
+#!/bin/sh
+exec /usr/lib/neofetch/neofetch --ascii --source /etc/xdg/neofetch/kryonux.txt \
+  --ascii_colors 117 75 33 24 75 33 --colors 75 75 75 240 75 250 "$@"

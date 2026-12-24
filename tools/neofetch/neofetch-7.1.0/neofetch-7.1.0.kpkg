@@ -1,0 +1,24 @@
+PACKAGE=neofetch
+VERSION=7.1.0
+DESCRIPTION="System information script with the Kryonux logo"
+HOMEPAGE="https://github.com/dylanaraps/neofetch"
+LICENSE="MIT"
+SRC_URI="https://github.com/dylanaraps/neofetch/archive/refs/tags/7.1.0.tar.gz -> neofetch-7.1.0.tar.gz"
+SHA256="58a95e6b714e41efc804eca389a223309169b2def35e57fa934482a6b47c27e7"
+DEPEND="toolchain/make"
+RDEPEND="system/glibc system/coreutils"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  make PREFIX=/usr DESTDIR="$DESTDIR" install
+  command install -Dm755 "$DESTDIR/usr/bin/neofetch" "$DESTDIR/usr/lib/neofetch/neofetch"
+  command install -m755 "$FILESDIR/neofetch" "$DESTDIR/usr/bin/neofetch"
+  command install -Dm644 "$FILESDIR/kryonux.txt" "$DESTDIR/etc/xdg/neofetch/kryonux.txt"
+}
