@@ -1,0 +1,10 @@
+PACKAGE=e16-docs
+VERSION=0.16.8.0.2
+DESCRIPTION="The E16 online help"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://downloads.sourceforge.net/enlightenment/e16-docs-0.16.8.0.2.tar.gz"
+SHA256="b8d8e0caf45931ce672fa5088a963685533a65a9a8cfeee15239d96f3b91593f"
+HOMEPAGE="https://www.enlightenment.org"
+DEPEND="toolchain/gcc toolchain/make"
+RDEPEND="system/glibc"
+BUILD_FLAGS="--disable-static"

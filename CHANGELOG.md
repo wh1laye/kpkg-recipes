@@ -27,6 +27,14 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ### 🍳 Recipes
 #### Added
+- `tools/e16-themes` 1.0.3
+- `tools/xtermcontrol` 3.10
+- `network/bwping` 2.6
+- `tools/eglexternalplatform` 1.2.1
+- `tools/cpuid2cpuflags` 18
+- `tools/bvi` 1.5.0
+- `tools/e16-docs` 0.16.8.0.2
+- `tools/pgpdump` 0.38
 - `tools/crackpkcs12` 0.2.11
 - `network/redir` 3.3
 - `tools/t1utils` 1.42

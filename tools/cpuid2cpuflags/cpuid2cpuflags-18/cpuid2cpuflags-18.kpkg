@@ -1,0 +1,10 @@
+PACKAGE=cpuid2cpuflags
+VERSION=18
+DESCRIPTION="Tool to guess CPU_FLAGS_* flags for the host"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://distfiles.gentoo.org/pub/dev/mgorny%40gentoo.org/cpuid2cpuflags/cpuid2cpuflags-18.tar.bz2"
+SHA256="d2ce1dbdb58911d61807dcdd98c59a7e83df9168fa2091025b861e926c6ed30d"
+HOMEPAGE="https://gitweb.gentoo.org/proj/cpuid2cpuflags.git/"
+DEPEND="toolchain/gcc toolchain/make"
+RDEPEND="system/glibc"
+BUILD_FLAGS="--disable-static"

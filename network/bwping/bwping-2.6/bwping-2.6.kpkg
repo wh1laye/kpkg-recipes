@@ -1,0 +1,10 @@
+PACKAGE=bwping
+VERSION=2.6
+DESCRIPTION="A tool to measure bandwidth and RTT between two hosts using ICMP"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/oleg-derevenetz/bwping/releases/download/RELEASE_2.6/bwping-2.6.tar.gz"
+SHA256="e8f183c63a0eb58f8e6cb992ae916fc91eea12450a7f1051b193f0c5890e7d30"
+HOMEPAGE="https://bwping.sourceforge.io/"
+DEPEND="toolchain/gcc toolchain/make"
+RDEPEND="system/glibc"
+BUILD_FLAGS="--disable-static"
