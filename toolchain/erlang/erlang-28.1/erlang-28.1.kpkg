@@ -1,0 +1,7 @@
+PACKAGE=erlang
+VERSION=28.1
+DESCRIPTION="Erlang programming language and OTP libraries"
+LICENSE="Apache-2.0"
+SRC_URI="https://github.com/erlang/otp/releases/download/OTP-28.1/otp_src_28.1.tar.gz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf toolchain/perl system/openssl system/ncurses system/zlib"
+RDEPEND="system/glibc system/openssl system/ncurses system/zlib"

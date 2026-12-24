@@ -1,0 +1,20 @@
+PACKAGE=php
+VERSION=8.4.14
+DESCRIPTION="PHP command line interpreter"
+LICENSE="PHP-3.01"
+SRC_URI="https://www.php.net/distributions/php-8.4.14.tar.xz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf system/openssl system/zlib libs/libxml2 libs/sqlite"
+RDEPEND="system/glibc system/openssl system/zlib libs/libxml2 libs/sqlite"
+BUILD_FLAGS="--with-openssl --with-zlib --disable-cgi"
+
+configure() {
+  ./configure --prefix=/usr --sysconfdir=/etc ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make INSTALL_ROOT="$DESTDIR" install
+}

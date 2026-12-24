@@ -4,6 +4,11 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## [Unreleased]
 
+### 🍳 Languages
+- Added `toolchain/ruby`, `php`, `nodejs`, `erlang`, `elixir`, `libs/libyaml` and `sqlite`
+- `libs/shared-mime-info` uses the `.tar.bz2` archive and its `SHA256`
+- The `gentoo-port` workflow no longer commits Python cache files
+
 ### ✨ Added
 - `tools/factory/gentoo.py` ports simple Gentoo packages (EAPI 8, no custom phases) into recipes and checks the archive against the `Manifest`; the `gentoo-port` workflow runs it and opens a Pull Request
 

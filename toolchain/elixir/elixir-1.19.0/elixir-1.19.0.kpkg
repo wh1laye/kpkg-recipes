@@ -1,0 +1,19 @@
+PACKAGE=elixir
+VERSION=1.19.0
+DESCRIPTION="Elixir programming language"
+LICENSE="Apache-2.0"
+SRC_URI="https://github.com/elixir-lang/elixir/archive/refs/tags/v1.19.0.tar.gz -> elixir-1.19.0.tar.gz"
+DEPEND="toolchain/erlang toolchain/make"
+RDEPEND="toolchain/erlang system/glibc"
+
+configure() {
+  true
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make PREFIX=/usr DESTDIR="$DESTDIR" install
+}

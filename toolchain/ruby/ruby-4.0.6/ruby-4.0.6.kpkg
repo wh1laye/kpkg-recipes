@@ -1,0 +1,8 @@
+PACKAGE=ruby
+VERSION=4.0.6
+DESCRIPTION="Ruby programming language"
+LICENSE="Ruby OR BSD-2-Clause"
+SRC_URI="https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.6.tar.gz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf system/openssl system/zlib system/readline libs/libffi libs/libyaml"
+RDEPEND="system/glibc system/openssl system/zlib system/readline libs/libffi libs/libyaml"
+BUILD_FLAGS="--enable-shared --disable-install-doc"
