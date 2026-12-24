@@ -1,0 +1,55 @@
+name: gentoo-port
+on:
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: "category/name from the Gentoo tree, separated by spaces; empty picks packages automatically"
+        required: false
+        default: ""
+      count:
+        description: "how many packages to pick automatically"
+        required: false
+        default: "5"
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  port:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: wh1laye/Kryonux
+          path: kryonux
+          persist-credentials: false
+      - name: Move Kryonux out of the recipe tree
+        run: |
+          mv "$GITHUB_WORKSPACE/kryonux" "$RUNNER_TEMP/kryonux"
+          echo "KRYONUX_DIR=$RUNNER_TEMP/kryonux" >> "$GITHUB_ENV"
+      - name: Build kpkg
+        run: make -C "$KRYONUX_DIR"/kpkg
+      - name: Get the Gentoo tree
+        run: git clone --quiet --depth 1 https://github.com/gentoo-mirror/gentoo.git "$RUNNER_TEMP/gentoo"
+      - name: Port recipes
+        env:
+          PACKAGES: ${{ inputs.packages }}
+          COUNT: ${{ inputs.count }}
+        run: |
+          set -f
+          python3 tools/factory/gentoo.py --tree "$RUNNER_TEMP/gentoo" --kpkg "$KRYONUX_DIR/kpkg/kpkg" --count "$COUNT" --report "$RUNNER_TEMP/report.md" $PACKAGES || { cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"; echo "::error::nothing was ported, see the summary"; exit 1; }
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Check the tree
+        run: KPKG="$KRYONUX_DIR/kpkg/kpkg" bash tools/test-recipes.sh
+      - name: Open a Pull Request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch=gentoo-port/$GITHUB_RUN_ID
+          git config user.name "The Kryonux Project"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -A
+          git commit -m "feat: add recipes ported from the gentoo tree"
+          git push origin "$branch"
+          gh pr create --base "$GITHUB_REF_NAME" --head "$branch" --title "Add ported recipes" --body-file "$RUNNER_TEMP/report.md"

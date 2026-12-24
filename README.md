@@ -61,6 +61,10 @@ Read [RECIPES.md](RECIPES.md). It describes every field and build function and w
 
 Please read [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
+## 🔁 Porting from Gentoo
+
+Run the **gentoo-port** workflow from the Actions tab. Give package names such as `app-misc/name`, or leave the field empty to pick packages automatically. Only simple EAPI 8 packages without patches or custom phases are ported, the others are listed with the reason. The result arrives as a Pull Request; build each recipe on Kryonux before merging.
+
 ## 📜 License
 
 Copyright © 2026 The Kryonux Project. Released under the [GNU General Public License v3.0](LICENSE). Each packaged program keeps its own license, named in the recipe. See [NOTICE](NOTICE) for brand rules.
