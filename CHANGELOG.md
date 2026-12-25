@@ -11,6 +11,8 @@ All notable changes to the Kryonux recipe tree are recorded here.
 - The recipe factory, the Gentoo porter and the `recipes-build` workflow
 
 ### 🔧 Fixed
+- `binpkgs` rejects a `binhost.pub` or `BINPKG_KEY` that is not a minisign key with a clear message, before the build for the public key
+- The `binpkgs` key setup uses `-E`, because minisign 2.0 creates SLH-DSA keys by default, which older minisign cannot use
 - `check-sources` compares every source with its own checksum, so recipes with several sources no longer fail the release
 
 ### 📦 Added

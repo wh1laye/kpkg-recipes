@@ -8,6 +8,8 @@ OUT=$(realpath "$OUT")
 key=$(mktemp)
 trap 'rm -f "$key"' EXIT
 printf '%s\n' "$BINPKG_KEY" | tr -d '\r' > "$key"
+sed -n 2p "$PUB" | tr -d '\r' | grep -qxE 'RW[A-Za-z0-9+/]{54}' || { echo "::error::binhost.pub is not a minisign public key, generate a new pair with minisign -G -W -E" >&2; exit 1; }
+sed -n 2p "$key" | grep -qxE 'RW[A-Za-z0-9+/]{209}=' || { echo "::error::BINPKG_KEY must hold the whole minisign secret key file, generate it with minisign -G -W -E" >&2; exit 1; }
 cd "$REPO"
 TAG=${TAG:-binpkgs}
 KEEP_DAYS=${KEEP_DAYS:-14}
