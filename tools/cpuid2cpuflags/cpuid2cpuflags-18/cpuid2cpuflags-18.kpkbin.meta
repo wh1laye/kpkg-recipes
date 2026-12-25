@@ -1,0 +1,6 @@
+key=622f4a21816f8e83071ff359103f1b5bd149ceb2ac593a4f3e3d0d22f81fadac
+sha256=bfc74d37df20ab0908ade7b681fa0175fad0f9e283d16e930330aa9694323443
+package=tools/cpuid2cpuflags-18
+arch=x86_64
+parts=1
+file=tools-cpuid2cpuflags-18-622f4a21816f8e83.kpkbin
