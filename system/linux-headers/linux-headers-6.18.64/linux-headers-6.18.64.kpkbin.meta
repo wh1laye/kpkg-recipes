@@ -1,0 +1,6 @@
+key=9f434a98b982270d3b5fdc8173d4c8a9e21ecf088071cde3ceceb22fda22bf5a
+sha256=889bb1b291d59e689bdcadf94611fcfa766a8b88e88b58e45a7aff062327344f
+package=system/linux-headers-6.18.64
+arch=x86_64
+parts=1
+file=system-linux-headers-6.18.64-9f434a98b982270d.kpkbin
