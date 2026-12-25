@@ -1,0 +1,6 @@
+key=cd1aef1b11c241ecfe02a5463d602023e39a30749b4f0a0d9d3f207a9e355b12
+sha256=5b284fce772de22433813f6251d78265aaa50edd506d0af701a846b40479b889
+package=libs/wayland-1.26.0
+arch=x86_64
+parts=1
+file=libs-wayland-1.26.0-cd1aef1b11c241ec.kpkbin
