@@ -1,0 +1,6 @@
+key=11eee92f39b4dee7f4837ea362b8bacc985f1ba3bc28f216430288e06f2a280e
+sha256=c76607517011b5cd7a8b4132f19b71e7f25cdcda2bbfa211b8c2ab788d57a7fb
+package=toolchain/gettext-0.23.2
+arch=x86_64
+parts=1
+file=toolchain-gettext-0.23.2-11eee92f39b4dee7.kpkbin
