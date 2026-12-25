@@ -1,0 +1,6 @@
+key=da6b39cdd48aa25cf3a3bd6ff990aad4d235da290c8cf44220cc83a6e3e0b7a5
+sha256=31d0f1d35a246f8280c448935737b899c8840517d255d228d5f1d3bcad3da0ba
+package=tools/xkbcomp-1.4.7
+arch=x86_64
+parts=1
+file=tools-xkbcomp-1.4.7-da6b39cdd48aa25c.kpkbin
