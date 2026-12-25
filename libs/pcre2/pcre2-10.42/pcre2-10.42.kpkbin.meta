@@ -1,0 +1,6 @@
+key=f89b42ef42c97eb8d2faf729e841ad686051a28e635aa8110a05308cee8f3adf
+sha256=e324e31ed2ca295db0adc177203587b6d6909d4806965dac2ade7b2f6cd344eb
+package=libs/pcre2-10.42
+arch=x86_64
+parts=1
+file=libs-pcre2-10.42-f89b42ef42c97eb8.kpkbin
