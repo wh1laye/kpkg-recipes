@@ -2,6 +2,15 @@
 
 All notable changes to the Kryonux recipe tree are recorded here.
 
+## Unreleased
+
+- Fixed `libs/glib` and `libs/glib-gir` 2.90.3: added the missing `gvdb` sources
+- Fixed `libs/libxkbcommon` 1.13.3: restored the dependencies and disabled X11
+- Fixed `toolchain/ruby`: removed `--enable-wide-getaddrinfo`
+- Fixed `libs/hyprwire` with GCC 14 headers: replaced `append_range`
+- Fixed `libs/hyprtoolkit`: added the missing dependencies
+- Added `libs/iniparser` 4.2.6
+
 ## [Unreleased]
 
 ### Checksums and automation

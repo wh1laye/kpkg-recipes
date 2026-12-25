@@ -2,14 +2,19 @@ PACKAGE=glib
 VERSION=2.90.3
 DESCRIPTION="glib for the GNOME stack"
 LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
-SRC_URI="https://github.com/GNOME/glib/archive/refs/tags/2.90.3.tar.gz -> glib-2.90.3.tar.gz"
-SHA256="88b41b75f2297afb0bbcc487c53c3fb27d574e93812f662ec240a94987109c05"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libffi libs/pcre2 system/zlib"
+SRC_URI="https://github.com/GNOME/glib/archive/refs/tags/2.90.3.tar.gz -> glib-2.90.3.tar.gz https://github.com/GNOME/gvdb/archive/2b42fc75f09dbe1cd1057580b5782b08f2dcb400.tar.gz -> gvdb-2b42fc75f09dbe1cd1057580b5782b08f2dcb400.tar.gz"
+SHA256="88b41b75f2297afb0bbcc487c53c3fb27d574e93812f662ec240a94987109c05 069a00aa1fc893f18423602f4e095583be5a220429f6e8a58d70511490b4b019"
+DEPEND="libs/python-packaging toolchain/python toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libffi libs/pcre2 system/zlib"
 RDEPEND="libs/libffi libs/pcre2 system/zlib system/glibc"
-BUILD_FLAGS="-Dintrospection=disabled"
+BUILD_FLAGS="-Dintrospection=disabled -Dtests=false -Dselinux=disabled -Dlibmount=disabled -Dman-pages=disabled -Ddocumentation=false -Dnls=disabled -Dsysprof=disabled -Dlibelf=disabled"
+
+prepare() {
+  rm -rf glib-2.90.3/subprojects/gvdb
+  cp -r gvdb-2b42fc75f09dbe1cd1057580b5782b08f2dcb400 glib-2.90.3/subprojects/gvdb
+}
 
 configure() {
-  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+  meson setup build glib-2.90.3 --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
 }
 
 build() {

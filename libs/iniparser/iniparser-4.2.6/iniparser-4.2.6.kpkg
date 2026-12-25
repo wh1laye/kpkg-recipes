@@ -1,0 +1,22 @@
+PACKAGE=iniparser
+VERSION=4.2.6
+DESCRIPTION="INI file parsing library"
+HOMEPAGE="https://github.com/ndevilla/iniparser"
+LICENSE="MIT"
+SRC_URI="https://github.com/ndevilla/iniparser/archive/refs/tags/v4.2.6.tar.gz -> iniparser-4.2.6.tar.gz"
+SHA256="a0bd370713a744b1fa8ec27bba889ebf9dbd43060ec92e07fbe91fb43e3cb3ac"
+DEPEND="toolchain/gcc toolchain/cmake toolchain/ninja toolchain/pkgconf"
+RDEPEND="system/glibc"
+BUILD_FLAGS="-DBUILD_DOCS=OFF -DBUILD_EXAMPLES=OFF -DBUILD_TESTING=OFF"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

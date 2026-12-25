@@ -4,8 +4,9 @@ DESCRIPTION="libxkbcommon for the desktop stack"
 LICENSE="MIT"
 SRC_URI="https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.13.3.tar.gz -> libxkbcommon-1.13.3.tar.gz"
 SHA256="b50339154ec5351fe985cfa874cd3367e1e656b2688a1f23f3ed856fbb94d6f2"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja"
-RDEPEND="system/glibc"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/wayland libs/wayland-protocols libs/xkeyboard-config toolchain/bison libs/libxcb libs/libxml2"
+RDEPEND="libs/wayland libs/wayland-protocols libs/xkeyboard-config system/glibc libs/libxcb libs/libxml2"
+BUILD_FLAGS="-Denable-x11=false -Denable-docs=false -Denable-tools=false -Denable-wayland=true -Denable-bash-completion=false"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
