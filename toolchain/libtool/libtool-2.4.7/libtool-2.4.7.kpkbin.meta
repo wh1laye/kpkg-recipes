@@ -1,0 +1,6 @@
+key=aad9a770c50f080a4afc775b2b739191fd6591040ef8c673223f25c4812d18f1
+sha256=3e520384bda62aa864b829ffa7cf0d6bec86967688933f4abfb64af21d8c673a
+package=toolchain/libtool-2.4.7
+arch=x86_64
+parts=1
+file=toolchain-libtool-2.4.7-aad9a770c50f080a.kpkbin
