@@ -1,0 +1,6 @@
+key=b1d873478a9f44e641e4639f594dd091c26a21b9d87082aa448c47aa71ffe459
+sha256=1f5b8d2f3ebb0d3b50e49c582dd6418181ca2cc4f25808a4eea1a26718d04d36
+package=libs/nghttp2-1.66.0
+arch=x86_64
+parts=1
+file=libs-nghttp2-1.66.0-b1d873478a9f44e6.kpkbin
