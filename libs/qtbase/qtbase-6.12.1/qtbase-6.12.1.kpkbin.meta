@@ -1,0 +1,6 @@
+key=655b844ad21c7a7ffa1d05e9816b53456beac5e52ea403b00e0d9436254247e0
+sha256=4cea2d1c57837d52581fb5ff9f3f38c5039b05e77d84f3366d0efa6d214f345b
+package=libs/qtbase-6.12.1
+arch=x86_64
+parts=1
+file=libs-qtbase-6.12.1-655b844ad21c7a7f.kpkbin
