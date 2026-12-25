@@ -1,0 +1,6 @@
+key=793f65358dffe01b6dbc1c48ba8b14111b1034ba62f03d50c10f57ea796c57b0
+sha256=161f00c83f58df4bad28472fdae86d3fa3c8a269bc48431a2e70a169fe408c2d
+package=toolchain/binutils-2.43.1
+arch=x86_64
+parts=1
+file=toolchain-binutils-2.43.1-793f65358dffe01b.kpkbin
