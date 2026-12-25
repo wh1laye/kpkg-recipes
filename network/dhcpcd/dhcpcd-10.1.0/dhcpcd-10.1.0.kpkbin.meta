@@ -1,0 +1,6 @@
+key=7c4ea863ac605a70432559ddf7f0c77ed51731fcda38993a00649e6f4237ee42
+sha256=d434afefe1018c8417196ef19b048729a845e49b6279f3ee3f9882985e829eb8
+package=network/dhcpcd-10.1.0
+arch=x86_64
+parts=1
+file=network-dhcpcd-10.1.0-7c4ea863ac605a70.kpkbin
