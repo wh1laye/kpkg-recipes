@@ -23,11 +23,15 @@ if [ "${1:-}" = "--one" ]; then
       https://ftpmirror.gnu.org/gnu/*) printf '%s\n' "https://ftp.gnu.org/gnu/${u#https://ftpmirror.gnu.org/gnu/}" ;;
     esac
   }
+  read -r -a sums <<< "$SHA256"
+  i=0
   for url in $SRC_URI; do
     case $url in
       http://*|https://*|ftp://*) ;;
       *) continue ;;
     esac
+    want=${sums[$i]:-}
+    i=$((i+1))
     sum=""
     http_bad=0
     tmp=$(mktemp)
@@ -41,9 +45,9 @@ if [ "${1:-}" = "--one" ]; then
     if [ -z "$sum" ]; then
       if [ "$http_bad" = 1 ]; then printf 'FAIL  %s: %s returns an HTTP error\n' "$rel" "$url"; exit 1; fi
       printf 'WARN  %s: %s could not be reached, skipped\n' "$rel" "$url"
-      exit 0
+      continue
     fi
-    if [ "$sum" != "$SHA256" ]; then printf 'FAIL  %s: SHA256 mismatch for %s (recipe %s, source %s)\n' "$rel" "$url" "$SHA256" "$sum"; exit 1; fi
+    if [ "$sum" != "$want" ]; then printf 'FAIL  %s: SHA256 mismatch for %s (recipe %s, source %s)\n' "$rel" "$url" "$want" "$sum"; exit 1; fi
     printf 'PASS  %s\n' "$rel"
   done
   exit 0

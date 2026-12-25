@@ -22,5 +22,3 @@ jobs:
         run: make -C "$KRYONUX_DIR"/kpkg
       - name: Check recipes
         run: KPKG="$KRYONUX_DIR/kpkg/kpkg" bash tools/test-recipes.sh
-      - name: Test the Gentoo porter
-        run: KPKG="$KRYONUX_DIR/kpkg/kpkg" bash tools/factory/test-gentoo.sh

@@ -41,4 +41,3 @@ jobs:
           git commit -m "chore: fill SHA256 checksums"
           git push
           gh workflow run release.yml
-          gh workflow run recipes-build.yml

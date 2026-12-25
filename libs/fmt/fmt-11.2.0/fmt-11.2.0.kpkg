@@ -1,0 +1,20 @@
+PACKAGE=fmt
+VERSION=11.2.0
+DESCRIPTION="Formatting library for C++"
+LICENSE="MIT"
+SRC_URI="https://github.com/fmtlib/fmt/archive/refs/tags/11.2.0.tar.gz -> fmt-11.2.0.tar.gz"
+DEPEND="toolchain/gcc toolchain/cmake toolchain/ninja"
+RDEPEND=" system/glibc"
+BUILD_FLAGS="-DBUILD_SHARED_LIBS=ON -DFMT_TEST=OFF -DFMT_DOC=OFF"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

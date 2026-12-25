@@ -4,9 +4,17 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## [Unreleased]
 
+### 🧹 Removed
+- The recipe factory, the Gentoo porter and the `recipes-build` workflow
+
+### 🔧 Fixed
+- `check-sources` compares every source with its own checksum, so recipes with several sources no longer fail the release
+
+### 📦 Added
+- `tools/mpv` and `tools/waybar` with `ffmpeg`, `libplacebo`, `libass`, codecs and C++ libraries
+
 ### 🤖 CI
-- `recipes-build` compiles only new and changed recipes inside the Kryonux stage3 and keeps the state and binary packages in the `build-cache` release
-- `fill-checksums` publishes vendored sources and starts the release and build workflows after its commit
+- `fill-checksums` publishes vendored sources and starts the release workflow after its commit
 
 ### 🖥️ Desktop profile
 - Added `tools/firefox` and `tools/pavucontrol` with their missing dependencies, so every package of the installer desktop list has a recipe; the new recipes get `SHA256` from `fill-checksums`

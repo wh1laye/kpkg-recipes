@@ -1,0 +1,20 @@
+PACKAGE=mpv
+VERSION=0.40.0
+DESCRIPTION="Media player"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://github.com/mpv-player/mpv/archive/refs/tags/v0.40.0.tar.gz -> mpv-0.40.0.tar.gz"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/wayland-protocols libs/ffmpeg libs/libass libs/libplacebo libs/wayland libs/libxkbcommon libs/libdrm libs/mesa libs/alsa-lib libs/pulseaudio system/pipewire system/zlib"
+RDEPEND="libs/ffmpeg libs/libass libs/libplacebo libs/wayland libs/libxkbcommon libs/libdrm libs/mesa libs/alsa-lib libs/pulseaudio system/pipewire system/zlib system/glibc"
+BUILD_FLAGS="-Dlua=disabled -Djavascript=disabled -Dx11=disabled -Dwayland=enabled -Dlibmpv=true -Dmanpage-build=disabled"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

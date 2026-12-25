@@ -1,0 +1,20 @@
+PACKAGE=gtk-layer-shell
+VERSION=0.9.2
+DESCRIPTION="Layer shell support for GTK 3"
+LICENSE="LGPL-3.0-or-later"
+SRC_URI="https://github.com/wmww/gtk-layer-shell/archive/refs/tags/v0.9.2.tar.gz -> gtk-layer-shell-0.9.2.tar.gz"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/wayland-protocols libs/gtk3 libs/wayland"
+RDEPEND="libs/gtk3 libs/wayland system/glibc"
+BUILD_FLAGS="-Dintrospection=false -Dvapi=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

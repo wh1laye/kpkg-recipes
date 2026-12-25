@@ -1,0 +1,20 @@
+PACKAGE=lame
+VERSION=3.100
+DESCRIPTION="MP3 encoder"
+LICENSE="LGPL-2.0-or-later"
+SRC_URI="https://downloads.sourceforge.net/lame/lame-3.100.tar.gz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf toolchain/nasm"
+RDEPEND=" system/glibc"
+BUILD_FLAGS="--disable-static --enable-nasm"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

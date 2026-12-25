@@ -1,0 +1,20 @@
+PACKAGE=python-jinja
+VERSION=3.1.6
+DESCRIPTION="Python template engine"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/pallets/jinja/archive/refs/tags/3.1.6.tar.gz -> jinja-3.1.6.tar.gz"
+DEPEND="toolchain/python libs/python-markupsafe"
+RDEPEND="libs/python-markupsafe system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  command install -d "$DESTDIR/usr/lib/python3.12/site-packages"
+  cp -r src/jinja2 "$DESTDIR/usr/lib/python3.12/site-packages/"
+}

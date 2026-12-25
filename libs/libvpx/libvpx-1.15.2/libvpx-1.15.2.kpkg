@@ -1,0 +1,20 @@
+PACKAGE=libvpx
+VERSION=1.15.2
+DESCRIPTION="VP8 and VP9 codec"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/webmproject/libvpx/archive/refs/tags/v1.15.2.tar.gz -> libvpx-1.15.2.tar.gz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf toolchain/nasm toolchain/perl"
+RDEPEND=" system/glibc"
+BUILD_FLAGS="--enable-shared --disable-static --disable-examples --disable-docs --disable-unit-tests"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

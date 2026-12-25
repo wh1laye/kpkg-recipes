@@ -27,7 +27,7 @@ category/name/name-version/name-version.kpkg
 
 Categories: `system`, `fs`, `network`, `toolchain`, `build`, `tools`, `libs`, `boot`, `init`, `admin`.
 
-The tree holds **201 recipes**. The release is signed with `minisign`; the public key is `kpkg-recipes.pub`, and `kpkg` trusts it as `/etc/kpkg/recipes.pub`.
+The tree holds **215 recipes**. The release is signed with `minisign`; the public key is `kpkg-recipes.pub`, and `kpkg` trusts it as `/etc/kpkg/recipes.pub`.
 
 ## ✅ Checksums and checks
 
@@ -61,10 +61,6 @@ Read [RECIPES.md](RECIPES.md). It describes every field and build function and w
 
 Please read [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
-## 🔁 Porting from Gentoo
-
-Run the **gentoo-port** workflow from the Actions tab. Give package names such as `app-misc/name`, or leave the field empty to pick packages automatically. Only simple EAPI 8 packages without patches or custom phases are ported, the others are listed with the reason. The result arrives as a Pull Request; build each recipe on Kryonux before merging.
-
 ## 📜 License
 
 Copyright © 2026 The Kryonux Project. Released under the [GNU General Public License v3.0](LICENSE). Each packaged program keeps its own license, named in the recipe. See [NOTICE](NOTICE) for brand rules.
@@ -77,14 +73,3 @@ Copyright © 2026 The Kryonux Project. Released under the [GNU General Public Li
 
 </div>
 
-## 🏭 Recipe factory
-
-The **recipe-factory** workflow runs every Monday and from the Actions tab. It reports outdated packages and unreachable archives, updates recipes and opens a Pull Request when the checks pass. Locally:
-
-```sh
-python3 tools/factory/factory.py check --urls
-python3 tools/factory/factory.py update --dry-run
-python3 tools/factory/factory.py new --type cmake --category libs --name foo --version 1.0 --uri 'https://example.org/foo-@VERSION@.tar.gz' --description 'Foo library' --license MIT
-```
-
-Templates: `autotools`, `cmake`, `meson`, `cargo`, `go` and `python`. Run `bash tools/factory/test-factory.sh` to test the tools offline.

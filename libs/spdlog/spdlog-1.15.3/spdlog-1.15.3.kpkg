@@ -1,0 +1,20 @@
+PACKAGE=spdlog
+VERSION=1.15.3
+DESCRIPTION="Logging library for C++"
+LICENSE="MIT"
+SRC_URI="https://github.com/gabime/spdlog/archive/refs/tags/v1.15.3.tar.gz -> spdlog-1.15.3.tar.gz"
+DEPEND="toolchain/gcc toolchain/cmake toolchain/ninja libs/fmt"
+RDEPEND="libs/fmt system/glibc"
+BUILD_FLAGS="-DSPDLOG_BUILD_SHARED=ON -DSPDLOG_FMT_EXTERNAL=ON -DSPDLOG_BUILD_EXAMPLE=OFF"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

@@ -1,0 +1,20 @@
+PACKAGE=dav1d
+VERSION=1.5.1
+DESCRIPTION="AV1 decoder"
+LICENSE="BSD-2-Clause"
+SRC_URI="https://downloads.videolan.org/videolan/dav1d/1.5.1/dav1d-1.5.1.tar.xz"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf toolchain/nasm"
+RDEPEND=" system/glibc"
+BUILD_FLAGS="-Denable_tests=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

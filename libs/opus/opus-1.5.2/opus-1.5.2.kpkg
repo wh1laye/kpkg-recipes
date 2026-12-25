@@ -1,0 +1,20 @@
+PACKAGE=opus
+VERSION=1.5.2
+DESCRIPTION="Opus audio codec"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://downloads.xiph.org/releases/opus/opus-1.5.2.tar.gz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf"
+RDEPEND=" system/glibc"
+BUILD_FLAGS="--disable-doc --disable-extra-programs"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}
