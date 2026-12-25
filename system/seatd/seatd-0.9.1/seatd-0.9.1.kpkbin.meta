@@ -1,0 +1,6 @@
+key=f3f64f93d3d4791ea071d14924595aa3ed91eddca9f2fb755efcf68f204fa362
+sha256=f9c4407d97d76087cf4fd08c578629b9db987fffdf9fd36d83aa073058e99d0e
+package=system/seatd-0.9.1
+arch=x86_64
+parts=1
+file=system-seatd-0.9.1-f3f64f93d3d4791e.kpkbin
