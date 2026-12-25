@@ -1,0 +1,6 @@
+key=7bdf17b182627105938e695bf4c83fab07a0b55f42670418e1f84e9ebfe36e03
+sha256=e0c4239da492f6151830e08bcb62e9e34822c78fe5280a298c88882fedb30f8e
+package=network/bwping-2.6
+arch=x86_64
+parts=1
+file=network-bwping-2.6-7bdf17b182627105.kpkbin
