@@ -1,0 +1,6 @@
+key=6a8cd1c615362a379bec746b6a5de53368ce3340befe2c50ac1f04f6d2e104d0
+sha256=794e49e424e336fa24cc064a699b3b0cb473fdc27f08b6ee004d82352a0c237e
+package=system/ncurses-6.5
+arch=x86_64
+parts=1
+file=system-ncurses-6.5-6a8cd1c615362a37.kpkbin
