@@ -1,0 +1,6 @@
+key=f7c020dc3706ce87ed94fa7a8655b198f4b904d59724ae623b894622e5dc61a7
+sha256=9e94035a4b490c9837e756932e41aedc52e5e7ccfebdbf3521fb3c4288d047c4
+package=libs/cairo-1.18.0
+arch=x86_64
+parts=1
+file=libs-cairo-1.18.0-f7c020dc3706ce87.kpkbin
