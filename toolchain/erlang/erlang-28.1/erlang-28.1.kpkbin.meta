@@ -1,0 +1,6 @@
+key=3632897aeb139a0cfd8e5c890dd588796dd84288244769e282c27eb19770a23b
+sha256=1e0d101cb4fdb6cb83b461f448651878ad48b41ee3435ecfc0b31871cfb6a748
+package=toolchain/erlang-28.1
+arch=x86_64
+parts=1
+file=toolchain-erlang-28.1-3632897aeb139a0c.kpkbin
