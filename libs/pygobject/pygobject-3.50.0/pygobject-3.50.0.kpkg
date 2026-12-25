@@ -1,0 +1,21 @@
+PACKAGE=pygobject
+VERSION=3.50.0
+DESCRIPTION="Python bindings for GObject introspection"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/pygobject/archive/refs/tags/3.50.0.tar.gz -> pygobject-3.50.0.tar.gz"
+SHA256="7ffce2399b25e743acf868c9eacd38800ad6fb78bf7409cee2ea87c20e5cc8ce"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gobject-introspection libs/glib-gir libs/libffi toolchain/python"
+RDEPEND="libs/glib libs/gobject-introspection libs/glib-gir libs/libffi toolchain/python system/glibc"
+BUILD_FLAGS="-Dpycairo=disabled -Dtests=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

@@ -16,6 +16,6 @@ build() {
 }
 
 install() {
-  command install -d "$DESTDIR/usr/share/xml/docbook/schema/dtd/4.5"
-  cp -r docbook-4.5/. "$DESTDIR/usr/share/xml/docbook/schema/dtd/4.5/"
+  command install -d "$DESTDIR/usr/share/xml/docbook/xml-dtd-4.5"
+  cp -r docbook-4.5/. "$DESTDIR/usr/share/xml/docbook/xml-dtd-4.5/"
 }

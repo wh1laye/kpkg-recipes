@@ -9,8 +9,8 @@ RDEPEND="libs/glib libs/libsigc system/glibc"
 BUILD_FLAGS="-Dbuild-documentation=false -Dbuild-examples=false"
 
 prepare() {
-  sed -i 's/^using GEmblemClass = struct _GEmblemClass;$/using GEmblemClass = struct GEmblemClass;/' untracked/gio/giomm/emblem.h
-  sed -i 's/^using GDBusActionGroupClass = struct _GDBusActionGroupClass;$/using GDBusActionGroupClass = struct GDBusActionGroupClass;/' untracked/gio/giomm/dbusactiongroup.h
+  sed -i 's/^using GEmblemClass = struct _GEmblemClass;$/typedef struct GEmblemClass GEmblemClass;/' untracked/gio/giomm/emblem.h
+  sed -i 's/^using GDBusActionGroupClass = struct _GDBusActionGroupClass;$/typedef struct GDBusActionGroupClass GDBusActionGroupClass;/' untracked/gio/giomm/dbusactiongroup.h
 }
 
 configure() {

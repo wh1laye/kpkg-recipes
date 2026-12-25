@@ -4,6 +4,8 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Added `libs/duktape` 2.7.0 and `libs/pygobject` 3.50.0
+- Fixed `docbook-xml`, `cargo-c`, `libgcrypt`, `glibmm`, `gdk-pixbuf`, `python-setuptools`, `qttools`, `wlroots`, `polkit`, `libgweather` and `xdg-desktop-portal` build errors
 - Added `qttools`, `docbook-xml`, `docbook-xsl`, `libgpg-error`, `libgcrypt`, `libusb`, `libgusb`, `nghttp2`, `libpsl`, `libsoup`, `qrencode` and `cargo-c`
 - Fixed the KDE recipes: added missing dependencies, disabled X11 and Python bindings, disabled unavailable optional backends
 - Fixed `gdk-pixbuf`, `gobject-introspection`, `geocode-glib`, `libsecret`, `glibmm`, `hyprwire`, `wlroots`, `elogind`, `colord` and `upower` build errors

@@ -6,7 +6,7 @@ SRC_URI="https://gitlab.freedesktop.org/wlroots/wlroots/-/releases/0.17.4/downlo
 SHA256="d3190d19d03446955e68a92c77d4c74af78384b0db39a85a0b1582adc80f36d1"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/wayland libs/wayland-protocols libs/libdrm libs/libxkbcommon libs/libinput libs/pixman system/seatd system/eudev libs/mesa libs/hwdata libs/libxcb libs/xcb-util-wm tools/xwayland libs/libdisplay-info"
 RDEPEND="libs/wayland libs/wayland-protocols libs/libdrm libs/libxkbcommon libs/libinput libs/pixman system/seatd system/eudev libs/mesa libs/hwdata libs/libxcb libs/xcb-util-wm tools/xwayland libs/libdisplay-info system/glibc"
-BUILD_FLAGS="-Dxwayland=enabled -Dexamples=false -Dbackends=drm,libinput -Drenderers=gles2 -Dallocators=gbm"
+BUILD_FLAGS="-Dxwayland=enabled -Dexamples=false -Dbackends=drm,libinput -Drenderers=gles2 -Dallocators=gbm -Dwerror=false"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}

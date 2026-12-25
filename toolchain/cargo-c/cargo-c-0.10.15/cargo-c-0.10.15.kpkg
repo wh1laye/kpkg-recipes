@@ -16,7 +16,6 @@ build() {
 }
 
 install() {
-  local b
   for b in cargo-capi cargo-cbuild cargo-cinstall cargo-ctest; do
     command install -Dm755 "target/release/$b" "$DESTDIR/usr/bin/$b"
   done

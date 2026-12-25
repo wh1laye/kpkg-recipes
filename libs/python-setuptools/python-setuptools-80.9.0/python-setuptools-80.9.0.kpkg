@@ -18,4 +18,5 @@ build() {
 install() {
   command install -d "$DESTDIR$(python3 -c 'import site; print(site.getsitepackages()[-1])')"
   cp -r setuptools _distutils_hack "$DESTDIR$(python3 -c 'import site; print(site.getsitepackages()[-1])')/"
+  printf '%s\n' "import sys; __import__('_distutils_hack').add_shim()" > "$DESTDIR$(python3 -c 'import site; print(site.getsitepackages()[-1])')/distutils-precedence.pth"
 }

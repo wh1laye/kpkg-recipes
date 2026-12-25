@@ -4,9 +4,9 @@ DESCRIPTION="libgweather library"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/libg/libgweather4/libgweather4_4.0.0.orig.tar.xz"
 SHA256="d7ffbe858ac583a8e4992a2e4dac1861bca2bbf214c87fc0dfce6d763305e99a"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/json-glib libs/geocode-glib"
-RDEPEND="libs/glib libs/json-glib libs/geocode-glib system/glibc"
-BUILD_FLAGS="-Dintrospection=false -Denable_vala=false -Dgtk_doc=false -Dtests=false"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/json-glib libs/geocode-glib libs/libsoup libs/libxml2 libs/pygobject toolchain/gettext"
+RDEPEND="libs/glib libs/json-glib libs/geocode-glib libs/libsoup libs/libxml2 system/glibc"
+BUILD_FLAGS="-Dintrospection=false -Denable_vala=false -Dgtk_doc=false -Dtests=false -Dsoup2=false"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}

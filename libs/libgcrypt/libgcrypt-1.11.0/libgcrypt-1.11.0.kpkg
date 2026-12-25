@@ -7,3 +7,7 @@ SHA256="09120c9867ce7f2081d6aaa1775386b98c2f2f246135761aae47d81f58685b9c"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make libs/libgpg-error"
 RDEPEND="libs/libgpg-error system/glibc"
 BUILD_FLAGS="--disable-static --disable-doc"
+
+configure() {
+  ./configure --prefix=/usr ${BUILD_FLAGS} LDFLAGS="-L/usr/lib ${LDFLAGS:-}"
+}

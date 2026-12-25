@@ -1,0 +1,26 @@
+PACKAGE=duktape
+VERSION=2.7.0
+DESCRIPTION="Embeddable JavaScript engine"
+LICENSE="MIT"
+SRC_URI="https://github.com/svaarala/duktape/releases/download/v2.7.0/duktape-2.7.0.tar.xz"
+SHA256="90f8d2fa8b5567c6899830ddef2c03f3c27960b11aca222fa17aa7ac613c2890"
+DEPEND="toolchain/gcc"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  gcc ${CFLAGS:--O2} -fPIC -shared -Wl,-soname,libduktape.so.207 ${LDFLAGS:-} src/duktape.c -o libduktape.so.2.7.0 -lm
+}
+
+install() {
+  command install -Dm755 libduktape.so.2.7.0 "$DESTDIR/usr/lib/libduktape.so.2.7.0"
+  ln -s libduktape.so.2.7.0 "$DESTDIR/usr/lib/libduktape.so.207"
+  ln -s libduktape.so.2.7.0 "$DESTDIR/usr/lib/libduktape.so"
+  command install -Dm644 src/duktape.h "$DESTDIR/usr/include/duktape.h"
+  command install -Dm644 src/duk_config.h "$DESTDIR/usr/include/duk_config.h"
+  command install -d "$DESTDIR/usr/lib/pkgconfig"
+  printf '%s\n' 'prefix=/usr' 'libdir=${prefix}/lib' 'includedir=${prefix}/include' '' 'Name: duktape' 'Description: Embeddable JavaScript engine' 'Version: 2.7.0' 'Libs: -L${libdir} -lduktape' 'Libs.private: -lm' 'Cflags: -I${includedir}' > "$DESTDIR/usr/lib/pkgconfig/duktape.pc"
+}

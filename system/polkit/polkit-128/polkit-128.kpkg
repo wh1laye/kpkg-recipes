@@ -4,8 +4,8 @@ DESCRIPTION="polkit for the desktop stack"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://github.com/polkit-org/polkit/archive/refs/tags/128.tar.gz -> polkit-128.tar.gz"
 SHA256="6edb06bf1448e49e428f9597a97af6a05d62146dd0b58f86eeaebcee3f5ecfaa"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/expat system/linux-pam system/elogind"
-RDEPEND="libs/glib libs/expat system/linux-pam system/elogind system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/expat system/linux-pam system/elogind libs/duktape toolchain/gettext"
+RDEPEND="libs/glib libs/expat system/linux-pam system/elogind libs/duktape system/glibc"
 BUILD_FLAGS="-Dsession_tracking=elogind -Dauthfw=pam -Dintrospection=false"
 
 configure() {
