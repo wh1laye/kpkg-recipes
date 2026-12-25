@@ -1,0 +1,6 @@
+key=f741e79dab4dd2dec1f403d171ddd3405c0bd2c9bb0024964cc0457110f62eea
+sha256=ca9aac7e0e59fdbb90ea0d6c50ac7ce2b6227493aa2ac37b46abf9a72050556c
+package=libs/libinput-1.33.1
+arch=x86_64
+parts=1
+file=libs-libinput-1.33.1-f741e79dab4dd2de.kpkbin
