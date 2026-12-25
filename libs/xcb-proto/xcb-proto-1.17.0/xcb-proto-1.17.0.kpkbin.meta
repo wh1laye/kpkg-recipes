@@ -1,0 +1,6 @@
+key=5bc645b53f467a2c660ab429ba05963a025c9f7eea67eb80bf99c56ceaedcff1
+sha256=ef03f170859d55a010c5f3b62aec5ce56ac815d56ec58c37398faa7ddf173f1b
+package=libs/xcb-proto-1.17.0
+arch=x86_64
+parts=1
+file=libs-xcb-proto-1.17.0-5bc645b53f467a2c.kpkbin
