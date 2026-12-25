@@ -1,0 +1,6 @@
+key=1ce3ab91c5798d0d2ae47eb3cd13ca0e0f278fe714e45aee3c709500ffcf0d94
+sha256=942f0f1306afb7f18b9614ba6968150ea1a21c2c6dddd784929a5c8bb2c44fc7
+package=system/findutils-4.10.0
+arch=x86_64
+parts=1
+file=system-findutils-4.10.0-1ce3ab91c5798d0d.kpkbin
