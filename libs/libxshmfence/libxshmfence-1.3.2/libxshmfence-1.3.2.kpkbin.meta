@@ -1,0 +1,6 @@
+key=cbe36505d2253a32622dd34f4673ffb2bad84ff05f4fd286d65f0d2431ca89a3
+sha256=8a70044d7b0dd353c63b8904e2c9f8e97bf7121894246a53fcd5620c1b97823f
+package=libs/libxshmfence-1.3.2
+arch=x86_64
+parts=1
+file=libs-libxshmfence-1.3.2-cbe36505d2253a32.kpkbin
