@@ -1,0 +1,6 @@
+key=19ea82d0da4b41db4dac55acf41f6a0c10d6f25661dd4014a0d1c79fd2e30193
+sha256=4ae896f8a2c2396f639c4589923c6843d35c972ddcc9a1e77734fd92fcbb99fc
+package=toolchain/flex-2.6.4
+arch=x86_64
+parts=1
+file=toolchain-flex-2.6.4-19ea82d0da4b41db.kpkbin
