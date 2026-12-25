@@ -1,0 +1,6 @@
+key=ff806a334fc755a8e6243735c98ea50b581f8d7d391da63f9896e5075621b720
+sha256=6edef289c67e987055116dafc949ee8719e7662295eaa56914f7ed0026e7524d
+package=system/linux-pam-1.7.4
+arch=x86_64
+parts=1
+file=system-linux-pam-1.7.4-ff806a334fc755a8.kpkbin
