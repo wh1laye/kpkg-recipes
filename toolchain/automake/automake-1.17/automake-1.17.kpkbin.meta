@@ -1,0 +1,6 @@
+key=3fcbf37ba424ea7af972adf15ac4f5216711e5f843af99cb26b91062b6b2d519
+sha256=da9659ab868a35ae778df5d78f1c192a1246ce6bc39169d2d1acdbe60a305119
+package=toolchain/automake-1.17
+arch=x86_64
+parts=1
+file=toolchain-automake-1.17-3fcbf37ba424ea7a.kpkbin
