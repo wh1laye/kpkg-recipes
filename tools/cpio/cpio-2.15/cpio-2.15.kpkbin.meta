@@ -1,0 +1,6 @@
+key=57f2b93afa1d2270a467c815e8e9d9ba4a133aae74fdb07e7643ad17362c2e2c
+sha256=2e441d2e09adb3ca507f93e97bc46eecc074d2b0c0b628dbfd8477c2833e6081
+package=tools/cpio-2.15
+arch=x86_64
+parts=1
+file=tools-cpio-2.15-57f2b93afa1d2270.kpkbin
