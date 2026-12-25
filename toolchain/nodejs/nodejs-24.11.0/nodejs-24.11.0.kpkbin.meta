@@ -1,0 +1,6 @@
+key=aea265c1e8ada516e96ab04165fd259288da8033ba2f24b2e0c0fd5af375bea9
+sha256=01a787749dbcc987b6e4f7252beaf4bfe98c3bdd6379e7077484ad9ac6e1886c
+package=toolchain/nodejs-24.11.0
+arch=x86_64
+parts=1
+file=toolchain-nodejs-24.11.0-aea265c1e8ada516.kpkbin
