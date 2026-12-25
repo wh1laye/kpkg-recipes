@@ -1,0 +1,6 @@
+key=bb2f9db894bf8fbd0fc0630895d41722da1a5ebe2ec68d1caffa750dadb36f4d
+sha256=278645fa2c4fb610cbf03ccc8051769c8a69bff6a5f4476c7082cd5bf4c1933d
+package=system/grep-3.11
+arch=x86_64
+parts=1
+file=system-grep-3.11-bb2f9db894bf8fbd.kpkbin
