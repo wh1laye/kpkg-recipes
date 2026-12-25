@@ -1,0 +1,6 @@
+key=789275e624be27ca8705e64ad7016c631eec663bfa9191663b905c5e96b6f18d
+sha256=80dd150123b080fc3ad02ee6f8bf47cdb1737fcfa9ae38d618d195b2312e69fb
+package=libs/lua-5.4.6
+arch=x86_64
+parts=1
+file=libs-lua-5.4.6-789275e624be27ca.kpkbin
