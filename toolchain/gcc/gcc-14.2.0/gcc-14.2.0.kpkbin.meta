@@ -1,0 +1,6 @@
+key=08806522a0d3a6be65f819711e0ca9cc6999323b5b1cecf3333d06c7f992de1a
+sha256=2cf017b81fe2b747895af8990e978ff9fed9ae692fa7df6f9f20932ce1a5f085
+package=toolchain/gcc-14.2.0
+arch=x86_64
+parts=1
+file=toolchain-gcc-14.2.0-08806522a0d3a6be.kpkbin
