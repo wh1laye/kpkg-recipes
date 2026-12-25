@@ -1,0 +1,6 @@
+key=917a788d6b08aceca8426fae57176ea97ea8b5b191b985c13cad71ce346d9e6e
+sha256=91eab7a1b4b5da93cd32713245ef14ef1555ebe6b205439266a8acb29183b6d1
+package=libs/libgusb-0.4.9
+arch=x86_64
+parts=1
+file=libs-libgusb-0.4.9-917a788d6b08acec.kpkbin
