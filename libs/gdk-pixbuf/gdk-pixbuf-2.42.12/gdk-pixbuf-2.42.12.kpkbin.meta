@@ -1,0 +1,6 @@
+key=3403c66157f550598c1fc0b8d5a019b0618bcf1a3de923c4a599df65ccef6805
+sha256=6bfa7f27bb76fa4221546838be3f48a85f1e17b968afb4905ff79e541adb421d
+package=libs/gdk-pixbuf-2.42.12
+arch=x86_64
+parts=1
+file=libs-gdk-pixbuf-2.42.12-3403c66157f55059.kpkbin
