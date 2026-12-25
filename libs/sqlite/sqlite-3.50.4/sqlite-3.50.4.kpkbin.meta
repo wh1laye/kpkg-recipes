@@ -1,0 +1,6 @@
+key=c78ec3252c58bad64827f1442b1fac14b251d8399afb2cf4f2c971160e4f448f
+sha256=a371b498d7c57e0803d9bcdd956ad6804c898898bd18ccd569ddaca486bc2d14
+package=libs/sqlite-3.50.4
+arch=x86_64
+parts=1
+file=libs-sqlite-3.50.4-c78ec3252c58bad6.kpkbin
