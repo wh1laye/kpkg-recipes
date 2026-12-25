@@ -1,0 +1,6 @@
+key=fb02d9cf0dde9741504963fc0c6ed22c38a430a7406fcaf37c68493360a95c4c
+sha256=c6c575cdf77ff0148ee7ada4e523145436540c6eddd6914e69aaf0fb1c3abebd
+package=libs/libyaml-0.2.5
+arch=x86_64
+parts=1
+file=libs-libyaml-0.2.5-fb02d9cf0dde9741.kpkbin
