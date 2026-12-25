@@ -1,0 +1,6 @@
+key=da6999d602ca66f2368d4c023381baf3ce9e22c33a78a3c37f83266fed5f464b
+sha256=55cdf94dcb8a6573825fba5a58aa797bf84636715c46725cffcade1d776d1805
+package=libs/mpfr-4.2.1
+arch=x86_64
+parts=1
+file=libs-mpfr-4.2.1-da6999d602ca66f2.kpkbin
