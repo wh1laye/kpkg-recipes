@@ -1,0 +1,6 @@
+key=832f6ef8c7609537b0ed9f189db484fbed1dfa04f8ef8f26483f1aac6be0698e
+sha256=e64e6444e4e6ba268515ae05fa613633423297707ce7be85fe092430fb88cb16
+package=system/gawk-5.3.0
+arch=x86_64
+parts=1
+file=system-gawk-5.3.0-832f6ef8c7609537.kpkbin
