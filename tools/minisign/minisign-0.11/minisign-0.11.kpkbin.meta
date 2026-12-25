@@ -1,0 +1,6 @@
+key=2a9c4a15db08620e50bdb2626648f6026dc8c4a222c4b106136c57c76bc60e63
+sha256=e5d7a62877061d0757553b6f9d8fa2c0327f938daad0010ad7bdcce669c36ee2
+package=tools/minisign-0.11
+arch=x86_64
+parts=1
+file=tools-minisign-0.11-2a9c4a15db08620e.kpkbin
