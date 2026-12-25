@@ -1,0 +1,6 @@
+key=27bb45a5b9f91a4e5640d5fde3d88fe908f5e3d09a045c02deb84882c1f95d1e
+sha256=0bc2c629aded470544d39a7a60dc5247a27e18cadcd252c7c7246073e90c9d31
+package=libs/zstd-1.5.6
+arch=x86_64
+parts=1
+file=libs-zstd-1.5.6-27bb45a5b9f91a4e.kpkbin
