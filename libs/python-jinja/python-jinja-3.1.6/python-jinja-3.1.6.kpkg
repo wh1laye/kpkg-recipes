@@ -3,6 +3,7 @@ VERSION=3.1.6
 DESCRIPTION="Python template engine"
 LICENSE="BSD-3-Clause"
 SRC_URI="https://github.com/pallets/jinja/archive/refs/tags/3.1.6.tar.gz -> jinja-3.1.6.tar.gz"
+SHA256="2074b22a72caa65474902234b320d73463d6d4c223ee49f4b433495758356337"
 DEPEND="toolchain/python libs/python-markupsafe"
 RDEPEND="libs/python-markupsafe system/glibc"
 

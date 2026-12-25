@@ -3,6 +3,7 @@ VERSION=7.351.0
 DESCRIPTION="GPU video rendering library"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://code.videolan.org/videolan/libplacebo/-/archive/v7.351.0/libplacebo-v7.351.0.tar.gz"
+SHA256="4efe1c8d4da3c61295eb5fdfa50e6037409d8425eb3c15dd86788679c4ce59ee"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf toolchain/python libs/python-jinja"
 RDEPEND=" system/glibc"
 BUILD_FLAGS="-Dopengl=disabled -Dvulkan=disabled -Dshaderc=disabled -Dglslang=disabled -Dlcms=disabled -Ddemos=false -Dtests=false"

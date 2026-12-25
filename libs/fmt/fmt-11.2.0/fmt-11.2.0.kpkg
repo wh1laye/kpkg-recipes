@@ -3,6 +3,7 @@ VERSION=11.2.0
 DESCRIPTION="Formatting library for C++"
 LICENSE="MIT"
 SRC_URI="https://github.com/fmtlib/fmt/archive/refs/tags/11.2.0.tar.gz -> fmt-11.2.0.tar.gz"
+SHA256="bc23066d87ab3168f27cef3e97d545fa63314f5c79df5ea444d41d56f962c6af"
 DEPEND="toolchain/gcc toolchain/cmake toolchain/ninja"
 RDEPEND=" system/glibc"
 BUILD_FLAGS="-DBUILD_SHARED_LIBS=ON -DFMT_TEST=OFF -DFMT_DOC=OFF"

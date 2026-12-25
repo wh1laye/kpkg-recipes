@@ -3,6 +3,7 @@ VERSION=0.17.4
 DESCRIPTION="Subtitle renderer"
 LICENSE="ISC"
 SRC_URI="https://github.com/libass/libass/releases/download/0.17.4/libass-0.17.4.tar.xz"
+SHA256="78f1179b838d025e9c26e8fef33f8092f65611444ffa1bfc0cfac6a33511a05a"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf toolchain/nasm libs/freetype libs/fribidi libs/harfbuzz libs/fontconfig"
 RDEPEND="libs/freetype libs/fribidi libs/harfbuzz libs/fontconfig system/glibc"
 BUILD_FLAGS="--disable-static"
