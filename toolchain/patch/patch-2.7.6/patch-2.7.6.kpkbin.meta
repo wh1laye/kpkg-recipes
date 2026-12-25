@@ -1,0 +1,6 @@
+key=12d2d1da39ad4e35a14da540dd8442d8054f0e4794fbef751b459f92c23f5a0c
+sha256=70899a0fbada9a4a4e2d7d5cbba6f71966eaeecbc903f94e914c40c99b80f362
+package=toolchain/patch-2.7.6
+arch=x86_64
+parts=1
+file=toolchain-patch-2.7.6-12d2d1da39ad4e35.kpkbin
