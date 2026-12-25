@@ -1,0 +1,6 @@
+key=65b3c7e1a5e675f7b710be115316d853e576817c0e8da96393e402268f6a6ec6
+sha256=ed4028c7642ddcc4435a7fd16b2d4b0b65dd5ea77f87b2168d77ff5591f9d121
+package=libs/libinput-1.25.0
+arch=x86_64
+parts=1
+file=libs-libinput-1.25.0-65b3c7e1a5e675f7.kpkbin
