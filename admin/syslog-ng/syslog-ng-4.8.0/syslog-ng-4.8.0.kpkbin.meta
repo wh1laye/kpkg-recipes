@@ -1,0 +1,6 @@
+key=9427e47d58009782bffddec9fa2a1c526fdcc342907fed4b1443f939c809b30d
+sha256=116e4113b81ad49154aeb0d21cf029e83999e1a610588515e4ac4c246647bd3d
+package=admin/syslog-ng-4.8.0
+arch=x86_64
+parts=1
+file=admin-syslog-ng-4.8.0-9427e47d58009782.kpkbin
