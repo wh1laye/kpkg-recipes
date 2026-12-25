@@ -1,0 +1,6 @@
+key=a76255b06b95ebd27d80a9f7552e00b4294b29c2f5d9bc9a3ebead99069b9692
+sha256=46ca365b04dbe9af7e484edb639778f6f9ff0d601eac45fa201eb0e84b75527f
+package=libs/libffi-3.4.6
+arch=x86_64
+parts=1
+file=libs-libffi-3.4.6-a76255b06b95ebd2.kpkbin
