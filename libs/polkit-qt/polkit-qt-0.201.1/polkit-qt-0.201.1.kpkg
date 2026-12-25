@@ -4,8 +4,8 @@ DESCRIPTION="polkit-qt for the desktop stack"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://github.com/KDE/polkit-qt-1/archive/refs/tags/v0.201.1.tar.gz -> polkit-qt-1-0.201.1.tar.gz"
 SHA256="35a88bffe93527819398751c3ff23f08cd3b9fad4fab5e41dcbf96c9e6fba762"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
-RDEPEND="system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/qtbase libs/glib system/polkit"
+RDEPEND="system/glibc libs/qtbase libs/glib system/polkit"
 BUILD_FLAGS="-DQT_MAJOR_VERSION=6"
 
 configure() {

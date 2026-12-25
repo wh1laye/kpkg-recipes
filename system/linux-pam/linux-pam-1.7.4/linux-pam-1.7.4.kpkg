@@ -6,6 +6,7 @@ SRC_URI="https://github.com/linux-pam/linux-pam/archive/refs/tags/v1.7.4.tar.gz 
 SHA256="5020001fda50a8af0de8a6e1a9b446d07d4488a3c4d3e4d3460d222548530ac6"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja"
 RDEPEND="system/glibc"
+BUILD_FLAGS="-Ddocs=disabled"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}

@@ -1,0 +1,23 @@
+PACKAGE=glib-gir
+VERSION=2.90.3
+DESCRIPTION="GLib introspection data"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/glib/archive/refs/tags/2.90.3.tar.gz -> glib-2.90.3.tar.gz"
+SHA256="88b41b75f2297afb0bbcc487c53c3fb27d574e93812f662ec240a94987109c05"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gobject-introspection libs/libffi libs/pcre2 system/zlib"
+RDEPEND="libs/glib"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release -Dintrospection=enabled -Dtests=false
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$PWD/full" meson install -C build --no-rebuild
+  command install -d "$DESTDIR/usr/share/gir-1.0" "$DESTDIR/usr/lib/girepository-1.0"
+  cp full/usr/share/gir-1.0/*.gir "$DESTDIR/usr/share/gir-1.0/"
+  cp full/usr/lib/girepository-1.0/*.typelib "$DESTDIR/usr/lib/girepository-1.0/"
+}

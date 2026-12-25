@@ -4,6 +4,11 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## [Unreleased]
 
+### 🔧 Build log fixes
+- `binpkgs` points the seed glibc of stage 3 to `/usr/lib`, so `clang`, `rustc` and `cargo` no longer abort with `stack smashing detected`
+- New `libs/python-setuptools` and `libs/glib-gir`; `glib` builds without introspection to break the cycle with `gobject-introspection`
+- Added missing dependencies and options to `wayland`, `wayland-protocols`, `libdisplay-info`, `gsettings-desktop-schemas`, `libxkbcommon`, `accountsservice`, `sdbus-cpp`, `polkit-qt`, `qtkeychain`, `qcoro`, `linux-pam` and `ruby`
+
 ### 🖥️ Desktops
 - Recipes for Hyprland, GNOME 51, KDE Plasma 6.8 with Qt 6.12, Zen Browser and their libraries; not yet built on a real system
 

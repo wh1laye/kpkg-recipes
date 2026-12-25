@@ -4,8 +4,9 @@ DESCRIPTION="accountsservice for the desktop stack"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/a/accountsservice/accountsservice_26.27.3.orig.tar.bz2"
 SHA256="77e26080fd644df3e339fef561bb77f901e43557dc73e620afb6c10789b9a9e8"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja"
-RDEPEND="system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/glib-gir libs/gobject-introspection libs/json-c system/dbus system/elogind system/polkit system/libxcrypt"
+RDEPEND="system/glibc libs/glib libs/glib-gir libs/gobject-introspection libs/json-c system/dbus system/elogind system/polkit system/libxcrypt"
+BUILD_FLAGS="-Delogind=true -Dadmin_group=wheel -Dtests=false -Dvapi=false"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}

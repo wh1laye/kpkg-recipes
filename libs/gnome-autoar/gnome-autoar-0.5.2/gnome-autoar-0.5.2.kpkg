@@ -4,8 +4,8 @@ DESCRIPTION="gnome-autoar for the GNOME stack"
 LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
 SRC_URI="https://github.com/GNOME/gnome-autoar/archive/refs/tags/0.5.2.tar.gz -> gnome-autoar-0.5.2.tar.gz"
 SHA256="3ede09f2a77c30066ffd2a42c90681e94f8b8cfb428cfa8ac7388a87f86c0ce6"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gobject-introspection"
-RDEPEND="libs/glib libs/gobject-introspection system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gobject-introspection libs/glib-gir"
+RDEPEND="libs/glib libs/gobject-introspection system/glibc libs/glib-gir"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}

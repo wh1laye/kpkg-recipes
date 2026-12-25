@@ -4,8 +4,9 @@ DESCRIPTION="glib for the GNOME stack"
 LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
 SRC_URI="https://github.com/GNOME/glib/archive/refs/tags/2.90.3.tar.gz -> glib-2.90.3.tar.gz"
 SHA256="88b41b75f2297afb0bbcc487c53c3fb27d574e93812f662ec240a94987109c05"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libffi libs/pcre2 system/zlib libs/gobject-introspection"
-RDEPEND="libs/libffi libs/pcre2 system/zlib libs/gobject-introspection system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libffi libs/pcre2 system/zlib"
+RDEPEND="libs/libffi libs/pcre2 system/zlib system/glibc"
+BUILD_FLAGS="-Dintrospection=disabled"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}

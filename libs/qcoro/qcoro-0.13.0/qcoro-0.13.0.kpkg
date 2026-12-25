@@ -4,8 +4,9 @@ DESCRIPTION="qcoro for the desktop stack"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://github.com/qcoro/qcoro/archive/refs/tags/v0.13.0.tar.gz -> qcoro-0.13.0.tar.gz"
 SHA256="4bff7513c5c8e301b66308df05795043b1792ed16381a484e5c990171b8ff19e"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
-RDEPEND="system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/qtbase libs/qtdeclarative"
+RDEPEND="system/glibc libs/qtbase libs/qtdeclarative"
+BUILD_FLAGS="-DUSE_QT_VERSION=6 -DQCORO_BUILD_EXAMPLES=OFF -DQCORO_WITH_QTWEBSOCKETS=OFF"
 
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

@@ -45,6 +45,7 @@ jobs:
           sudo mkdir -p /mnt/kr
           sudo tar --xattrs --numeric-owner -xpf "$f" -C /mnt/kr
           rm -f "$f"
+          sudo bash "$RUNNER_TEMP/kryonux/tools/stage3/seed-glibc.sh" /mnt/kr
       - name: Build new and changed recipes
         id: build
         timeout-minutes: 310

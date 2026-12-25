@@ -4,8 +4,8 @@ DESCRIPTION="libnma for the GNOME stack"
 LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
 SRC_URI="https://github.com/GNOME/libnma/archive/refs/tags/1.10.6.tar.gz -> libnma-1.10.6.tar.gz"
 SHA256="c88fd3408c4ff166b06179b5ce5186e08a57b64eb8c9b22e055ca0dbc5e8002b"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gcr libs/glib libs/gobject-introspection libs/gtk3 libs/gtk4 network/networkmanager"
-RDEPEND="libs/gcr libs/glib libs/gobject-introspection libs/gtk3 libs/gtk4 network/networkmanager system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gcr libs/glib libs/gobject-introspection libs/gtk3 libs/gtk4 network/networkmanager libs/glib-gir"
+RDEPEND="libs/gcr libs/glib libs/gobject-introspection libs/gtk3 libs/gtk4 network/networkmanager system/glibc libs/glib-gir"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}

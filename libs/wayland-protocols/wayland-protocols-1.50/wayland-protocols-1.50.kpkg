@@ -4,8 +4,9 @@ DESCRIPTION="wayland-protocols for the desktop stack"
 LICENSE="MIT"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/w/wayland-protocols/wayland-protocols_1.50.orig.tar.xz"
 SHA256="4460c20cfcf68b994a5ee206ed15fc19ad312f16c96075186e83b0e3f4aa48a5"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja"
-RDEPEND="system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/wayland"
+RDEPEND="system/glibc libs/wayland"
+BUILD_FLAGS="-Dtests=false"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
