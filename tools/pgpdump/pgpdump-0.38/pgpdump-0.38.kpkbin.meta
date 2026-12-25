@@ -1,0 +1,6 @@
+key=d9a20cee81f4a6864a7462382bdfc2db05b86bc4d3d3e449f043b6f385f2ca41
+sha256=e9fbda8667b9143019e6c1af16b3205fab239fbbbd09aa46ad4da96f1f4ba80c
+package=tools/pgpdump-0.38
+arch=x86_64
+parts=1
+file=tools-pgpdump-0.38-d9a20cee81f4a686.kpkbin
