@@ -1,0 +1,6 @@
+key=f9c3c9021fdcfb5f076263905de72ec930f225fea73b8a97419e5632e7cc97a9
+sha256=e1b53d4dff56248cd1492f78ba88cc8f7727fca65fc40eb4672174a2a0c08558
+package=toolchain/cargo-c-0.10.15
+arch=x86_64
+parts=1
+file=toolchain-cargo-c-0.10.15-f9c3c9021fdcfb5f.kpkbin
