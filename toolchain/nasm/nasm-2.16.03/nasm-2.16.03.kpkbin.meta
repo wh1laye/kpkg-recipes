@@ -1,0 +1,6 @@
+key=95b6afb343e623ee4b73718bd03b0a279cec838bc1a5a09501c822a46fcc8c29
+sha256=1667f31e7a47f8dec69875fc433f3f3d7e33451e774437037fb914a11afd3a8c
+package=toolchain/nasm-2.16.03
+arch=x86_64
+parts=1
+file=toolchain-nasm-2.16.03-95b6afb343e623ee.kpkbin
