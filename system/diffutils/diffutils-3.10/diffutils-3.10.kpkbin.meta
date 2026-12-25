@@ -1,0 +1,6 @@
+key=8e513623f94149ee839900dce7731fa3389795255d3a7b8924f189056b3ec288
+sha256=35bf451e6539461c247ccc0959bf3ed4aca46f592844e86174f3c6bd47656fbf
+package=system/diffutils-3.10
+arch=x86_64
+parts=1
+file=system-diffutils-3.10-8e513623f94149ee.kpkbin
