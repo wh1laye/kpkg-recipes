@@ -1,0 +1,6 @@
+key=65a3186584a5dde87e119e61927a1ea76765501a63c07c65323decb67c83d4d2
+sha256=ab5120ff155fb458f8a7dc179ec8ba93efb9523829fa94cb251c98f1419dae6e
+package=libs/duktape-2.7.0
+arch=x86_64
+parts=1
+file=libs-duktape-2.7.0-65a3186584a5dde8.kpkbin
