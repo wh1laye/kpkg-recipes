@@ -1,6 +1,6 @@
-key=552ca764b41ad072195fc31e7a128a0d33091e3502c423aeb11f4a72a2c72678
-sha256=137849f1be7866bb514860260acd989aa724cd34ee9d43875e3e9edbae4c017f
+key=92e3d7c28a72e991d9e91c3087f0df01519decc75343e690ec569d96bd0a52bd
+sha256=d3708d4305591a40aad985990cf3a5b846dd0ed39470539eaa3fd5a0243ee875
 package=libs/python-packaging-26.0
 arch=x86_64
 parts=1
-file=libs-python-packaging-26.0-552ca764b41ad072.kpkbin
+file=libs-python-packaging-26.0-92e3d7c28a72e991.kpkbin
