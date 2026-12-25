@@ -1,0 +1,6 @@
+key=92c8fe1e09e42a74d91a989a0c7274404b116adbcc49d7bfbd1798efa64bfb4b
+sha256=a47f258e66f7382db68f6e7cc4bec002e04dbd43ae76ea664d29ecfc03de6c35
+package=system/glibc-2.40
+arch=x86_64
+parts=1
+file=system-glibc-2.40-92c8fe1e09e42a74.kpkbin
