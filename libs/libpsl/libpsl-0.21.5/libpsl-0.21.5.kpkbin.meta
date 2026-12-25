@@ -1,0 +1,6 @@
+key=389c94d31883e7e4ddbec6090f3b41604d6283d9ed1d5c0e9080aac87e5a06a5
+sha256=71fc637f4ddd9a49d01dc26c3d78e5f01e7911f02c91754bce84bd4ce4372cf2
+package=libs/libpsl-0.21.5
+arch=x86_64
+parts=1
+file=libs-libpsl-0.21.5-389c94d31883e7e4.kpkbin
