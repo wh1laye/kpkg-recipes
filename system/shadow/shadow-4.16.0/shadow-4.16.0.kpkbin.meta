@@ -1,0 +1,6 @@
+key=8487b473b4066b5b073d8437498e99c7edcca8d755e2aa371299e53d1a596aa9
+sha256=c03fa11bd4bc6191e7464fa9fcfa598e0a27f55b2da41e6eba0c0745c39e871b
+package=system/shadow-4.16.0
+arch=x86_64
+parts=1
+file=system-shadow-4.16.0-8487b473b4066b5b.kpkbin
