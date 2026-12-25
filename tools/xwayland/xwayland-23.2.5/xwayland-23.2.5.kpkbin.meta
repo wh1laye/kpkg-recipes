@@ -1,0 +1,6 @@
+key=dd2c4240aef00407fb60714db575249963c5480a58644798271a532acf69c0dd
+sha256=e6aa759eb7ed1d6480d1c8a13b90625ab634e2c80dcad8ef9cc1871458b04143
+package=tools/xwayland-23.2.5
+arch=x86_64
+parts=1
+file=tools-xwayland-23.2.5-dd2c4240aef00407.kpkbin
