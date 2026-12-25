@@ -1,0 +1,6 @@
+key=09537873f049d33a03b93aa4e3afb0261a2de9b9f08be6ffdf5ee59fea8bfab8
+sha256=75dfe2efe64b76baffea415dcafb66c909ef264382ffd1824470a46616e1a6cb
+package=libs/wayland-protocols-1.36
+arch=x86_64
+parts=1
+file=libs-wayland-protocols-1.36-09537873f049d33a.kpkbin
