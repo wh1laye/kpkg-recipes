@@ -1,0 +1,6 @@
+key=c574eb582b2eafd2b1fa0efd3d4721297d83a8364a2a65b8cebe551e7d4b0234
+sha256=1ffaa188a2bae439fc309956b144a3cb8fd7662ca72021254cee79c9325cfa1b
+package=network/bluez-5.72
+arch=x86_64
+parts=1
+file=network-bluez-5.72-c574eb582b2eafd2.kpkbin
