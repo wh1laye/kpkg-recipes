@@ -1,0 +1,6 @@
+key=5a3872e937df074d079c10870ae9734c9bb59b4aae358118675b102ed9f25c9e
+sha256=0ae56e8034c7593462d947cabecd0ea9a1391f5fb5477d73490a6603a26b2103
+package=libs/harfbuzz-8.5.0
+arch=x86_64
+parts=1
+file=libs-harfbuzz-8.5.0-5a3872e937df074d.kpkbin
