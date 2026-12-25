@@ -1,0 +1,122 @@
+name: binpkgs
+on:
+  push:
+    branches: [master]
+    paths: ['**/*.kpkg', '*/*/*/files/**', 'tools/bin-build.sh', '.github/workflows/binpkgs.yml']
+  workflow_dispatch:
+    inputs:
+      stage3_tag:
+        description: Kryonux release tag with the stage3 archive, empty for the newest
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: binpkgs
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      summary: ${{ steps.build.outputs.summary }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: wh1laye/Kryonux
+          path: kryonux
+          persist-credentials: false
+      - name: Prepare the stage3 chroot
+        env:
+          TAG: ${{ inputs.stage3_tag }}
+        run: |
+          set -eu
+          mv kryonux "$RUNNER_TEMP/kryonux"
+          [ -f "$RUNNER_TEMP/kryonux/kpkg/etc/kpkg/binhost.pub" ] || { echo "::error::commit kpkg/etc/kpkg/binhost.pub to Kryonux first"; exit 1; }
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
+          sudo apt-get update -qq && sudo apt-get install -y -qq minisign
+          tags=${TAG:-$(gh release list -R wh1laye/Kryonux -L 30 --json tagName -q '.[].tagName')}
+          for t in $tags; do
+            gh release download "$t" -R wh1laye/Kryonux -p 'kryonux-stage3-amd64-*.tar.xz' -p 'kryonux-stage3-amd64-*.tar.xz.minisig' -D "$RUNNER_TEMP/s3" && break
+          done
+          f=$(ls "$RUNNER_TEMP"/s3/*.tar.xz)
+          minisign -V -p "$RUNNER_TEMP/kryonux/docs/kryonux.pub" -m "$f"
+          sudo mkdir -p /mnt/kr
+          sudo tar --xattrs --numeric-owner -xpf "$f" -C /mnt/kr
+          rm -f "$f"
+      - name: Build new and changed recipes
+        id: build
+        timeout-minutes: 310
+        run: |
+          set -eu
+          R=/mnt/kr
+          gh release view binpkgs --json assets -q '.assets[].name' > "$RUNNER_TEMP/assets.txt" 2>/dev/null || true
+          sudo install -Dm644 "$RUNNER_TEMP/kryonux/kpkg/etc/kpkg/binhost.pub" "$R/etc/kpkg/binhost.pub"
+          sudo mkdir -p "$R/var/db/repos/kpkg-recipes" "$R/var/tmp/binout" "$R/var/tmp/ci-logs" "$R/var/tmp/kpkg-src"
+          tar --exclude=.git -cf - . | sudo tar --no-same-owner -xf - -C "$R/var/db/repos/kpkg-recipes"
+          sudo cp -R "$RUNNER_TEMP/kryonux/kpkg/." "$R/var/tmp/kpkg-src/"
+          sudo cp "$RUNNER_TEMP/assets.txt" "$R/var/tmp/assets.txt"
+          cat > "$RUNNER_TEMP/enter.sh" <<'EOS'
+          R=/mnt/kr
+          mount --make-rprivate / && mount --bind "$R" "$R" && mount --rbind /dev "$R/dev" && mount -t proc proc "$R/proc" && mount --rbind /sys "$R/sys" && mount -t tmpfs tmpfs "$R/run" || exit 1
+          rm -f "$R/etc/resolv.conf"
+          cat /etc/resolv.conf > "$R/etc/resolv.conf"
+          exec chroot "$R" /usr/bin/env -i PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin HOME=/root TERM=xterm LANG=C.UTF-8 bash -c 'make -C /var/tmp/kpkg-src && KPKG=/var/tmp/kpkg-src/kpkg ASSETS=/var/tmp/assets.txt bash /var/db/repos/kpkg-recipes/tools/bin-build.sh /var/db/repos/kpkg-recipes /var/tmp/binout'
+          EOS
+          sudo unshare -m -p -f bash "$RUNNER_TEMP/enter.sh"
+          echo "summary=$(tail -n 1 "$R/var/tmp/ci-logs/report.txt")" >> "$GITHUB_OUTPUT"
+      - name: Report
+        if: always()
+        run: cat /mnt/kr/var/tmp/ci-logs/report.txt >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: packages
+          path: /mnt/kr/var/tmp/binout
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: build-logs
+          path: /mnt/kr/var/tmp/ci-logs
+          if-no-files-found: ignore
+  publish:
+    needs: build
+    if: always() && needs.build.result != 'skipped'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: wh1laye/Kryonux
+          path: kryonux
+          persist-credentials: false
+      - name: Sign, upload to the release and commit the metadata
+        env:
+          BINPKG_KEY: ${{ secrets.BINPKG_KEY }}
+        run: |
+          set -eu
+          mv kryonux "$RUNNER_TEMP/kryonux"
+          sudo apt-get update -qq && sudo apt-get install -y -qq minisign
+          gh run download "$GITHUB_RUN_ID" -n packages -D "$RUNNER_TEMP/packages" || { echo "nothing was built"; exit 0; }
+          git config user.name "The Kryonux Project"
+          git config user.email "actions@users.noreply.github.com"
+          bash tools/bin-publish.sh "$RUNNER_TEMP/packages" "$RUNNER_TEMP/kryonux/kpkg/etc/kpkg/binhost.pub"
+      - name: Continue in a new run when time ran out
+        env:
+          SUMMARY: ${{ needs.build.outputs.summary }}
+        run: |
+          case $SUMMARY in
+            "built=0 "*|*" left=0"|"") ;;
+            built=*) gh workflow run binpkgs.yml ;;
+          esac

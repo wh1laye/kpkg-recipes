@@ -53,6 +53,12 @@ kpkg lint name-1.0.kpkg
 doas kpkg install ./name-1.0.kpkg
 ```
 
+## 📦 Binary packages
+
+`kpkg install rust` compiles from source, `kpkg install rust-bin` downloads the signed binary. The **binpkgs** workflow builds only new and changed recipes uploads them to the `binpkgs` release, and commits only the signed `name-version.kpkbin.meta` next to each recipe. Unused files are removed after 14 days.
+
+Setup, once: run `minisign -G -W -p binhost.pub -s binhost.key`, put the whole `binhost.key` into the repository secret `BINPKG_KEY`, and commit `binhost.pub` to Kryonux as `kpkg/etc/kpkg/binhost.pub`.
+
 ## ✍️ Writing a recipe
 
 Read [RECIPES.md](RECIPES.md). It describes every field and build function and walks through the two reference recipes, `libs/json-c` (library) and `tools/fastfetch` (application). Recipes for AI assistants are covered in [AGENTS.md](AGENTS.md).

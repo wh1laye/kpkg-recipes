@@ -4,6 +4,9 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## [Unreleased]
 
+### 📦 Binary packages
+- The `binpkgs` workflow builds new and changed recipes, signs them with `BINPKG_KEY`, keeps the packages in the `binpkgs` release and the signed metadata next to the recipes; `kpkg` installs them as `name-bin`
+
 ### 🧹 Removed
 - The recipe factory, the Gentoo porter and the `recipes-build` workflow
 

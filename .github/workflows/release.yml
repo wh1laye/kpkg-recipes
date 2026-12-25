@@ -44,7 +44,7 @@ jobs:
           set -eu
           [ -n "$MINISIGN_KEY" ] || { echo "::error::secret MINISIGN_KEY is not set"; exit 1; }
           mkdir -p out
-          tar --exclude=.git --exclude=out --transform 's,^\.,kpkg-recipes,' -czf out/kpkg-recipes.tar.gz .
+          tar --exclude=.git --exclude='*.kpkbin*' --exclude=out --transform 's,^\.,kpkg-recipes,' -czf out/kpkg-recipes.tar.gz .
           K=$(mktemp)
           trap 'rm -f "$K"' EXIT
           printf '%s\n' "$MINISIGN_KEY" | tr -d '\r' > "$K"
