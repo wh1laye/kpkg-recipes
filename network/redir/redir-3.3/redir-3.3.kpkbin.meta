@@ -1,0 +1,6 @@
+key=de7f8c0ba5ba7eef6a1067efbcc2e74dae9ffb8e88f2110b9b5b91d24586834a
+sha256=ee0bab65830142644d229cda2b5c835db33babd471374819e529a8aad3e712b3
+package=network/redir-3.3
+arch=x86_64
+parts=1
+file=network-redir-3.3-de7f8c0ba5ba7eef.kpkbin
