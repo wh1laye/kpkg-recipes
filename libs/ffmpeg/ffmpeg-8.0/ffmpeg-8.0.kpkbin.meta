@@ -1,0 +1,6 @@
+key=3c767adcd353d30289854a30a9a74c50dd615c98470a1bcc4f94e9016f55109a
+sha256=e1892397b61fc82ae33ee2a9c415567fb87de4b0583e191cc76f1eb3fb839948
+package=libs/ffmpeg-8.0
+arch=x86_64
+parts=1
+file=libs-ffmpeg-8.0-3c767adcd353d302.kpkbin
