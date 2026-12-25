@@ -1,0 +1,6 @@
+key=494e3768e190cf8c9c5f3ccc1ec44ac95c054cd3d6e86ad63957f4149fcaf441
+sha256=fe4d59f7363e6927adec02d00fefeaecbfaaf37aea18d399bba860617f062597
+package=libs/qtwayland-6.12.1
+arch=x86_64
+parts=1
+file=libs-qtwayland-6.12.1-494e3768e190cf8c.kpkbin
