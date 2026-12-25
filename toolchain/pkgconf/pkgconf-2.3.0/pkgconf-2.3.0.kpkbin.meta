@@ -1,0 +1,6 @@
+key=7ed780c95d6f4da02b28a06e4ceeebdd6e13491558e453ec0cd6c9f4639d82ae
+sha256=996704d1036de6ed94295cb710922165db0ffc54bfd68084e92a4992263c9487
+package=toolchain/pkgconf-2.3.0
+arch=x86_64
+parts=1
+file=toolchain-pkgconf-2.3.0-7ed780c95d6f4da0.kpkbin
