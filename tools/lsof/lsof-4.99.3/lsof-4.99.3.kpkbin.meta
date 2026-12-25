@@ -1,0 +1,6 @@
+key=5fd297bd9c053f3a74713405e9e6032244c225bdae414368e7f2ab89196429ba
+sha256=b933b52b32c86335a6df4d393e353a32d63c34b58e2659c56c7d0ebb95e82c1f
+package=tools/lsof-4.99.3
+arch=x86_64
+parts=1
+file=tools-lsof-4.99.3-5fd297bd9c053f3a.kpkbin
