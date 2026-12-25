@@ -1,0 +1,6 @@
+key=997affd20ee3a7716b5d8e92a4af458ac6298cdbf929ea0a273a4a3e2412ec37
+sha256=32448d2d2be0b1116674a141ad98d6ee8ce273a2a251d1bd8178d4b21875355b
+package=fs/cryptsetup-2.7.5
+arch=x86_64
+parts=1
+file=fs-cryptsetup-2.7.5-997affd20ee3a771.kpkbin
