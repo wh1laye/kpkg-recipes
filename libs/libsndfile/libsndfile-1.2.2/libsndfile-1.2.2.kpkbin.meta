@@ -1,0 +1,6 @@
+key=adb4e0a59757a73deb0521528b0db5a53b8a15360d7f7ad9c71fba9dde9fcb74
+sha256=80808680020881dc8423650a8708f8ab5f7cb2839c4158b4c34e0a99f5ee10d1
+package=libs/libsndfile-1.2.2
+arch=x86_64
+parts=1
+file=libs-libsndfile-1.2.2-adb4e0a59757a73d.kpkbin
