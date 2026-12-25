@@ -1,6 +1,6 @@
-key=7c574d4a80b66546ebc0937af6da11c7f097035a94fd5487864f3ea5209ea70c
-sha256=4a7a4dda372384ee2d8719bc0e4adbeae806dbb7d8ac33ee535c59e32214bbbc
+key=ee68f5eaaa0e317471729e9058476fe6eb2cf9c286efc4d4e659c8c25f2d5bf1
+sha256=78285487c78b6fe77e42d493786e02a293b3837026638934a7ace21eff294bdf
 package=system/elogind-255.5
 arch=x86_64
 parts=1
-file=system-elogind-255.5-7c574d4a80b66546.kpkbin
+file=system-elogind-255.5-ee68f5eaaa0e3174.kpkbin
