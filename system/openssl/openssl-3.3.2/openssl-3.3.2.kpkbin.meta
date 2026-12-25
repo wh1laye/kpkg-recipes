@@ -1,0 +1,6 @@
+key=7681870635c8a24f6cbb195e82a0a1afcac28789f93cec3a3bb7bcc0fb1790bb
+sha256=6f8fd33dae2f4aba6529ee77670a713114ee8d3489852f143bef8e297c6632d5
+package=system/openssl-3.3.2
+arch=x86_64
+parts=1
+file=system-openssl-3.3.2-7681870635c8a24f.kpkbin
