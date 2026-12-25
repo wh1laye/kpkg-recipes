@@ -1,0 +1,6 @@
+key=2f2ca741de1c2fb001f7d03809799d969186fb8d9e7ca391ad2ee06275169290
+sha256=abb8cccf1994b1e8edb4bc03e6ceb6b35a5874a4b4ac73bc0dc0db963894066f
+package=tools/squashfs-tools-4.6.1
+arch=x86_64
+parts=1
+file=tools-squashfs-tools-4.6.1-2f2ca741de1c2fb0.kpkbin
