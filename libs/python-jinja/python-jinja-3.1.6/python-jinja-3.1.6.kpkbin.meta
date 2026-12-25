@@ -1,6 +1,6 @@
-key=9b0a94d21534f950ec614410c6a17bd179112d4fb4b6aa8d83f106a1af89efb8
-sha256=1ee8b7eb4cce39e01efb1aa968c55b3564c979f21c60bad3cbd9a5bacc79f0a9
+key=eacb8223156dbd26967ed0e31d230b1c775c445eb5b71e08b68afff123f7a4dd
+sha256=fbc2738cdc86c6eb36878a3272ce7fafd9060b2daf523dd4562d48c038edd684
 package=libs/python-jinja-3.1.6
 arch=x86_64
 parts=1
-file=libs-python-jinja-3.1.6-9b0a94d21534f950.kpkbin
+file=libs-python-jinja-3.1.6-eacb8223156dbd26.kpkbin
