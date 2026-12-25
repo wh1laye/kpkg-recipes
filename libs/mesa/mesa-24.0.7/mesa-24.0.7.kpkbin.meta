@@ -1,0 +1,6 @@
+key=2e5ac4c5b6e9ff03f400da7d9c6a577dae4eb67f75761e3ce998a065e4745912
+sha256=969f6a45f733b5669941b922ee00cb60eb8d35dd5def5d00e4e9b1807bf09adc
+package=libs/mesa-24.0.7
+arch=x86_64
+parts=1
+file=libs-mesa-24.0.7-2e5ac4c5b6e9ff03.kpkbin
