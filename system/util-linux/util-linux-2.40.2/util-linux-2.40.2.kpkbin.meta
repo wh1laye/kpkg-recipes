@@ -1,0 +1,6 @@
+key=bac48651f23e17c0c83d195aa0e23762d4ced38c18d719e17737556c518ed1b2
+sha256=85ef22488069d631fde0c7155e4280ff5fa67d9edca04ffd49c28c92459ebe3b
+package=system/util-linux-2.40.2
+arch=x86_64
+parts=1
+file=system-util-linux-2.40.2-bac48651f23e17c0.kpkbin
