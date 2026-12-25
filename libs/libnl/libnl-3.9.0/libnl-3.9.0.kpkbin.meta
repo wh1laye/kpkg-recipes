@@ -1,0 +1,6 @@
+key=376c4bb6222320698dede8a187cce51c9c0e63eff1385ebebfa4cdd67b3ef0ee
+sha256=750a9aa34db0d2fec60097e2a14f541f96906de95967787a11d251df48d5206f
+package=libs/libnl-3.9.0
+arch=x86_64
+parts=1
+file=libs-libnl-3.9.0-376c4bb622232069.kpkbin
