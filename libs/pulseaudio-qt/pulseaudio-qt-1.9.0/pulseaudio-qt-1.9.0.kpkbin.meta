@@ -1,6 +1,6 @@
-key=af4b1549d815dd68a070cbe615e414f20a1690aaa0f57c1d580ec4f6c9c1e3d5
-sha256=2fdfa0e9a901848955ad74cc6ba29c5eb6181845766532c2afe67637a382d1cc
+key=30aa72f3513f4a028779678cb28d30f6dac73e377076ed00559af76b3bc94f4e
+sha256=df0f36bf9fef798421d42ebfc6b3b21cc7c2987854560efd82ffe511bbf7dd94
 package=libs/pulseaudio-qt-1.9.0
 arch=x86_64
 parts=1
-file=libs-pulseaudio-qt-1.9.0-af4b1549d815dd68.kpkbin
+file=libs-pulseaudio-qt-1.9.0-30aa72f3513f4a02.kpkbin
