@@ -1,0 +1,6 @@
+key=efeeeac4a654e3b32d589651227ebfcbc81acbf455971ab45ef3eb2795851477
+sha256=bc44907bfe4d1dcdc4e14956c1986809d3b3f963dcf48e9439f4c69431547153
+package=toolchain/gperf-3.1
+arch=x86_64
+parts=1
+file=toolchain-gperf-3.1-efeeeac4a654e3b3.kpkbin
