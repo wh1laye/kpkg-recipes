@@ -1,0 +1,6 @@
+key=34622d26d1414a8681e57248e7108abeea151b9177c4eb92cc36ce222737438e
+sha256=dda388bd0bbe73b5f3c6e1e2910b8fdd3b7e18149ca6dc099b407359b5275f5d
+package=system/file-5.45
+arch=x86_64
+parts=1
+file=system-file-5.45-34622d26d1414a86.kpkbin
