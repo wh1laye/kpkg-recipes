@@ -1,0 +1,6 @@
+key=239060441a58d3e08f863851523191f4cf4c64f97fdae8df9549393fb4e6b774
+sha256=86fcb50107982b5ccb642fb7443a64f5b73750b8b7c0b5e173bf002376cbbf9f
+package=toolchain/perl-5.40.0
+arch=x86_64
+parts=1
+file=toolchain-perl-5.40.0-239060441a58d3e0.kpkbin
