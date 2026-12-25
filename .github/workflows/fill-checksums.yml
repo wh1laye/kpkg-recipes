@@ -1,6 +1,9 @@
 name: fill-checksums
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '**.kpkg'
 permissions:
   contents: write
   actions: write

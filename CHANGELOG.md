@@ -4,6 +4,10 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## [Unreleased]
 
+### Checksums and automation
+- `shared-mime-info` 2.4: `SHA256` updated to the archive GitLab serves now
+- `recipes` runs on every push, `fill-checksums` runs on pushes that change recipes
+
 ### 🔧 Build log fixes
 - `binpkgs` points the seed glibc of stage 3 to `/usr/lib`, so `clang`, `rustc` and `cargo` no longer abort with `stack smashing detected`
 - New `libs/python-setuptools` and `libs/glib-gir`; `glib` builds without introspection to break the cycle with `gobject-introspection`
