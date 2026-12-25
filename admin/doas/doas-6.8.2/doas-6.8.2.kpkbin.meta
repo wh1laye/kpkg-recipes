@@ -1,0 +1,6 @@
+key=e7c5498aa10d08357bbba8ae325c815c69ddaa2a8b4ad83804bfd7b44c914cd4
+sha256=519ebf13d00a5b9ef9a9373fdbc79d55350446fa26d09b352150a7b9482fd691
+package=admin/doas-6.8.2
+arch=x86_64
+parts=1
+file=admin-doas-6.8.2-e7c5498aa10d0835.kpkbin
