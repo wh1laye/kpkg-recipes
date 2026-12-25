@@ -1,0 +1,6 @@
+key=1aaa71da1c00e3f7a1438fb5991a4c33205a2f2835ce8297e01f5cd1a12501bf
+sha256=b51b8e387c1ef5f8fde94e4e79d25e6d7093b06e3b777b68da607733e19d2a65
+package=libs/libevdev-1.13.1
+arch=x86_64
+parts=1
+file=libs-libevdev-1.13.1-1aaa71da1c00e3f7.kpkbin
