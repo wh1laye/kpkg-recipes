@@ -1,0 +1,6 @@
+key=ff22df7e2207ba36a1dd5fc29045d6d27be4b4775fc4ce3dad118b71a2851061
+sha256=4fc8a4b52179712e5fe15bcc79d0b17f38377e997be9b08b6cb5581124c0e3b9
+package=libs/glib-2.90.3
+arch=x86_64
+parts=1
+file=libs-glib-2.90.3-ff22df7e2207ba36.kpkbin
