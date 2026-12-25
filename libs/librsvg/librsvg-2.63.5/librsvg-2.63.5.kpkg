@@ -3,6 +3,7 @@ VERSION=2.63.5
 DESCRIPTION="librsvg for the desktop stack"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/librsvg-2.63.5-vendored.tar.gz"
+SHA256="421a5cc04195e762bdec8dd4e6d30b905b9ef4b9316bdf5cdc9b43a9c7dc9ca4"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/rust libs/cairo libs/pango libs/libxml2 libs/glib toolchain/cargo-c libs/gdk-pixbuf"
 RDEPEND="libs/cairo libs/pango libs/libxml2 libs/glib libs/gdk-pixbuf system/glibc"
 BUILD_FLAGS="-Dintrospection=disabled -Dvala=disabled -Ddocs=disabled -Dtests=false"

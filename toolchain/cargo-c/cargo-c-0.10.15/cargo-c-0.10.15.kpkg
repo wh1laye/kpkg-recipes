@@ -3,6 +3,7 @@ VERSION=0.10.15
 DESCRIPTION="Cargo subcommand that builds C libraries"
 LICENSE="MIT"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/cargo-c-0.10.15-vendored.tar.gz"
+SHA256="1c3123b842ff24c95de25c504ede03870f19ceaf89c146f35989da4ff88d34a8"
 DEPEND="toolchain/rust toolchain/gcc toolchain/pkgconf system/openssl system/zlib network/curl"
 RDEPEND="system/openssl system/zlib system/glibc"
 
