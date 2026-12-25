@@ -1,0 +1,6 @@
+key=22a128a6eb3df0e00c932c677a18380aa90aaaa3948dd04e70d71557d0b6fa56
+sha256=ab002751077d3807929b5fa153b5f8ea4ff3b9bf8d0ed5d353dba14a2b46edfa
+package=toolchain/ninja-1.12.1
+arch=x86_64
+parts=1
+file=toolchain-ninja-1.12.1-22a128a6eb3df0e0.kpkbin
