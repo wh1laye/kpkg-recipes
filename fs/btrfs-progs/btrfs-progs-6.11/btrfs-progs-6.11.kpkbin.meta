@@ -1,0 +1,6 @@
+key=4daca6d9645eecf6ab7e8d3340c07b1529c9c58a81e41c8893587ff9d4687c17
+sha256=ac2c725300ee7812238e42bdae7952f449f77660991620a088635d036fbea712
+package=fs/btrfs-progs-6.11
+arch=x86_64
+parts=1
+file=fs-btrfs-progs-6.11-4daca6d9645eecf6.kpkbin
