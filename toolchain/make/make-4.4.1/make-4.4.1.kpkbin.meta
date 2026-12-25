@@ -1,0 +1,6 @@
+key=acb4f1ddb1a32c48c1255f7a8dce06372ed7857b4a14398d3ad1d0e05e24ff19
+sha256=0e9b398a8d4b0ef9bd7db72924b4e64bbb27a73d75cef206319c39b5ca356281
+package=toolchain/make-4.4.1
+arch=x86_64
+parts=1
+file=toolchain-make-4.4.1-acb4f1ddb1a32c48.kpkbin
