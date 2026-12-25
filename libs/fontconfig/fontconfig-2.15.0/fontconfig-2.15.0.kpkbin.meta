@@ -1,0 +1,6 @@
+key=be239ee7aa0bf4e5879091c94d5ecddd75452592caedc7a4ccca38358f050a5d
+sha256=fdcf1c037d783b8bfbd6c4ec4e877c693d224dfafe8d07ad9267238cc0da8818
+package=libs/fontconfig-2.15.0
+arch=x86_64
+parts=1
+file=libs-fontconfig-2.15.0-be239ee7aa0bf4e5.kpkbin
