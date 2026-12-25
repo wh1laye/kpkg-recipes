@@ -14,10 +14,10 @@ configure() {
 }
 
 build() {
-  make -C build tooldir=/usr -j"${JOBS:-$(nproc)}"
+  make -C build MAKEINFO=true tooldir=/usr -j"${JOBS:-$(nproc)}"
 }
 
 install() {
-  make -C build DESTDIR="$DESTDIR" tooldir=/usr install
+  make -C build DESTDIR="$DESTDIR" MAKEINFO=true tooldir=/usr install
   find "$DESTDIR/usr/lib" -maxdepth 1 \( -name 'libbfd.a' -o -name 'libctf*.a' -o -name 'libopcodes.a' -o -name 'libsframe.a' \) -delete
 }

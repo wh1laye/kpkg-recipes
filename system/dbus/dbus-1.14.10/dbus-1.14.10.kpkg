@@ -19,6 +19,7 @@ build() {
 
 install() {
   make DESTDIR="$DESTDIR" install
+  rm -rf "$DESTDIR/var/run"
   install -Dm755 "$FILESDIR/dbus.initd" "$DESTDIR/etc/init.d/dbus"
 }
 

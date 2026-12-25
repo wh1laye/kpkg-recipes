@@ -1,0 +1,21 @@
+PACKAGE=python-packaging
+VERSION=26.0
+DESCRIPTION="Core utilities for Python packages"
+LICENSE="Apache-2.0 OR BSD-2-Clause"
+SRC_URI="https://files.pythonhosted.org/packages/source/p/packaging/packaging-26.0.tar.gz"
+SHA256="00243ae351a257117b6a241061796684b084ed1c516a08c48a3f7e147a9d80b4"
+DEPEND="toolchain/python"
+RDEPEND="toolchain/python"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  command install -d "$DESTDIR/usr/lib/python3.12/site-packages"
+  cp -r src/packaging "$DESTDIR/usr/lib/python3.12/site-packages/"
+}

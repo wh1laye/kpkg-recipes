@@ -6,7 +6,7 @@ SRC_URI="https://github.com/libfuse/libfuse/releases/download/fuse-3.16.2/fuse-3
 SHA256="f797055d9296b275e981f5f62d4e32e089614fc253d1ef2985851025b8a0ce87"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf"
 RDEPEND="system/glibc"
-BUILD_FLAGS="-Dexamples=false -Dudevrulesdir=/usr/lib/udev/rules.d"
+BUILD_FLAGS="-Dexamples=false -Duseroot=false -Dudevrulesdir=/usr/lib/udev/rules.d"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
@@ -18,4 +18,5 @@ build() {
 
 install() {
   DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+  chmod 4755 "$DESTDIR/usr/bin/fusermount3"
 }

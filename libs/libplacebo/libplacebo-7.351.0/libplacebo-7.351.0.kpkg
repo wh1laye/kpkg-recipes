@@ -19,3 +19,7 @@ build() {
 install() {
   DESTDIR="$DESTDIR" meson install -C build --no-rebuild
 }
+
+prepare() {
+  : > src/vulkan/stubs.c
+}

@@ -7,3 +7,7 @@ SRC_URI="https://github.com/lsof-org/lsof/releases/download/4.99.3/lsof-4.99.3.t
 SHA256="86428a8881b0d1147a52058e853c775b83d794f0da685d549b2bfd07063ed1cd"
 DEPEND="toolchain/gcc toolchain/make"
 RDEPEND="system/glibc"
+
+prepare() {
+  sed -i 's/\bsoelim\b/cat/g' Makefile.in
+}

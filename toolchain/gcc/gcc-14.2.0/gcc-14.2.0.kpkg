@@ -18,10 +18,10 @@ configure() {
 }
 
 build() {
-  make -C build -j"${JOBS:-$(nproc)}"
+  make -C build MAKEINFO=true -j"${JOBS:-$(nproc)}"
 }
 
 install() {
-  make -C build DESTDIR="$DESTDIR" install
+  make -C build DESTDIR="$DESTDIR" MAKEINFO=true install
   ln -sf gcc "$DESTDIR/usr/bin/cc"
 }

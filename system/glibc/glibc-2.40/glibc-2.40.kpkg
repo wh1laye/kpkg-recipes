@@ -14,11 +14,11 @@ configure() {
 }
 
 build() {
-  make -C build -j"${JOBS:-$(nproc)}"
+  make -C build MAKEINFO=: -j"${JOBS:-$(nproc)}"
 }
 
 install() {
-  make -C build DESTDIR="$DESTDIR" install
+  make -C build DESTDIR="$DESTDIR" MAKEINFO=: install
   sed '/RTLDLIST=/s@/usr@@g' -i "$DESTDIR/usr/bin/ldd"
   mkdir -p "$DESTDIR/etc/ld.so.conf.d"
   printf 'include /etc/ld.so.conf.d/*.conf\n/usr/local/lib\n' > "$DESTDIR/etc/ld.so.conf"

@@ -4,8 +4,8 @@ DESCRIPTION="Rust compiler and cargo"
 LICENSE="Apache-2.0 OR MIT"
 SRC_URI="https://static.rust-lang.org/dist/rustc-1.96.0-src.tar.xz https://static.rust-lang.org/dist/rustc-1.95.0-x86_64-unknown-linux-gnu.tar.xz https://static.rust-lang.org/dist/cargo-1.95.0-x86_64-unknown-linux-gnu.tar.xz https://static.rust-lang.org/dist/rust-std-1.95.0-x86_64-unknown-linux-gnu.tar.xz"
 SHA256="b99ce16cdf0ecfc761b585ac84d131b46733465a02f8ecd0ff2de9713c62ee09 8426a3d170a5879f5682f5fbdd024a1779b3951e7baba685af2d6dc32a6dfc15 e74edd2cf7d0f1f1383b4f00eb90c843750bc489e2ccf7214e6476678a907425 047ea7098803d3500fa1072e9cee5392697e21525559e4458128a2bf874aa382"
-DEPEND="toolchain/gcc toolchain/make toolchain/cmake toolchain/python toolchain/llvm toolchain/pkgconf system/openssl system/zlib"
-RDEPEND="toolchain/llvm toolchain/gcc system/openssl system/zlib system/glibc"
+DEPEND="toolchain/gcc toolchain/make toolchain/cmake toolchain/python toolchain/ninja toolchain/pkgconf system/openssl system/zlib"
+RDEPEND="toolchain/gcc system/openssl system/zlib system/glibc"
 
 prepare() {
   for p in rustc cargo rust-std; do
@@ -15,7 +15,7 @@ prepare() {
 
 configure() {
   cd rustc-1.96.0-src
-  ./configure --prefix=/usr --sysconfdir=/etc --release-channel=stable --enable-extended --tools=cargo --enable-vendor --disable-docs --llvm-config=/usr/bin/llvm-config --enable-llvm-link-shared --local-rust-root="$PWD/../stage0"
+  ./configure --prefix=/usr --sysconfdir=/etc --release-channel=stable --enable-extended --tools=cargo --enable-vendor --disable-docs --set llvm.download-ci-llvm=false --set llvm.targets=X86 --set llvm.experimental-targets= --local-rust-root="$PWD/../stage0"
 }
 
 build() {

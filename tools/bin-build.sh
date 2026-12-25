@@ -51,7 +51,8 @@ for p in $order; do
   log=$LOGS/${p//\//_}.log
   echo "==> $p"
   tar=$CACHE/$cat-$nv-${key:0:16}.tar.gz
-  if ! $KPKG --allow-root-build --no-strict-sandbox install -y -o --bin --rebuild "$p" > "$log" 2>&1 || [ ! -f "$tar" ]; then
+  $KPKG unhold "${p##*/}" >/dev/null 2>&1
+  if { ! $KPKG --allow-root-build --no-strict-sandbox install -y -o --bin --rebuild "$p" > "$log" 2>&1 && ! grep -q 'refusing to update the bootloader' "$log"; } || [ ! -f "$tar" ]; then
     BAD[$p]=1; failed=$((failed+1)); echo "failed $p" >> "$LOGS/report.txt"; tail -n 30 "$log"; continue
   fi
   to=$OUT/$p/$nv
