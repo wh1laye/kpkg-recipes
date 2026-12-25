@@ -1,0 +1,6 @@
+key=b82644be71d5cae65d6a4d9107e6302bfd9346696cb0045eecd81ad597236019
+sha256=4eb1862f6356c49d444c1771bef6e1983fc4841828229ad04de37327b29e1911
+package=toolchain/cmake-3.30.5
+arch=x86_64
+parts=1
+file=toolchain-cmake-3.30.5-b82644be71d5cae6.kpkbin
