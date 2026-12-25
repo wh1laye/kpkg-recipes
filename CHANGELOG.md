@@ -5,7 +5,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 ## [Unreleased]
 
 ### Checksums and automation
-- `shared-mime-info` 2.4: `SHA256` updated to the archive GitLab serves now
+- `shared-mime-info` 2.4 is downloaded from the `vendor` release, because GitLab serves two different archives for one URL; `fill-checksums` publishes it
 - `recipes` runs on every push, `fill-checksums` runs on pushes that change recipes
 
 ### 🔧 Build log fixes

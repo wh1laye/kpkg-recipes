@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '**.kpkg'
+      - 'tools/vendor-sources.sh'
 permissions:
   contents: write
   actions: write

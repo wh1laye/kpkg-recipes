@@ -13,3 +13,21 @@ for f in "$repo"/toolchain/cbindgen/*/*.kpkg; do
   gh release view vendor >/dev/null 2>&1 || gh release create vendor --title vendor --notes "Vendored source archives"
   gh release upload vendor "$work/$asset"
 done
+for f in "$repo"/libs/shared-mime-info/*/*.kpkg; do
+  ver=$(sed -n 's/^VERSION=//p' "$f")
+  asset=shared-mime-info-$ver.tar.bz2
+  if gh release view vendor --json assets -q '.assets[].name' 2>/dev/null | grep -qx "$asset"; then
+    gh release download vendor -p "$asset" -O "$work/$asset" --clobber
+  else
+    curl -fsSL --retry 3 --retry-all-errors -o "$work/$asset" "https://gitlab.freedesktop.org/xdg/shared-mime-info/-/archive/$ver/$asset"
+    sum=$(sha256sum < "$work/$asset" | cut -d' ' -f1)
+    case $sum in
+      32dc32ae39ff1c1bf8434dd3b36770b48538a1772bc0298509d034f057005992|531291d0387eb94e16e775d7e73788d06d2b2fdd8cd2ac6b6b15287593b6a2de) ;;
+      *) echo "unexpected checksum for $asset: $sum" >&2; exit 1 ;;
+    esac
+    gh release view vendor >/dev/null 2>&1 || gh release create vendor --title vendor --notes "Vendored source archives"
+    gh release upload vendor "$work/$asset"
+  fi
+  sum=$(sha256sum < "$work/$asset" | cut -d' ' -f1)
+  sed -i "s/^SHA256=.*/SHA256=\"$sum\"/" "$f"
+done
