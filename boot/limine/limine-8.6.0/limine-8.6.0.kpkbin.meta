@@ -1,0 +1,6 @@
+key=369bd40fe896934e6f650923305b7836afdcbcbf8bc6a222437ee885699e6ddd
+sha256=e8dccde2d7e06bc9eacec656042f498e49daf0726da282ffc0edb9cc063726cf
+package=boot/limine-8.6.0
+arch=x86_64
+parts=1
+file=boot-limine-8.6.0-369bd40fe896934e.kpkbin
