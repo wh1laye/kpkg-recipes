@@ -1,0 +1,6 @@
+key=e3e0730f5e89e5c8ed2d9d7e1d1c103b8dd6f9f3dc6fd3ed975ca0ae6b3a6d1d
+sha256=dfa1fe2e340562ddf1d90475899af5145a57f5a48ab63b227d44eceee34167df
+package=system/libxcrypt-4.4.36
+arch=x86_64
+parts=1
+file=system-libxcrypt-4.4.36-e3e0730f5e89e5c8.kpkbin
