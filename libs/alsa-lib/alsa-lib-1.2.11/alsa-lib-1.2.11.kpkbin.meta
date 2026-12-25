@@ -1,0 +1,6 @@
+key=dbc25ce091e9d61c7e1068ceee3200d4f99575c2e26ba3bbcbc6ebdee24db8de
+sha256=d220a1a67f5b21c737a21ea345a8df9bb6794daabed16090808747f5b3207fb6
+package=libs/alsa-lib-1.2.11
+arch=x86_64
+parts=1
+file=libs-alsa-lib-1.2.11-dbc25ce091e9d61c.kpkbin
