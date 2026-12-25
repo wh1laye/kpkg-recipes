@@ -1,0 +1,20 @@
+PACKAGE=mutter
+VERSION=51.2
+DESCRIPTION="mutter for the GNOME stack"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/mutter/archive/refs/tags/51.2.tar.gz -> mutter-51.2.tar.gz"
+SHA256="c88a07b268304739111672fe8c4f14a8e6317387da533abb93c47796e06b1480"
+DEPEND="system/colord toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/cairo libs/mesa libs/fribidi libs/glib libs/gnome-desktop libs/gobject-introspection libs/graphene libs/gsettings-desktop-schemas libs/gtk3 libs/gtk4 libs/libgudev libs/harfbuzz libs/lcms2 libs/libadwaita libs/libcanberra libs/libdisplay-info libs/libdrm system/elogind libs/libinput system/pipewire system/eudev libs/pango libs/pixman libs/wayland libs/wayland-protocols libs/libX11 libs/libxkbcommon"
+RDEPEND="system/colord libs/cairo libs/mesa libs/fribidi libs/glib libs/gnome-desktop libs/gobject-introspection libs/graphene libs/gsettings-desktop-schemas libs/gtk3 libs/gtk4 libs/libgudev libs/harfbuzz libs/lcms2 libs/libadwaita libs/libcanberra libs/libdisplay-info libs/libdrm system/elogind libs/libinput system/pipewire system/eudev libs/pango libs/pixman libs/wayland libs/wayland-protocols libs/libX11 libs/libxkbcommon system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

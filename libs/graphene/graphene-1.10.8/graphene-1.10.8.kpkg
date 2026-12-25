@@ -1,0 +1,20 @@
+PACKAGE=graphene
+VERSION=1.10.8
+DESCRIPTION="graphene for the desktop stack"
+LICENSE="MIT"
+SRC_URI="https://github.com/ebassi/graphene/archive/refs/tags/1.10.8.tar.gz -> graphene-1.10.8.tar.gz"
+SHA256="922dc109d2dc5dc56617a29bd716c79dd84db31721a8493a13a5f79109a4a4ed"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

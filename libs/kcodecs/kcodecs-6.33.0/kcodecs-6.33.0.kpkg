@@ -1,0 +1,20 @@
+PACKAGE=kcodecs
+VERSION=6.33.0
+DESCRIPTION="kcodecs for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/kcodecs/archive/refs/tags/v6.33.0.tar.gz -> kcodecs-6.33.0.tar.gz"
+SHA256="bb9d5d4129a923bcda781b4522c28e5e9e690ab48e085dce62d774ff470b86b6"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase"
+RDEPEND="libs/extra-cmake-modules libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

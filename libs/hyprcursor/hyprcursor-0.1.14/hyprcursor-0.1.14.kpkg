@@ -1,0 +1,21 @@
+PACKAGE=hyprcursor
+VERSION=0.1.14
+DESCRIPTION="hyprcursor for the Hyprland stack"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/hyprwm/hyprcursor/archive/refs/tags/v0.1.14.tar.gz -> hyprcursor-0.1.14.tar.gz"
+SHA256="f835995a1225ab169723d5e4e7510e31231dbb3048c4da6de6f6a51794e4cb38"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/llvm libs/cairo libs/hyprlang libs/librsvg libs/libzip libs/tomlplusplus"
+RDEPEND="libs/cairo libs/hyprlang libs/librsvg libs/libzip libs/tomlplusplus system/glibc"
+
+configure() {
+  export CC=clang CXX=clang++
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

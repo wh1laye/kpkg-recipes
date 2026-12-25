@@ -1,0 +1,28 @@
+PACKAGE=gnome-shell
+VERSION=51.2
+DESCRIPTION="gnome-shell for the GNOME stack"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/gnome-shell/archive/refs/tags/51.2.tar.gz -> gnome-shell-51.2.tar.gz https://github.com/GNOME/libgnome-volume-control/archive/0a4eda0cdc2deb352bebc70ec697c42af46094e4.tar.gz -> gvc-0a4eda0cdc2d.tar.gz"
+SHA256="f230121c6acf55f27ab36763b6a79469bd96e090000fcdeaf0b092b8f0471b2f 39b3fb067d2e96a83a0750dc5e43d168febd79d01352560e06d4d3579d49926e"
+DEPEND="libs/libgweather toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/cairo libs/gcr libs/glib libs/gjs libs/gnome-desktop libs/gsettings-desktop-schemas libs/gtk4 libs/json-glib system/elogind network/networkmanager system/pipewire libs/librsvg libs/libsecret libs/libxml2 libs/pango system/polkit"
+RDEPEND="libs/libgweather libs/cairo libs/gcr libs/glib libs/gjs libs/gnome-desktop libs/gsettings-desktop-schemas libs/gtk4 libs/json-glib system/elogind network/networkmanager system/pipewire libs/librsvg libs/libsecret libs/libxml2 libs/pango system/polkit system/glibc"
+
+prepare() {
+  mkdir -p gnome-shell-51.2/subprojects/gvc
+  cp -a libgnome-volume-control-0a4eda0cdc2deb352bebc70ec697c42af46094e4/. gnome-shell-51.2/subprojects/gvc/
+}
+
+configure() {
+  cd gnome-shell-51.2
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  cd gnome-shell-51.2
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  cd gnome-shell-51.2
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

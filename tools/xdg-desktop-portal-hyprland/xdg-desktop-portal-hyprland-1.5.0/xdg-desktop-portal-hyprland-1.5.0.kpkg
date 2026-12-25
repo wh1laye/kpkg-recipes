@@ -1,0 +1,21 @@
+PACKAGE=xdg-desktop-portal-hyprland
+VERSION=1.5.0
+DESCRIPTION="xdg-desktop-portal-hyprland for the Hyprland stack"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/hyprwm/xdg-desktop-portal-hyprland/archive/refs/tags/v1.5.0.tar.gz -> xdg-desktop-portal-hyprland-1.5.0.tar.gz"
+SHA256="8f9eddad706b0bbca2dc24f9894e07969ec5aed163249d6eac3932cfaf38e6a9"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/llvm libs/mesa libs/hyprland-protocols libs/hyprlang libs/hyprtoolkit libs/hyprutils libs/hyprwayland-scanner libs/libdrm system/pipewire libs/sdbus-cpp system/util-linux libs/wayland libs/wayland-protocols"
+RDEPEND="libs/mesa libs/hyprland-protocols libs/hyprlang libs/hyprtoolkit libs/hyprutils libs/hyprwayland-scanner libs/libdrm system/pipewire libs/sdbus-cpp system/util-linux libs/wayland libs/wayland-protocols system/glibc"
+
+configure() {
+  export CC=clang CXX=clang++
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

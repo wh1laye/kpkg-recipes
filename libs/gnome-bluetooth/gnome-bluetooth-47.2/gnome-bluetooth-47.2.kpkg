@@ -1,0 +1,20 @@
+PACKAGE=gnome-bluetooth
+VERSION=47.2
+DESCRIPTION="gnome-bluetooth for the GNOME stack"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/gnome-bluetooth/archive/refs/tags/47.2.tar.gz -> gnome-bluetooth-47.2.tar.gz"
+SHA256="9590fd3515e5abfe4c68b7a34c5b3b9e898bdb7e9024c0cac317fb830d7bd46b"
+DEPEND="libs/libnotify toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gtk4 libs/libadwaita system/eudev"
+RDEPEND="libs/libnotify libs/glib libs/gtk4 libs/libadwaita system/eudev system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

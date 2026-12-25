@@ -1,0 +1,20 @@
+PACKAGE=plasma5support
+VERSION=6.8.4
+DESCRIPTION="plasma5support for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/plasma5support/archive/refs/tags/v6.8.4.tar.gz -> plasma5support-6.8.4.tar.gz"
+SHA256="d96365adb8eabd146e6fd650ef2a71eef1b43467ca043651e50cf287b6bb0252"
+DEPEND="libs/networkmanager-qt toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/kguiaddons libs/kholidays libs/ki18n libs/kidletime libs/kio libs/knotifications libs/kservice libs/solid libs/kunitconversion libs/libksysguard libs/plasma-activities libs/qtbase"
+RDEPEND="libs/networkmanager-qt libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/kguiaddons libs/kholidays libs/ki18n libs/kidletime libs/kio libs/knotifications libs/kservice libs/solid libs/kunitconversion libs/libksysguard libs/plasma-activities libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

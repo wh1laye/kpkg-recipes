@@ -1,0 +1,20 @@
+PACKAGE=systemsettings
+VERSION=6.8.4
+DESCRIPTION="systemsettings for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/systemsettings/archive/refs/tags/v6.8.4.tar.gz -> systemsettings-6.8.4.tar.gz"
+SHA256="5105e0814b86f221f6fe8d4e76e648633bec286e6eb010fd979a9bcdecb860ec"
+DEPEND="libs/kdoctools toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kauth libs/kcolorscheme libs/kconfig libs/kcrash libs/kdbusaddons libs/kguiaddons libs/ki18n libs/kiconthemes libs/kitemmodels libs/kitemviews libs/kjobwidgets libs/kcmutils libs/kio libs/kirigami libs/krunner libs/kservice libs/kwidgetsaddons libs/kwindowsystem libs/kxmlgui libs/plasma-activities libs/qtbase"
+RDEPEND="libs/kdoctools libs/extra-cmake-modules libs/kauth libs/kcolorscheme libs/kconfig libs/kcrash libs/kdbusaddons libs/kguiaddons libs/ki18n libs/kiconthemes libs/kitemmodels libs/kitemviews libs/kjobwidgets libs/kcmutils libs/kio libs/kirigami libs/krunner libs/kservice libs/kwidgetsaddons libs/kwindowsystem libs/kxmlgui libs/plasma-activities libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

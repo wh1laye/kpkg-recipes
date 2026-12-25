@@ -1,0 +1,20 @@
+PACKAGE=tomlplusplus
+VERSION=3.5.2
+DESCRIPTION="tomlplusplus for the desktop stack"
+LICENSE="MIT"
+SRC_URI="https://github.com/marzer/tomlplusplus/archive/refs/tags/v3.5.2.tar.gz -> tomlplusplus-3.5.2.tar.gz"
+SHA256="d1fda591467cdf06f61ccf977cafca726c23a383445cbf3c41c1ba2457d6af17"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

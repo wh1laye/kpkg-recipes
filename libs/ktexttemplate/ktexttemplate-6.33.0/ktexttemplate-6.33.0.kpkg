@@ -1,0 +1,20 @@
+PACKAGE=ktexttemplate
+VERSION=6.33.0
+DESCRIPTION="ktexttemplate for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/ktexttemplate/archive/refs/tags/v6.33.0.tar.gz -> ktexttemplate-6.33.0.tar.gz"
+SHA256="5a8846e392d75430f50c66e9f2c27a032e0ce4ef857d00d1c8eb4fcccee33ec1"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtdeclarative libs/qtbase"
+RDEPEND="libs/extra-cmake-modules libs/qtdeclarative libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

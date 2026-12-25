@@ -1,0 +1,21 @@
+PACKAGE=abseil-cpp
+VERSION=20260817.0
+DESCRIPTION="abseil-cpp for the desktop stack"
+LICENSE="Apache-2.0"
+SRC_URI="https://github.com/abseil/abseil-cpp/archive/refs/tags/20260817.0.tar.gz -> abseil-cpp-20260817.0.tar.gz"
+SHA256="f7e05179df39c45434cad433f5783840bb3788ef322976f9138bc6b72b3a107d"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
+RDEPEND="system/glibc"
+BUILD_FLAGS="-DBUILD_SHARED_LIBS=ON -DCMAKE_CXX_STANDARD=17"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

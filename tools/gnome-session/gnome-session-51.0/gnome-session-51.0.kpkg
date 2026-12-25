@@ -1,0 +1,20 @@
+PACKAGE=gnome-session
+VERSION=51.0
+DESCRIPTION="gnome-session for the GNOME stack"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/gnome-session/archive/refs/tags/51.0.tar.gz -> gnome-session-51.0.tar.gz"
+SHA256="e4910848a74bc569619ec24261db9e33cdddbb4845adb0e1009fbddeb1edd524"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gnome-desktop"
+RDEPEND="libs/glib libs/gnome-desktop system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

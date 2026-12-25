@@ -1,0 +1,20 @@
+PACKAGE=kunitconversion
+VERSION=6.33.0
+DESCRIPTION="kunitconversion for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/kunitconversion/archive/refs/tags/v6.33.0.tar.gz -> kunitconversion-6.33.0.tar.gz"
+SHA256="616d49acbc7e72430af43205f04afea2320f18cb19ddcdd84a4f9a26c38b6cab"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/ki18n libs/qtbase"
+RDEPEND="libs/extra-cmake-modules libs/ki18n libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

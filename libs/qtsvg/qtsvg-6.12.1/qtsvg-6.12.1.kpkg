@@ -1,0 +1,20 @@
+PACKAGE=qtsvg
+VERSION=6.12.1
+DESCRIPTION="qtsvg for the Qt 6 stack"
+LICENSE="LGPL-3.0-only OR GPL-3.0-only"
+SRC_URI="https://github.com/qt/qtsvg/archive/refs/tags/v6.12.1.tar.gz -> qtsvg-6.12.1.tar.gz"
+SHA256="b038a93f1ec8a1914b56f2aecea407ed048dc6f385461276ae1b0f52a201183c"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/qtbase"
+RDEPEND="libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

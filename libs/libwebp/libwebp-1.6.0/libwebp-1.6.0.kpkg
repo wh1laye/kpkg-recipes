@@ -1,0 +1,21 @@
+PACKAGE=libwebp
+VERSION=1.6.0
+DESCRIPTION="libwebp for the desktop stack"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/webmproject/libwebp/archive/refs/tags/v1.6.0.tar.gz -> libwebp-1.6.0.tar.gz"
+SHA256="93a852c2b3efafee3723efd4636de855b46f9fe1efddd607e1f42f60fc8f2136"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
+RDEPEND="system/glibc"
+BUILD_FLAGS="-DBUILD_SHARED_LIBS=ON"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

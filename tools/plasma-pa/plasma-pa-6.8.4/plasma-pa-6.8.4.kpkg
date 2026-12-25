@@ -1,0 +1,20 @@
+PACKAGE=plasma-pa
+VERSION=6.8.4
+DESCRIPTION="plasma-pa for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/plasma-pa/archive/refs/tags/v6.8.4.tar.gz -> plasma-pa-6.8.4.tar.gz"
+SHA256="ed1117542e12d1341fd5e586f55e7b2d7b7c606553b5b90aa3d21abff508b617"
+DEPEND="libs/kirigami-addons libs/pulseaudio-qt libs/kdoctools toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/libcanberra libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/kdbusaddons libs/kdeclarative libs/kglobalaccel libs/ki18n libs/kitemmodels libs/kcmutils libs/kirigami libs/kstatusnotifieritem libs/ksvg libs/libplasma libs/qtbase libs/glib libs/pulseaudio"
+RDEPEND="libs/kirigami-addons libs/pulseaudio-qt libs/kdoctools libs/libcanberra libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/kdbusaddons libs/kdeclarative libs/kglobalaccel libs/ki18n libs/kitemmodels libs/kcmutils libs/kirigami libs/kstatusnotifieritem libs/ksvg libs/libplasma libs/qtbase libs/glib libs/pulseaudio system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

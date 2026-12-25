@@ -1,0 +1,20 @@
+PACKAGE=nautilus
+VERSION=51.2
+DESCRIPTION="nautilus for the GNOME stack"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/nautilus/archive/refs/tags/51.2.tar.gz -> nautilus-51.2.tar.gz"
+SHA256="afc22ec79a759b1bdae4e5791bc315d8f170e06cc1afc19f5aa572b6cda799bb"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gnome-autoar libs/gnome-desktop libs/gtk4 libs/libadwaita libs/tinysparql"
+RDEPEND="libs/glib libs/gnome-autoar libs/gnome-desktop libs/gtk4 libs/libadwaita libs/tinysparql system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

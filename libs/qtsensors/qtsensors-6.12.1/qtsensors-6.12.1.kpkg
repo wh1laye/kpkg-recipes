@@ -1,0 +1,20 @@
+PACKAGE=qtsensors
+VERSION=6.12.1
+DESCRIPTION="qtsensors for the Qt 6 stack"
+LICENSE="LGPL-3.0-only OR GPL-3.0-only"
+SRC_URI="https://github.com/qt/qtsensors/archive/refs/tags/v6.12.1.tar.gz -> qtsensors-6.12.1.tar.gz"
+SHA256="cb62217b4aea0d251b7534143f6349c5af3beb1c7a3696d0eb17ba4f1661f1b4"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/qtbase libs/qtdeclarative"
+RDEPEND="libs/qtbase libs/qtdeclarative system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

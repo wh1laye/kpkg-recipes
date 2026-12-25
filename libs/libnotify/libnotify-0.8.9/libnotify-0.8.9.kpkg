@@ -1,0 +1,21 @@
+PACKAGE=libnotify
+VERSION=0.8.9
+DESCRIPTION="libnotify library"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/libnotify/archive/refs/tags/0.8.9.tar.gz -> libnotify-0.8.9.tar.gz"
+SHA256="6ee0fcaa5e41e10c2c54d470c80748b9bf0e7e669ab7280a8d97a82adeef6017"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gdk-pixbuf"
+RDEPEND="libs/glib libs/gdk-pixbuf system/glibc"
+BUILD_FLAGS="-Dintrospection=disabled -Dman=false -Dgtk_doc=false -Dtests=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

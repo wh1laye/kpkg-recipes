@@ -1,0 +1,20 @@
+PACKAGE=qt5compat
+VERSION=6.12.1
+DESCRIPTION="qt5compat for the Qt 6 stack"
+LICENSE="LGPL-3.0-only OR GPL-3.0-only"
+SRC_URI="https://github.com/qt/qt5compat/archive/refs/tags/v6.12.1.tar.gz -> qt5compat-6.12.1.tar.gz"
+SHA256="8c5b7f7a2697907e41895fef9f8154f34f37ee74adb0cf63bc96562876bc04ff"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/qtbase libs/qtdeclarative"
+RDEPEND="libs/qtbase libs/qtdeclarative system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

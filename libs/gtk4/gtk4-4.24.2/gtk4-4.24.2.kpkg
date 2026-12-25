@@ -1,0 +1,20 @@
+PACKAGE=gtk4
+VERSION=4.24.2
+DESCRIPTION="gtk4 for the GNOME stack"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/gtk/archive/refs/tags/4.24.2.tar.gz -> gtk-4.24.2.tar.gz"
+SHA256="b324e6fd6dc188f38b1c04d27ac7fe4183f033e1bdc39c465d916d696a7927c2"
+DEPEND="system/colord toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libepoxy libs/graphene libs/libxkbcommon libs/wayland libs/wayland-protocols libs/cairo libs/pango libs/gdk-pixbuf libs/fribidi libs/harfbuzz libs/libjpeg-turbo libs/libpng libs/glib libs/fontconfig libs/gobject-introspection libs/libdrm libs/libX11"
+RDEPEND="system/colord libs/libepoxy libs/graphene libs/libxkbcommon libs/wayland libs/wayland-protocols libs/cairo libs/pango libs/gdk-pixbuf libs/fribidi libs/harfbuzz libs/libjpeg-turbo libs/libpng libs/glib libs/fontconfig libs/gobject-introspection libs/libdrm libs/libX11 system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

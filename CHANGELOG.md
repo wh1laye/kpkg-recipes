@@ -4,6 +4,9 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## [Unreleased]
 
+### 🖥️ Desktops
+- Recipes for Hyprland, GNOME 51, KDE Plasma 6.8 with Qt 6.12, Zen Browser and their libraries; not yet built on a real system
+
 ### 🔧 Build fixes
 - `cups` no longer ships `/var/run`, `ruby` drops `--enable-wide-getaddrinfo`, `networkmanager` and `pango` drop unknown meson options
 - `mpv` builds with FFmpeg 8, `xwayland` builds without GLX, `adwaita-icon-theme` depends on `gtk3`

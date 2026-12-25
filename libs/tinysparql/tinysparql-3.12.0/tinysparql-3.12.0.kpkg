@@ -1,0 +1,20 @@
+PACKAGE=tinysparql
+VERSION=3.12.0
+DESCRIPTION="tinysparql for the GNOME stack"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/tinysparql/archive/refs/tags/3.12.0.tar.gz -> tinysparql-3.12.0.tar.gz"
+SHA256="eecaf7a5d35117c189601b560c4d4542d54016575f481cbbcedf6420c49df818"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja system/dbus libs/glib libs/gobject-introspection libs/json-glib libs/libxml2 libs/sqlite"
+RDEPEND="system/dbus libs/glib libs/gobject-introspection libs/json-glib libs/libxml2 libs/sqlite system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

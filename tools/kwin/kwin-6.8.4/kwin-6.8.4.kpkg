@@ -1,0 +1,20 @@
+PACKAGE=kwin
+VERSION=6.8.4
+DESCRIPTION="kwin for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/kwin/archive/refs/tags/v6.8.4.tar.gz -> kwin-6.8.4.tar.gz"
+SHA256="8d3eedea99e17fda6bbf45bc19eecc38c8ba438ed06227df3e7334d36c0548a8"
+DEPEND="libs/kdoctools toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja tools/breeze libs/libcanberra libs/extra-cmake-modules libs/mesa libs/kdecoration libs/kauth libs/kcolorscheme libs/kconfig libs/kcoreaddons libs/kcrash libs/kdbusaddons libs/kdeclarative libs/kglobalaccel libs/kguiaddons libs/ki18n libs/kidletime libs/kcmutils libs/kirigami libs/knewstuff libs/knotifications libs/kpackage libs/krunner libs/kservice libs/ksvg libs/kwidgetsaddons libs/kwindowsystem libs/kxmlgui tools/kglobalacceld tools/knighttime tools/kscreenlocker libs/kwayland libs/libcap libs/libdrm libs/libinput libs/libplasma libs/plasma-activities libs/plasma-wayland-protocols libs/qtbase system/eudev libs/wayland libs/wayland-protocols libs/libxkbcommon libs/hwdata libs/lcms2 libs/libdisplay-info system/pipewire"
+RDEPEND="libs/kdoctools tools/breeze libs/libcanberra libs/extra-cmake-modules libs/mesa libs/kdecoration libs/kauth libs/kcolorscheme libs/kconfig libs/kcoreaddons libs/kcrash libs/kdbusaddons libs/kdeclarative libs/kglobalaccel libs/kguiaddons libs/ki18n libs/kidletime libs/kcmutils libs/kirigami libs/knewstuff libs/knotifications libs/kpackage libs/krunner libs/kservice libs/ksvg libs/kwidgetsaddons libs/kwindowsystem libs/kxmlgui tools/kglobalacceld tools/knighttime tools/kscreenlocker libs/kwayland libs/libcap libs/libdrm libs/libinput libs/libplasma libs/plasma-activities libs/plasma-wayland-protocols libs/qtbase system/eudev libs/wayland libs/wayland-protocols libs/libxkbcommon libs/hwdata libs/lcms2 libs/libdisplay-info system/pipewire system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

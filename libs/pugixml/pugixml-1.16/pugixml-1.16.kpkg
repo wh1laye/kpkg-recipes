@@ -1,0 +1,20 @@
+PACKAGE=pugixml
+VERSION=1.16
+DESCRIPTION="pugixml for the desktop stack"
+LICENSE="MIT"
+SRC_URI="https://github.com/zeux/pugixml/archive/refs/tags/v1.16.tar.gz -> pugixml-1.16.tar.gz"
+SHA256="357bcab8877dc9943f355d3a72daba1b053238ba955f50fa81586afb65090219"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

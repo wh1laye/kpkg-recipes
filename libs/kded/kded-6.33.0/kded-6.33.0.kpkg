@@ -1,0 +1,20 @@
+PACKAGE=kded
+VERSION=6.33.0
+DESCRIPTION="kded for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/kded/archive/refs/tags/v6.33.0.tar.gz -> kded-6.33.0.tar.gz"
+SHA256="842c83a13872f42ff4184fbbc953a7e7193e55d15beaf937a14bfdcd7819af13"
+DEPEND="libs/kdoctools toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/kcrash libs/kdbusaddons libs/kservice libs/qtbase"
+RDEPEND="libs/kdoctools libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/kcrash libs/kdbusaddons libs/kservice libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

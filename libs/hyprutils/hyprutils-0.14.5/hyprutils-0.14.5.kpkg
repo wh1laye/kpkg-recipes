@@ -1,0 +1,21 @@
+PACKAGE=hyprutils
+VERSION=0.14.5
+DESCRIPTION="hyprutils for the Hyprland stack"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/hyprwm/hyprutils/archive/refs/tags/v0.14.5.tar.gz -> hyprutils-0.14.5.tar.gz"
+SHA256="99003c2402a7be3a1bc0895e2b19cd9d177a5d995e42f649343245a4c49373cb"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/llvm libs/pixman"
+RDEPEND="libs/pixman system/glibc"
+
+configure() {
+  export CC=clang CXX=clang++
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

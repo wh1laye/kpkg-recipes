@@ -1,0 +1,20 @@
+PACKAGE=qtspeech
+VERSION=6.12.1
+DESCRIPTION="qtspeech for the Qt 6 stack"
+LICENSE="LGPL-3.0-only OR GPL-3.0-only"
+SRC_URI="https://github.com/qt/qtspeech/archive/refs/tags/v6.12.1.tar.gz -> qtspeech-6.12.1.tar.gz"
+SHA256="80cc1d7b4d6442948424a0aa1b343738cd5b903a787e13b9419e5cea1580dba8"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/qtbase libs/qtmultimedia"
+RDEPEND="libs/qtbase libs/qtmultimedia system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

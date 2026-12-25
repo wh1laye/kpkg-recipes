@@ -1,0 +1,20 @@
+PACKAGE=gnome-desktop
+VERSION=51.0
+DESCRIPTION="gnome-desktop for the GNOME stack"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/gnome-desktop/archive/refs/tags/51.0.tar.gz -> gnome-desktop-51.0.tar.gz"
+SHA256="e5e3f25cb39fa34cbd0465420ba91910dec30af787e464d620fb05d4e2c9d90c"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/fontconfig libs/glib libs/gsettings-desktop-schemas libs/gtk3 libs/gtk4 system/eudev"
+RDEPEND="libs/fontconfig libs/glib libs/gsettings-desktop-schemas libs/gtk3 libs/gtk4 system/eudev system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

@@ -1,0 +1,20 @@
+PACKAGE=kitemmodels
+VERSION=6.33.0
+DESCRIPTION="kitemmodels for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/kitemmodels/archive/refs/tags/v6.33.0.tar.gz -> kitemmodels-6.33.0.tar.gz"
+SHA256="8872c2310c48e29ccb69c39647a81870372959e0c9a3e4a4d792360a7803e013"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase libs/qtdeclarative"
+RDEPEND="libs/extra-cmake-modules libs/qtbase libs/qtdeclarative system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

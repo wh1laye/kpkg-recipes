@@ -1,0 +1,20 @@
+PACKAGE=libgudev
+VERSION=238
+DESCRIPTION="libgudev for the GNOME stack"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/libgudev/archive/refs/tags/238.tar.gz -> libgudev-238.tar.gz"
+SHA256="443c702c6339775f413f45d13309b2c641a94530bb27981142a2605eedb0aafd"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib system/eudev"
+RDEPEND="libs/glib system/eudev system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

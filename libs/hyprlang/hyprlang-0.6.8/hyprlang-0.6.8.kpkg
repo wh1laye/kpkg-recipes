@@ -1,0 +1,21 @@
+PACKAGE=hyprlang
+VERSION=0.6.8
+DESCRIPTION="hyprlang for the Hyprland stack"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/hyprwm/hyprlang/archive/refs/tags/v0.6.8.tar.gz -> hyprlang-0.6.8.tar.gz"
+SHA256="d10a0778b646e04d83e8b90cc0f764fb96958c01a15c3c0678d95a40fc647ed5"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/llvm libs/hyprutils"
+RDEPEND="libs/hyprutils system/glibc"
+
+configure() {
+  export CC=clang CXX=clang++
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

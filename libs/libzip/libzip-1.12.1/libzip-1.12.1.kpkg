@@ -1,0 +1,20 @@
+PACKAGE=libzip
+VERSION=1.12.1
+DESCRIPTION="libzip for the desktop stack"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/nih-at/libzip/archive/refs/tags/v1.12.1.tar.gz -> libzip-1.12.1.tar.gz"
+SHA256="eb660b05d6d98742fd0466c416fb7867e9c1c101f00502f1efee0a2c089ad5c4"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

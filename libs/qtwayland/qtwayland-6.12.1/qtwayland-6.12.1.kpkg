@@ -1,0 +1,20 @@
+PACKAGE=qtwayland
+VERSION=6.12.1
+DESCRIPTION="qtwayland for the Qt 6 stack"
+LICENSE="LGPL-3.0-only OR GPL-3.0-only"
+SRC_URI="https://github.com/qt/qtwayland/archive/refs/tags/v6.12.1.tar.gz -> qtwayland-6.12.1.tar.gz"
+SHA256="f8df32c9a4b3a38e7e42e12a7b1395aa12feedc68f6ff7f5f70a3841e4a7048f"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/qtbase libs/qtdeclarative libs/wayland"
+RDEPEND="libs/qtbase libs/qtdeclarative libs/wayland system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

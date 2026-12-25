@@ -1,0 +1,21 @@
+PACKAGE=hyprlock
+VERSION=0.9.8
+DESCRIPTION="hyprlock for the Hyprland stack"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/hyprwm/hyprlock/archive/refs/tags/v0.9.8.tar.gz -> hyprlock-0.9.8.tar.gz"
+SHA256="5b6be889bf4ee1ef4f2fd61d798ae3f40c01a220a92e3abbef8fa4f520ecfc23"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/llvm libs/mesa libs/cairo libs/hyprgraphics libs/hyprlang libs/hyprutils libs/hyprwayland-scanner libs/libdrm system/linux-pam libs/pango libs/sdbus-cpp libs/wayland libs/wayland-protocols libs/libxkbcommon"
+RDEPEND="libs/mesa libs/cairo libs/hyprgraphics libs/hyprlang libs/hyprutils libs/hyprwayland-scanner libs/libdrm system/linux-pam libs/pango libs/sdbus-cpp libs/wayland libs/wayland-protocols libs/libxkbcommon system/glibc"
+
+configure() {
+  export CC=clang CXX=clang++
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

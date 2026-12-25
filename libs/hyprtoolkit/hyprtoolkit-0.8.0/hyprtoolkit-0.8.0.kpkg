@@ -1,0 +1,21 @@
+PACKAGE=hyprtoolkit
+VERSION=0.8.0
+DESCRIPTION="hyprtoolkit for the Hyprland stack"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/hyprwm/hyprtoolkit/archive/refs/tags/v0.8.0.tar.gz -> hyprtoolkit-0.8.0.tar.gz"
+SHA256="9dc546ec22210bd0a3a3b4b0dff9418fd322ab63b9a8f6205e81fef302e1b8f3"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/llvm libs/mesa libs/hyprwayland-scanner"
+RDEPEND="libs/mesa libs/hyprwayland-scanner system/glibc"
+
+configure() {
+  export CC=clang CXX=clang++
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

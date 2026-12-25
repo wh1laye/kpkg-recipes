@@ -1,0 +1,20 @@
+PACKAGE=qtvirtualkeyboard
+VERSION=6.12.1
+DESCRIPTION="qtvirtualkeyboard for the Qt 6 stack"
+LICENSE="LGPL-3.0-only OR GPL-3.0-only"
+SRC_URI="https://github.com/qt/qtvirtualkeyboard/archive/refs/tags/v6.12.1.tar.gz -> qtvirtualkeyboard-6.12.1.tar.gz"
+SHA256="9f8cac3013f4bf6db40053efbb44524f39428093937e97f189d0fb5a2a2a8f97"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/qtbase libs/qtdeclarative libs/qtsvg"
+RDEPEND="libs/qtbase libs/qtdeclarative libs/qtsvg system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

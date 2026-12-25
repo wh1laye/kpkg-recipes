@@ -1,0 +1,20 @@
+PACKAGE=qtmultimedia
+VERSION=6.12.1
+DESCRIPTION="qtmultimedia for the Qt 6 stack"
+LICENSE="LGPL-3.0-only OR GPL-3.0-only"
+SRC_URI="https://github.com/qt/qtmultimedia/archive/refs/tags/v6.12.1.tar.gz -> qtmultimedia-6.12.1.tar.gz"
+SHA256="77086e87a06f358ab37207279e94787750445b9029ff48a9fdf6e8b808a493a4"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/qtbase libs/qtdeclarative libs/qtshadertools libs/ffmpeg system/pipewire"
+RDEPEND="libs/qtbase libs/qtdeclarative libs/qtshadertools libs/ffmpeg system/pipewire system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

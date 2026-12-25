@@ -1,0 +1,20 @@
+PACKAGE=kcmutils
+VERSION=6.33.0
+DESCRIPTION="kcmutils for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/kcmutils/archive/refs/tags/v6.33.0.tar.gz -> kcmutils-6.33.0.tar.gz"
+SHA256="6341531d1ddcb9b0e504304960c4ccce49c494f88fa3045bb0e8a8b6f03ec2b0"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kconfigwidgets libs/kcoreaddons libs/kguiaddons libs/ki18n libs/kitemviews libs/kio libs/kwidgetsaddons libs/kxmlgui libs/qtbase"
+RDEPEND="libs/extra-cmake-modules libs/kconfigwidgets libs/kcoreaddons libs/kguiaddons libs/ki18n libs/kitemviews libs/kio libs/kwidgetsaddons libs/kxmlgui libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

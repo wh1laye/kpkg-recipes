@@ -1,0 +1,20 @@
+PACKAGE=kstatusnotifieritem
+VERSION=6.33.0
+DESCRIPTION="kstatusnotifieritem for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/kstatusnotifieritem/archive/refs/tags/v6.33.0.tar.gz -> kstatusnotifieritem-6.33.0.tar.gz"
+SHA256="9cacd7d2c98ce6697c799a1dc3577c4549306c56cf4ab7264fc90a712569d66c"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kwindowsystem libs/qtbase"
+RDEPEND="libs/extra-cmake-modules libs/kwindowsystem libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

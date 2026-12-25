@@ -1,0 +1,20 @@
+PACKAGE=plasma-wayland-protocols
+VERSION=1.23.0
+DESCRIPTION="plasma-wayland-protocols for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/plasma-wayland-protocols/archive/refs/tags/v1.23.0.tar.gz -> plasma-wayland-protocols-1.23.0.tar.gz"
+SHA256="f78f48fef2f87ce3b4002e174d02840cf37820d3585c2a3174b66054ef187b86"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/wayland libs/qtbase"
+RDEPEND="libs/extra-cmake-modules libs/wayland libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

@@ -1,0 +1,21 @@
+PACKAGE=aquamarine
+VERSION=0.16.0
+DESCRIPTION="aquamarine for the Hyprland stack"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/hyprwm/aquamarine/archive/refs/tags/v0.16.0.tar.gz -> aquamarine-0.16.0.tar.gz"
+SHA256="42339c3096c9de6582c0d71bc86b7e63334a3faf6a2b917d385ad093caf66c3c"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/llvm libs/mesa libs/hwdata libs/hyprutils libs/hyprwayland-scanner libs/libdisplay-info libs/libdrm libs/libinput system/seatd system/eudev libs/pixman libs/wayland libs/wayland-protocols"
+RDEPEND="libs/mesa libs/hwdata libs/hyprutils libs/hyprwayland-scanner libs/libdisplay-info libs/libdrm libs/libinput system/seatd system/eudev libs/pixman libs/wayland libs/wayland-protocols system/glibc"
+
+configure() {
+  export CC=clang CXX=clang++
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

@@ -1,0 +1,20 @@
+PACKAGE=librsvg
+VERSION=2.63.5
+DESCRIPTION="librsvg for the desktop stack"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libr/librsvg/librsvg_2.63.5.orig.tar.xz"
+SHA256="66c5f04477d5a7b12da2d14fc7d7f4773b43ad3db77746d97d5d4c53c9858b2d"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/rust libs/cairo libs/pango libs/libxml2 libs/glib"
+RDEPEND="libs/cairo libs/pango libs/libxml2 libs/glib system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

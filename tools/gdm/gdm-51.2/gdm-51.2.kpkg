@@ -1,0 +1,20 @@
+PACKAGE=gdm
+VERSION=51.2
+DESCRIPTION="gdm for the GNOME stack"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/gdm/archive/refs/tags/51.2.tar.gz -> gdm-51.2.tar.gz"
+SHA256="6c92e6d8f29d6d13f61789cfa38a0607d7ffa4acf6f652c9572b99208527caab"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja system/accountsservice libs/glib libs/libgudev libs/json-glib system/elogind system/polkit"
+RDEPEND="system/accountsservice libs/glib libs/libgudev libs/json-glib system/elogind system/polkit system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

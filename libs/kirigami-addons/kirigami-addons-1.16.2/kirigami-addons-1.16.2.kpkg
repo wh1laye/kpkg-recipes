@@ -1,0 +1,20 @@
+PACKAGE=kirigami-addons
+VERSION=1.16.2
+DESCRIPTION="kirigami-addons library"
+LICENSE="LGPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/kirigami-addons/archive/refs/tags/v1.16.2.tar.gz -> kirigami-addons-1.16.2.tar.gz"
+SHA256="405c09f713e93e857e40ef1eaebeb90f07308a7fa1759b669e1f7289be58737d"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase libs/qtdeclarative libs/kirigami"
+RDEPEND="libs/extra-cmake-modules libs/qtbase libs/qtdeclarative libs/kirigami system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

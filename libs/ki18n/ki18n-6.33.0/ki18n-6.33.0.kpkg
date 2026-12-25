@@ -1,0 +1,20 @@
+PACKAGE=ki18n
+VERSION=6.33.0
+DESCRIPTION="ki18n for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/ki18n/archive/refs/tags/v6.33.0.tar.gz -> ki18n-6.33.0.tar.gz"
+SHA256="bdc6e31bc1dc9adb112f6c5d82348d1debf96de9e93e13720f12bc554b257a5b"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase libs/qtdeclarative"
+RDEPEND="libs/extra-cmake-modules libs/qtbase libs/qtdeclarative system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

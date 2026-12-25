@@ -1,0 +1,20 @@
+PACKAGE=wayland
+VERSION=1.26.0
+DESCRIPTION="wayland for the desktop stack"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/w/wayland/wayland_1.26.0.orig.tar.xz"
+SHA256="64176eaa46e4969903e286f8e5ef8331affc17fdf03ac9b58381d2b23162b7a3"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libffi libs/expat libs/libxml2"
+RDEPEND="libs/libffi libs/expat libs/libxml2 system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

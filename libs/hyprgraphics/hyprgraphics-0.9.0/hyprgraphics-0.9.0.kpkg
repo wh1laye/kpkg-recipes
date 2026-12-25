@@ -1,0 +1,21 @@
+PACKAGE=hyprgraphics
+VERSION=0.9.0
+DESCRIPTION="hyprgraphics for the Hyprland stack"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/hyprwm/hyprgraphics/archive/refs/tags/v0.9.0.tar.gz -> hyprgraphics-0.9.0.tar.gz"
+SHA256="3767a6679f36b4c2ae5dacf42cf1f4d0cf9ba43752990ea15729461d141b9641"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/llvm libs/mesa libs/cairo libs/hyprutils libs/libdrm libs/libjpeg-turbo system/file libs/libpng libs/librsvg libs/libwebp libs/pango libs/pixman"
+RDEPEND="libs/mesa libs/cairo libs/hyprutils libs/libdrm libs/libjpeg-turbo system/file libs/libpng libs/librsvg libs/libwebp libs/pango libs/pixman system/glibc"
+
+configure() {
+  export CC=clang CXX=clang++
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

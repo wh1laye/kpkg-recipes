@@ -1,0 +1,20 @@
+PACKAGE=kguiaddons
+VERSION=6.33.0
+DESCRIPTION="kguiaddons for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/kguiaddons/archive/refs/tags/v6.33.0.tar.gz -> kguiaddons-6.33.0.tar.gz"
+SHA256="0fd9b0d087c9b871a28423519fcda6e1be65d10ef57678141959fb29e03ed489"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/plasma-wayland-protocols libs/qtbase libs/wayland libs/wayland-protocols"
+RDEPEND="libs/extra-cmake-modules libs/plasma-wayland-protocols libs/qtbase libs/wayland libs/wayland-protocols system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

@@ -1,0 +1,20 @@
+PACKAGE=libdisplay-info
+VERSION=0.3.0
+DESCRIPTION="libdisplay-info for the desktop stack"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libd/libdisplay-info/libdisplay-info_0.3.0.orig.tar.bz2"
+SHA256="915cc6713b7b2e173a90f9db248fb8994f9668171fecc1e9fded5e36bb34d890"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

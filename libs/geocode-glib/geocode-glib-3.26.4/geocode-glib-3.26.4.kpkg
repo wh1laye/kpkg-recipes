@@ -1,0 +1,20 @@
+PACKAGE=geocode-glib
+VERSION=3.26.4
+DESCRIPTION="geocode-glib for the GNOME stack"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/geocode-glib/archive/refs/tags/3.26.4.tar.gz -> geocode-glib-3.26.4.tar.gz"
+SHA256="cd4464f74add58584f04e6a7f16347f07caf271509e0b7ef067a4170b74518c9"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/json-glib"
+RDEPEND="libs/glib libs/json-glib system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

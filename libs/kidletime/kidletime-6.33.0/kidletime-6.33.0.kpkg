@@ -1,0 +1,20 @@
+PACKAGE=kidletime
+VERSION=6.33.0
+DESCRIPTION="kidletime for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/kidletime/archive/refs/tags/v6.33.0.tar.gz -> kidletime-6.33.0.tar.gz"
+SHA256="4e2bc48b18a3d189d3053bec39dbddc9d4109a66b03b0de1b14cceced36f0d8b"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/plasma-wayland-protocols libs/qtbase libs/wayland libs/wayland-protocols"
+RDEPEND="libs/extra-cmake-modules libs/plasma-wayland-protocols libs/qtbase libs/wayland libs/wayland-protocols system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

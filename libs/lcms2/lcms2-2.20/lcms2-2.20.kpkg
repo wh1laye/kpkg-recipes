@@ -1,0 +1,20 @@
+PACKAGE=lcms2
+VERSION=2.20
+DESCRIPTION="lcms2 for the desktop stack"
+LICENSE="MIT"
+SRC_URI="https://github.com/mm2/Little-CMS/archive/refs/tags/lcms2.20.tar.gz -> Little-CMS-2.20.tar.gz"
+SHA256="49908a4492fe7fc886517d636474bd953ebe698d38ecd3ee5862dfa308dd43ae"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

@@ -1,0 +1,28 @@
+PACKAGE=gnome-control-center
+VERSION=51.2.1
+DESCRIPTION="gnome-control-center for the GNOME stack"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/gnome-control-center/archive/refs/tags/51.2.1.tar.gz -> gnome-control-center-51.2.1.tar.gz https://github.com/GNOME/libgnome-volume-control/archive/0a4eda0cdc2deb352bebc70ec697c42af46094e4.tar.gz -> gvc-0a4eda0cdc2d.tar.gz"
+SHA256="781865ff20f6e9f275f4d9339f201d679653f2d45b7b9a8aa3a28f2591167998 39b3fb067d2e96a83a0750dc5e43d168febd79d01352560e06d4d3579d49926e"
+DEPEND="libs/libgweather system/colord toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja system/accountsservice libs/gcr libs/glib libs/gnome-desktop libs/gsettings-desktop-schemas libs/gtk4 libs/libgudev libs/json-glib libs/libadwaita network/networkmanager libs/libnma libs/pulseaudio libs/libxml2 system/polkit"
+RDEPEND="libs/libgweather system/colord system/accountsservice libs/gcr libs/glib libs/gnome-desktop libs/gsettings-desktop-schemas libs/gtk4 libs/libgudev libs/json-glib libs/libadwaita network/networkmanager libs/libnma libs/pulseaudio libs/libxml2 system/polkit system/glibc"
+
+prepare() {
+  mkdir -p gnome-control-center-51.2.1/subprojects/gvc
+  cp -a libgnome-volume-control-0a4eda0cdc2deb352bebc70ec697c42af46094e4/. gnome-control-center-51.2.1/subprojects/gvc/
+}
+
+configure() {
+  cd gnome-control-center-51.2.1
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  cd gnome-control-center-51.2.1
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  cd gnome-control-center-51.2.1
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

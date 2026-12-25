@@ -1,0 +1,21 @@
+PACKAGE=hyprwayland-scanner
+VERSION=0.4.6
+DESCRIPTION="hyprwayland-scanner for the Hyprland stack"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/hyprwm/hyprwayland-scanner/archive/refs/tags/v0.4.6.tar.gz -> hyprwayland-scanner-0.4.6.tar.gz"
+SHA256="05f55fd1a20d8ca81b5030980fdb7c87147749230145bdb3745af2741d617f5c"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/llvm libs/pugixml"
+RDEPEND="libs/pugixml system/glibc"
+
+configure() {
+  export CC=clang CXX=clang++
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

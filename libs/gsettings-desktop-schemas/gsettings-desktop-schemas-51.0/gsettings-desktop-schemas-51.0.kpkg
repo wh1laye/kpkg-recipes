@@ -1,0 +1,20 @@
+PACKAGE=gsettings-desktop-schemas
+VERSION=51.0
+DESCRIPTION="gsettings-desktop-schemas for the GNOME stack"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/gsettings-desktop-schemas/archive/refs/tags/51.0.tar.gz -> gsettings-desktop-schemas-51.0.tar.gz"
+SHA256="37b89635253528404e422a5c468fad988a27e32766907b59f17b2ffd5a0a1cfb"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

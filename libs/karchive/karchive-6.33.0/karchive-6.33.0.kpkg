@@ -1,0 +1,20 @@
+PACKAGE=karchive
+VERSION=6.33.0
+DESCRIPTION="karchive for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/karchive/archive/refs/tags/v6.33.0.tar.gz -> karchive-6.33.0.tar.gz"
+SHA256="a6019652d81499d0e2778124362735c9ce0bf285d10fc58eb974357a44f50ca2"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules system/zlib libs/zstd libs/qtbase"
+RDEPEND="libs/extra-cmake-modules system/zlib libs/zstd libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

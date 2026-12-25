@@ -1,0 +1,20 @@
+PACKAGE=plasma-desktop
+VERSION=6.8.4
+DESCRIPTION="plasma-desktop for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/plasma-desktop/archive/refs/tags/v6.8.4.tar.gz -> plasma-desktop-6.8.4.tar.gz"
+SHA256="e74661b237a6266629088f3e6fef7d860ebe30a3fb9aff6bff6a9af2fe6f855f"
+DEPEND="libs/kirigami-addons libs/qqc2-desktop-style libs/kdoctools toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/libcanberra libs/extra-cmake-modules libs/attica libs/kauth libs/baloo libs/kcodecs libs/kconfig libs/kcoreaddons libs/kcrash libs/kdbusaddons libs/kglobalaccel libs/kguiaddons libs/ki18n libs/kiconthemes libs/kitemmodels libs/kcmutils libs/kded libs/kio libs/kirigami libs/knewstuff libs/knotifications libs/knotifyconfig libs/kpackage libs/krunner libs/sonnet libs/ksvg libs/kwidgetsaddons libs/kxmlgui libs/libksysguard libs/libplasma libs/plasma5support libs/plasma-activities libs/plasma-activities-stats libs/polkit-qt libs/qtbase system/eudev libs/wayland libs/wayland-protocols libs/glib"
+RDEPEND="libs/kirigami-addons libs/qqc2-desktop-style libs/kdoctools libs/libcanberra libs/extra-cmake-modules libs/attica libs/kauth libs/baloo libs/kcodecs libs/kconfig libs/kcoreaddons libs/kcrash libs/kdbusaddons libs/kglobalaccel libs/kguiaddons libs/ki18n libs/kiconthemes libs/kitemmodels libs/kcmutils libs/kded libs/kio libs/kirigami libs/knewstuff libs/knotifications libs/knotifyconfig libs/kpackage libs/krunner libs/sonnet libs/ksvg libs/kwidgetsaddons libs/kxmlgui libs/libksysguard libs/libplasma libs/plasma5support libs/plasma-activities libs/plasma-activities-stats libs/polkit-qt libs/qtbase system/eudev libs/wayland libs/wayland-protocols libs/glib system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

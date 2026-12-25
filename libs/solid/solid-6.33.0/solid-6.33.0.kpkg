@@ -1,0 +1,20 @@
+PACKAGE=solid
+VERSION=6.33.0
+DESCRIPTION="solid for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/solid/archive/refs/tags/v6.33.0.tar.gz -> solid-6.33.0.tar.gz"
+SHA256="2303b2273f884d824883991afe5846c5067abe5fea78b1ea33cc804529f9e01a"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules system/util-linux libs/qtbase system/eudev"
+RDEPEND="libs/extra-cmake-modules system/util-linux libs/qtbase system/eudev system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

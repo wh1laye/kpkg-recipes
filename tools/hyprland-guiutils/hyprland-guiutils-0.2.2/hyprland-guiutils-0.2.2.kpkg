@@ -1,0 +1,21 @@
+PACKAGE=hyprland-guiutils
+VERSION=0.2.2
+DESCRIPTION="hyprland-guiutils for the Hyprland stack"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/hyprwm/hyprland-guiutils/archive/refs/tags/v0.2.2.tar.gz -> hyprland-guiutils-0.2.2.tar.gz"
+SHA256="16f92a6c5a22ac58e1fc313f6b202c188da45e804e1f21ff57dfd0da5c1a01b7"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/llvm libs/hyprlang libs/hyprtoolkit libs/hyprutils libs/libdrm libs/pixman libs/libxkbcommon"
+RDEPEND="libs/hyprlang libs/hyprtoolkit libs/hyprutils libs/libdrm libs/pixman libs/libxkbcommon system/glibc"
+
+configure() {
+  export CC=clang CXX=clang++
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

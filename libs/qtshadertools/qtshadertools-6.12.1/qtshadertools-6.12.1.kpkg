@@ -1,0 +1,20 @@
+PACKAGE=qtshadertools
+VERSION=6.12.1
+DESCRIPTION="qtshadertools for the Qt 6 stack"
+LICENSE="LGPL-3.0-only OR GPL-3.0-only"
+SRC_URI="https://github.com/qt/qtshadertools/archive/refs/tags/v6.12.1.tar.gz -> qtshadertools-6.12.1.tar.gz"
+SHA256="2d6bdf572eb4521dd5603ba04d81b0f8a3e750da9075bb2c2a134d921e5432d4"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/qtbase"
+RDEPEND="libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

@@ -1,0 +1,21 @@
+PACKAGE=qtbase
+VERSION=6.12.1
+DESCRIPTION="qtbase for the Qt 6 stack"
+LICENSE="LGPL-3.0-only OR GPL-3.0-only"
+SRC_URI="https://github.com/qt/qtbase/archive/refs/tags/v6.12.1.tar.gz -> qtbase-6.12.1.tar.gz"
+SHA256="70407e008298e9c5f2be993bc380ee7753774ed206aab31cf727d0e3c6dbe380"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/mesa libs/libxkbcommon libs/wayland libs/fontconfig libs/freetype libs/harfbuzz system/openssl libs/sqlite system/dbus system/zlib libs/libpng libs/libjpeg-turbo"
+RDEPEND="libs/mesa libs/libxkbcommon libs/wayland libs/fontconfig libs/freetype libs/harfbuzz system/openssl libs/sqlite system/dbus system/zlib libs/libpng libs/libjpeg-turbo system/glibc"
+BUILD_FLAGS="-DINSTALL_ARCHDATADIR=lib/qt6 -DINSTALL_DATADIR=share/qt6 -DQT_BUILD_TESTS=OFF -DQT_BUILD_EXAMPLES=OFF"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

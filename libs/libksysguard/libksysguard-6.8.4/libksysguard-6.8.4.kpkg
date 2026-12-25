@@ -1,0 +1,20 @@
+PACKAGE=libksysguard
+VERSION=6.8.4
+DESCRIPTION="libksysguard for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/libksysguard/archive/refs/tags/v6.8.4.tar.gz -> libksysguard-6.8.4.tar.gz"
+SHA256="d884f352ddd381c51b1053e5f83332dcd4c4bc2d8dfbee9b921d25aa107c6e8b"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kauth libs/kconfig libs/kcoreaddons libs/ki18n libs/knewstuff libs/kpackage libs/kservice libs/solid libs/libcap libs/libdrm libs/qtbase system/eudev system/zlib"
+RDEPEND="libs/extra-cmake-modules libs/kauth libs/kconfig libs/kcoreaddons libs/ki18n libs/knewstuff libs/kpackage libs/kservice libs/solid libs/libcap libs/libdrm libs/qtbase system/eudev system/zlib system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

@@ -1,0 +1,20 @@
+PACKAGE=muparser
+VERSION=2.3.5
+DESCRIPTION="muparser for the desktop stack"
+LICENSE="BSD-2-Clause"
+SRC_URI="https://github.com/beltoforion/muparser/archive/refs/tags/v2.3.5.tar.gz -> muparser-2.3.5.tar.gz"
+SHA256="20b43cc68c655665db83711906f01b20c51909368973116dfc8d7b3c4ddb5dd4"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

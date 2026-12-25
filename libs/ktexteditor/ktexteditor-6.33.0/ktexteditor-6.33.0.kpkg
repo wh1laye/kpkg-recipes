@@ -1,0 +1,20 @@
+PACKAGE=ktexteditor
+VERSION=6.33.0
+DESCRIPTION="ktexteditor for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/ktexteditor/archive/refs/tags/v6.33.0.tar.gz -> ktexteditor-6.33.0.tar.gz"
+SHA256="0f9133cef4bd2cf8fe91c05a3695f2019d90f117e889652ab9e13839c8fc7464"
+DEPEND="libs/syntax-highlighting toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/karchive libs/kauth libs/kcolorscheme libs/kconfig libs/kguiaddons libs/ki18n libs/kio libs/kparts libs/sonnet libs/qtbase"
+RDEPEND="libs/syntax-highlighting libs/extra-cmake-modules libs/karchive libs/kauth libs/kcolorscheme libs/kconfig libs/kguiaddons libs/ki18n libs/kio libs/kparts libs/sonnet libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

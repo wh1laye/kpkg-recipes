@@ -1,0 +1,20 @@
+PACKAGE=sonnet
+VERSION=6.33.0
+DESCRIPTION="sonnet for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/sonnet/archive/refs/tags/v6.33.0.tar.gz -> sonnet-6.33.0.tar.gz"
+SHA256="c6a835e371d4c0402ff451653e2e266190fd657773ad790df978d89e98de5296"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase"
+RDEPEND="libs/extra-cmake-modules libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

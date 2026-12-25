@@ -1,0 +1,20 @@
+PACKAGE=accountsservice
+VERSION=26.27.3
+DESCRIPTION="accountsservice for the desktop stack"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/a/accountsservice/accountsservice_26.27.3.orig.tar.bz2"
+SHA256="77e26080fd644df3e339fef561bb77f901e43557dc73e620afb6c10789b9a9e8"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

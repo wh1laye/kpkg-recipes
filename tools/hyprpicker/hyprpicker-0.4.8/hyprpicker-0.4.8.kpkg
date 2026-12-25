@@ -1,0 +1,21 @@
+PACKAGE=hyprpicker
+VERSION=0.4.8
+DESCRIPTION="hyprpicker for the Hyprland stack"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/hyprwm/hyprpicker/archive/refs/tags/v0.4.8.tar.gz -> hyprpicker-0.4.8.tar.gz"
+SHA256="b3c1714d25bed3a1d59b813a7c59156a7c55f1f1cf2bea2306ba6b01cf8d49a7"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/llvm libs/cairo libs/hyprutils libs/hyprwayland-scanner libs/libjpeg-turbo libs/pango libs/wayland libs/wayland-protocols libs/libxkbcommon"
+RDEPEND="libs/cairo libs/hyprutils libs/hyprwayland-scanner libs/libjpeg-turbo libs/pango libs/wayland libs/wayland-protocols libs/libxkbcommon system/glibc"
+
+configure() {
+  export CC=clang CXX=clang++
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

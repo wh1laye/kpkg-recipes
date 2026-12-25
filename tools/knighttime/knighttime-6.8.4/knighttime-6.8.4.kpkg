@@ -1,0 +1,20 @@
+PACKAGE=knighttime
+VERSION=6.8.4
+DESCRIPTION="knighttime for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/knighttime/archive/refs/tags/v6.8.4.tar.gz -> knighttime-6.8.4.tar.gz"
+SHA256="562df6330fa9bf936b58866f1f730a41cbcc92e98912930d04111349486edd62"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/kdbusaddons libs/kholidays libs/ki18n libs/qtbase"
+RDEPEND="libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/kdbusaddons libs/kholidays libs/ki18n libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

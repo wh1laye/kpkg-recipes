@@ -1,0 +1,20 @@
+PACKAGE=syntax-highlighting
+VERSION=6.33.0
+DESCRIPTION="syntax-highlighting for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/syntax-highlighting/archive/refs/tags/v6.33.0.tar.gz -> syntax-highlighting-6.33.0.tar.gz"
+SHA256="10fdd989ea8d17a0ebc865ee70b82cb5e290fb2b84a9cf8d14b20e85289aac58"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase"
+RDEPEND="libs/extra-cmake-modules libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

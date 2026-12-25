@@ -1,0 +1,21 @@
+PACKAGE=hyprland
+VERSION=0.57.2
+DESCRIPTION="hyprland for the Hyprland stack"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/hyprwm/Hyprland/releases/download/v0.57.2/source-v0.57.2.tar.gz"
+SHA256="34dbec0738ab88c8228caf89385662688ab1601ea58fbe5c60a6b6ab383db46d"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/llvm libs/mesa libs/aquamarine libs/cairo libs/glib libs/glslang libs/hyprcursor libs/hyprgraphics libs/hyprland-protocols libs/hyprlang libs/hyprutils libs/hyprwayland-scanner libs/lcms2 libs/libcanberra libs/libdrm libs/libinput libs/lua libs/muparser libs/pango libs/pixman libs/re2 system/util-linux libs/wayland-protocols libs/wayland libs/libX11 libs/libxkbcommon"
+RDEPEND="libs/mesa libs/aquamarine libs/cairo libs/glib libs/glslang libs/hyprcursor libs/hyprgraphics libs/hyprland-protocols libs/hyprlang libs/hyprutils libs/hyprwayland-scanner libs/lcms2 libs/libcanberra libs/libdrm libs/libinput libs/lua libs/muparser libs/pango libs/pixman libs/re2 system/util-linux libs/wayland-protocols libs/wayland libs/libX11 libs/libxkbcommon system/glibc"
+
+configure() {
+  export CC=clang CXX=clang++
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

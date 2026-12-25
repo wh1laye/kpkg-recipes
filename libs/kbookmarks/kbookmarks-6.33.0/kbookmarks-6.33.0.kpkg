@@ -1,0 +1,20 @@
+PACKAGE=kbookmarks
+VERSION=6.33.0
+DESCRIPTION="kbookmarks for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/kbookmarks/archive/refs/tags/v6.33.0.tar.gz -> kbookmarks-6.33.0.tar.gz"
+SHA256="472f031bee9f3a9d06506a79b6df6ba644e9ecf0151e87b952c4c0a826e7def3"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/kwidgetsaddons libs/qtbase"
+RDEPEND="libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/kwidgetsaddons libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

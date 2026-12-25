@@ -1,0 +1,20 @@
+PACKAGE=ktextwidgets
+VERSION=6.33.0
+DESCRIPTION="ktextwidgets for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/ktextwidgets/archive/refs/tags/v6.33.0.tar.gz -> ktextwidgets-6.33.0.tar.gz"
+SHA256="f9ecd2a46e8c1a1a2ccc48401dc6f35770b04d1d0109fd24416d0de6904dfc5f"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kcompletion libs/kconfig libs/ki18n libs/sonnet libs/kwidgetsaddons libs/qtbase"
+RDEPEND="libs/extra-cmake-modules libs/kcompletion libs/kconfig libs/ki18n libs/sonnet libs/kwidgetsaddons libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

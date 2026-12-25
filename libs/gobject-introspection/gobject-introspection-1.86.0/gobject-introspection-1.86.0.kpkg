@@ -1,0 +1,20 @@
+PACKAGE=gobject-introspection
+VERSION=1.86.0
+DESCRIPTION="gobject-introspection for the GNOME stack"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/gobject-introspection/archive/refs/tags/1.86.0.tar.gz -> gobject-introspection-1.86.0.tar.gz"
+SHA256="eadae02135e96ad40221b4a9eb5e168f8c70ef3f697485c38345a3638adf51a2"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

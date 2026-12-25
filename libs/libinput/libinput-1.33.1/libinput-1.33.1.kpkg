@@ -1,0 +1,21 @@
+PACKAGE=libinput
+VERSION=1.33.1
+DESCRIPTION="libinput library"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libi/libinput/libinput_1.33.1.orig.tar.gz"
+SHA256="d310e733bea2df669d76073bd717b8bf6c878da081af544a3ba0eeaa8fd216cb"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libevdev libs/mtdev system/eudev"
+RDEPEND="libs/libevdev libs/mtdev system/eudev system/glibc"
+BUILD_FLAGS="-Dlibwacom=false -Ddebug-gui=false -Dtests=false -Ddocumentation=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

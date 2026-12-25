@@ -1,0 +1,20 @@
+PACKAGE=plasma-workspace
+VERSION=6.8.4
+DESCRIPTION="plasma-workspace for the KDE Plasma stack"
+LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/plasma-workspace/archive/refs/tags/v6.8.4.tar.gz -> plasma-workspace-6.8.4.tar.gz"
+SHA256="4c49d0449ea24e6f1ba523e48c67b71a2a766c089cc00b09aeaa65cdf1f3cd3f"
+DEPEND="libs/kirigami-addons libs/networkmanager-qt libs/kwallet libs/kdoctools toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja system/accountsservice libs/libcanberra libs/extra-cmake-modules libs/fontconfig libs/freetype libs/karchive libs/kauth libs/baloo libs/kcolorscheme libs/kcoreaddons libs/kcrash libs/kdbusaddons libs/kdeclarative libs/kglobalaccel libs/kguiaddons libs/kholidays libs/ki18n libs/kiconthemes libs/kidletime libs/kitemmodels libs/kcmutils libs/kded libs/kio libs/kirigami libs/knewstuff libs/knotifications libs/kpackage libs/kparts libs/prison libs/kquickcharts libs/krunner libs/libkscreen libs/kstatusnotifieritem libs/ksvg libs/ktexteditor libs/ktextwidgets libs/kuserfeedback tools/knighttime libs/libksysguard libs/kwayland libs/layer-shell-qt libs/libplasma libs/plasma-activities libs/plasma-activities-stats libs/plasma-wayland-protocols libs/polkit-qt libs/qcoro libs/qtbase system/eudev libs/wayland system/zlib system/dbus system/pipewire"
+RDEPEND="libs/kirigami-addons libs/networkmanager-qt libs/kwallet libs/kdoctools system/accountsservice libs/libcanberra libs/extra-cmake-modules libs/fontconfig libs/freetype libs/karchive libs/kauth libs/baloo libs/kcolorscheme libs/kcoreaddons libs/kcrash libs/kdbusaddons libs/kdeclarative libs/kglobalaccel libs/kguiaddons libs/kholidays libs/ki18n libs/kiconthemes libs/kidletime libs/kitemmodels libs/kcmutils libs/kded libs/kio libs/kirigami libs/knewstuff libs/knotifications libs/kpackage libs/kparts libs/prison libs/kquickcharts libs/krunner libs/libkscreen libs/kstatusnotifieritem libs/ksvg libs/ktexteditor libs/ktextwidgets libs/kuserfeedback tools/knighttime libs/libksysguard libs/kwayland libs/layer-shell-qt libs/libplasma libs/plasma-activities libs/plasma-activities-stats libs/plasma-wayland-protocols libs/polkit-qt libs/qcoro libs/qtbase system/eudev libs/wayland system/zlib system/dbus system/pipewire system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

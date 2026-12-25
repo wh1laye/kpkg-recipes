@@ -1,0 +1,20 @@
+PACKAGE=gnome-settings-daemon
+VERSION=51.1
+DESCRIPTION="gnome-settings-daemon for the GNOME stack"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/gnome-settings-daemon/archive/refs/tags/51.1.tar.gz -> gnome-settings-daemon-51.1.tar.gz"
+SHA256="8c601f9cbcc10a0d30ddc726077bf3ed5541a0c51fe9f8d16bf02f39bfb288a8"
+DEPEND="system/colord libs/libnotify toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gcr libs/geocode-glib libs/glib libs/gnome-desktop libs/gsettings-desktop-schemas libs/libgudev libs/libcanberra system/elogind network/networkmanager system/polkit system/eudev"
+RDEPEND="system/colord libs/libnotify libs/gcr libs/geocode-glib libs/glib libs/gnome-desktop libs/gsettings-desktop-schemas libs/libgudev libs/libcanberra system/elogind network/networkmanager system/polkit system/eudev system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}
