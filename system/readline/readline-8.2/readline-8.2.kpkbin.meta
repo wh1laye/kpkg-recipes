@@ -1,0 +1,6 @@
+key=d881b8c5df5c7362bce3d14e163ad74cf329e1a255169dc8a601cbdd098533fd
+sha256=cf23882e4fb5df8a47f5d91e3c4c916ae5d507dca61069d9b9f14e02d9ac493c
+package=system/readline-8.2
+arch=x86_64
+parts=1
+file=system-readline-8.2-d881b8c5df5c7362.kpkbin
