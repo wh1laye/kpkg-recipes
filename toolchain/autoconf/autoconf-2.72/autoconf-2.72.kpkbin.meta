@@ -1,0 +1,6 @@
+key=ca4242b286454dabd4431db0c31bb31ba57bed2ae89803ad90d0c534f9498363
+sha256=8a13518ccaf40292f73953db3ca89e1df4890d077a8da53279929e46c1e2ed37
+package=toolchain/autoconf-2.72
+arch=x86_64
+parts=1
+file=toolchain-autoconf-2.72-ca4242b286454dab.kpkbin
