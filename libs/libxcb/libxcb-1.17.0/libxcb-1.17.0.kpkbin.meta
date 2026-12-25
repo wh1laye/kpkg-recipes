@@ -1,0 +1,6 @@
+key=d6b7ef46b0a734500926bed33b0645faba875da84461a637530c6acc90612b55
+sha256=08469ad476f86fbebed254cc5036ba57e7efba5b7e8f20e75facd1c0f9729392
+package=libs/libxcb-1.17.0
+arch=x86_64
+parts=1
+file=libs-libxcb-1.17.0-d6b7ef46b0a73450.kpkbin
