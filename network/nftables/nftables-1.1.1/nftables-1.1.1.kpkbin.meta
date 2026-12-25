@@ -1,0 +1,6 @@
+key=cc73f1eccbcd94cd86ffbff6dade6147b9237be3481f669c581a5f149842dd4a
+sha256=981832218639e0acacbc3c47008abb17c1df4715690e2c823a40f7ae89aa5bdc
+package=network/nftables-1.1.1
+arch=x86_64
+parts=1
+file=network-nftables-1.1.1-cc73f1eccbcd94cd.kpkbin
