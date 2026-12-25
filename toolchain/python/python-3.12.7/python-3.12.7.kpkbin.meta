@@ -1,0 +1,6 @@
+key=30a9c707deb9a6fefad7567f07cd343f6834170bd433be07e6d268b0694b0f5c
+sha256=e1ee348933773185f61c56c4c178ef6d920f816bc86b226da0446bbc24823a92
+package=toolchain/python-3.12.7
+arch=x86_64
+parts=1
+file=toolchain-python-3.12.7-30a9c707deb9a6fe.kpkbin
