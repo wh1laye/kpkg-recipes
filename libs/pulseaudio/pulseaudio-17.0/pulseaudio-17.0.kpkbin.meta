@@ -1,0 +1,6 @@
+key=c4b70707fab921e777d0ab106ea35912481d9c330b40bc8391f93390722c9ad0
+sha256=903596ceb67f05f9ef9093e4de9046fd51d96f37ecab80dcf62d42475cc8cf42
+package=libs/pulseaudio-17.0
+arch=x86_64
+parts=1
+file=libs-pulseaudio-17.0-c4b70707fab921e7.kpkbin
