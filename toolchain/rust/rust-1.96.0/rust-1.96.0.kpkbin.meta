@@ -1,0 +1,6 @@
+key=897c61b697533c1245ff3c2bd9341273be79e4b99649bb941d14698ccae9c38b
+sha256=5aab31c8f65a135ca535596a3387ad63880dab46d35a944cf703db1fd2d76585
+package=toolchain/rust-1.96.0
+arch=x86_64
+parts=1
+file=toolchain-rust-1.96.0-897c61b697533c12.kpkbin
