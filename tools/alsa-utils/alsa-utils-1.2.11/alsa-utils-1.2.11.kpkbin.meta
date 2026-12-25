@@ -1,0 +1,6 @@
+key=ad61b48653ed8ec53a9c66fc15706594134c6b7232f04e7c94cdcb9da1e02378
+sha256=a3ef9378528b11d3ae8ba826dbb7314e6c9aff0cb53e5e8018dcc89604d100cc
+package=tools/alsa-utils-1.2.11
+arch=x86_64
+parts=1
+file=tools-alsa-utils-1.2.11-ad61b48653ed8ec5.kpkbin
