@@ -1,0 +1,6 @@
+key=8de8df57890d407053bd3619506641332c62ca7efb41b87b00b2ee884d03392b
+sha256=e4016ded94dad08f56e688e6cf9bccd183bfda888062d09966c87ef542c8498b
+package=system/coreutils-9.5
+arch=x86_64
+parts=1
+file=system-coreutils-9.5-8de8df57890d4070.kpkbin
