@@ -1,0 +1,6 @@
+key=389d1f643c94c6f3092ac1aa7b59b4a6810337714c842cc9df490b0bbd3f22f6
+sha256=01ee2d175ff47a2e246e616c175f86a54c5663e330c07d3329f16f7e8316bd26
+package=libs/libsigc-2.12.1
+arch=x86_64
+parts=1
+file=libs-libsigc-2.12.1-389d1f643c94c6f3.kpkbin
