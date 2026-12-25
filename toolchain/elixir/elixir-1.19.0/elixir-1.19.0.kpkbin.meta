@@ -1,0 +1,6 @@
+key=ab53d8f0632b9c7ab3a28e28e874136843cd1adcfbe069f05a0db045cec17896
+sha256=76a5dc9268f93868492f4fc317aa959261df0008a175411a0968a10046c10010
+package=toolchain/elixir-1.19.0
+arch=x86_64
+parts=1
+file=toolchain-elixir-1.19.0-ab53d8f0632b9c7a.kpkbin
