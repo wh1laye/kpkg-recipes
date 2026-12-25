@@ -1,0 +1,6 @@
+key=910141f6ba72a8430ab9a9c84395ed8f975f67adc82dc234e27429dd7b2cc126
+sha256=6997fc5d800f5bca1ef2ace43d84a6e1d0e4a58ad14b302ecc29210097517739
+package=libs/libusb-1.0.28
+arch=x86_64
+parts=1
+file=libs-libusb-1.0.28-910141f6ba72a843.kpkbin
