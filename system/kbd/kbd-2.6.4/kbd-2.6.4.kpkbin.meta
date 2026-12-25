@@ -1,0 +1,6 @@
+key=27a8b0b66f09537f8fd68d1c3fff956d44e6920fd76e58a9376d8fe4390123f8
+sha256=5517a2c2ffacc50a6f3c8db5c28c058e963c43aca170cbaa319ea2740c458065
+package=system/kbd-2.6.4
+arch=x86_64
+parts=1
+file=system-kbd-2.6.4-27a8b0b66f09537f.kpkbin
