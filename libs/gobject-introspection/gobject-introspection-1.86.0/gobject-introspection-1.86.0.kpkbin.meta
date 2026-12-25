@@ -1,0 +1,6 @@
+key=0fd81e2f3d0f1fdf29be446ecc690688c372608b9af649b036afe2da375e1601
+sha256=431e9b3f9036a7d471454028b12d88cf490d8c3dd3f86238e6e2de57a63f4adf
+package=libs/gobject-introspection-1.86.0
+arch=x86_64
+parts=1
+file=libs-gobject-introspection-1.86.0-0fd81e2f3d0f1fdf.kpkbin
