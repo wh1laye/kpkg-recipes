@@ -1,0 +1,6 @@
+key=81ed022a3cd1257f5b6147e53da1e57d865eb6bceb3512703e12a2dfd07ac02b
+sha256=96b281a91abe125ef0fb2f0fb3caa968b0513106f63d3dfc2c8390a0f2aa7779
+package=libs/spdlog-1.15.3
+arch=x86_64
+parts=1
+file=libs-spdlog-1.15.3-81ed022a3cd1257f.kpkbin
