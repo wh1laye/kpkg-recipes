@@ -1,0 +1,6 @@
+key=2aeca4da93c262ed84b45b980ee51f9efef2c7c7b6238a312bb02ac77004250a
+sha256=9a3642d1201031e51cc3867730307d781a4dff0aeab2797805e859b98d4feb84
+package=libs/libzip-1.12.1
+arch=x86_64
+parts=1
+file=libs-libzip-1.12.1-2aeca4da93c262ed.kpkbin
