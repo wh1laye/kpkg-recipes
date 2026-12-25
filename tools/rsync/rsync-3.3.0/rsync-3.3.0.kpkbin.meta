@@ -1,0 +1,6 @@
+key=bf010fce6fa5c5de662909ac115f960d49484a379b01b00bccc1b1a99a536497
+sha256=f738a74820e3a74c72c827a800feacaad09b20de146244e0ef8efe3be07e99bc
+package=tools/rsync-3.3.0
+arch=x86_64
+parts=1
+file=tools-rsync-3.3.0-bf010fce6fa5c5de.kpkbin
