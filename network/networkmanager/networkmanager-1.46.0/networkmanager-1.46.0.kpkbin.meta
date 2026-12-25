@@ -1,0 +1,6 @@
+key=63fd2392610217704295ed549f14bf5c7b935d06ae16527b97170a440c19a211
+sha256=94c12035584c7c1c703ae96acf415fc693a54a62b838935b034c3ad7f00babe7
+package=network/networkmanager-1.46.0
+arch=x86_64
+parts=1
+file=network-networkmanager-1.46.0-63fd239261021770.kpkbin
