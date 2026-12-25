@@ -43,13 +43,15 @@ for p in $order; do
   if grep -q '^pre_install()' "$f"; then continue; fi
   why=
   if grep -q '^SRC_URI=' "$f" && ! grep -q '^SHA256=' "$f"; then why="no SHA256"; fi
-  for d in ${DEPS[$p]}; do [ -z "${BAD[$d]:-}" ] || why="dependency $d is not built"; done
+  for d in ${DEPS[$p]}; do
+    [ -z "${BAD[$d]:-}" ] || $KPKG files "${d##*/}" >/dev/null 2>&1 || why="dependency $d is not built"
+  done
   if [ -n "$why" ]; then BAD[$p]=1; blocked=$((blocked+1)); echo "blocked $p: $why" >> "$LOGS/report.txt"; continue; fi
   if [ $(($(date +%s) - start)) -ge "$BUDGET" ]; then left=$((left+1)); continue; fi
   log=$LOGS/${p//\//_}.log
   echo "==> $p"
   tar=$CACHE/$cat-$nv-${key:0:16}.tar.gz
-  if ! $KPKG --allow-root-build --no-strict-sandbox install -y -o --bin --force "$p" > "$log" 2>&1 || [ ! -f "$tar" ]; then
+  if ! $KPKG --allow-root-build --no-strict-sandbox install -y -o --bin --rebuild "$p" > "$log" 2>&1 || [ ! -f "$tar" ]; then
     BAD[$p]=1; failed=$((failed+1)); echo "failed $p" >> "$LOGS/report.txt"; tail -n 30 "$log"; continue
   fi
   to=$OUT/$p/$nv
