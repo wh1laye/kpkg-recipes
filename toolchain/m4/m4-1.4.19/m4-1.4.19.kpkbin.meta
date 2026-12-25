@@ -1,0 +1,6 @@
+key=08cb04024b644cc3b0a1d0e01149dcf2c5e49bc9e37e869c4fdc7667cb67007b
+sha256=b1aa097f33b38b1639458f4d54696c8ee66061ed97ebcb24b03d20e93cbba03f
+package=toolchain/m4-1.4.19
+arch=x86_64
+parts=1
+file=toolchain-m4-1.4.19-08cb04024b644cc3.kpkbin
