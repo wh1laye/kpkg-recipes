@@ -1,0 +1,6 @@
+key=c964b0aec0a1560b7dc170e8a230cbd110d8d0f20cc2fd3e819c26373d09c6f3
+sha256=57b9a0bc7e9836c75be2b833199e05780228e5cae8f2e2a7dc9cfefca834d3e1
+package=toolchain/meson-1.5.2
+arch=x86_64
+parts=1
+file=toolchain-meson-1.5.2-c964b0aec0a1560b.kpkbin
