@@ -1,0 +1,6 @@
+key=d5e348eb433d3ef6ad86a2a2e2e32edcc0c8d38a45452ba3d525ee5c8156912e
+sha256=a7fb9122dafb3530538b4958194aefbf05e2649a5ed2d13b414db3ce5d0b59f8
+package=system/tar-1.35
+arch=x86_64
+parts=1
+file=system-tar-1.35-d5e348eb433d3ef6.kpkbin
