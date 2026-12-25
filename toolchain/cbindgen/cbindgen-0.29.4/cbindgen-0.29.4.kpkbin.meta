@@ -1,0 +1,6 @@
+key=b4b5e22edf186c07c8e153e67b8ddff9d3cd51e5a630fd594df7b667fd1154e5
+sha256=a0f74c3eeb9c862f62a6d0c478f01481a134316c1085012c228295553239848f
+package=toolchain/cbindgen-0.29.4
+arch=x86_64
+parts=1
+file=toolchain-cbindgen-0.29.4-b4b5e22edf186c07.kpkbin
