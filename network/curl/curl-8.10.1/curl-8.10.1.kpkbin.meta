@@ -1,0 +1,6 @@
+key=8d1a5b546ca6a7e9b383b19f1da0ced132b0f2ab50dc67efb62fef715be38a53
+sha256=8be56c36f1a0b064ed64904685413844d69343ae21724b36fa1272ddff648e8c
+package=network/curl-8.10.1
+arch=x86_64
+parts=1
+file=network-curl-8.10.1-8d1a5b546ca6a7e9.kpkbin
