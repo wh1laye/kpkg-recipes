@@ -1,0 +1,6 @@
+key=113769a719c9ac295e8e8bb183f1504126a1242433c1cc0602f373da21cc9e93
+sha256=b048c73d46b9f68da7f274e9f6cfbce7f0a3b984b392a13431a8026d6cb391c8
+package=system/kmod-33
+arch=x86_64
+parts=1
+file=system-kmod-33-113769a719c9ac29.kpkbin
