@@ -1,0 +1,6 @@
+key=140bff71b6a6d7cfed39b244dbb5540b9f21559db2a7360fd542d3635fed5628
+sha256=c51f161a136940ed756548c88847a5883f98ce29c3bbb0a8cd43f16aa3acb96e
+package=network/wpa_supplicant-2.10
+arch=x86_64
+parts=1
+file=network-wpa_supplicant-2.10-140bff71b6a6d7cf.kpkbin
