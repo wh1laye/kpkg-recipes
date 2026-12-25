@@ -1,0 +1,6 @@
+key=a32d6f69b1f3785b2a8de75456b0c56e4b4179cbafbda4f8011407c98379ada2
+sha256=bee78bdb86875d56fa383def122c85d9639cc87103514b26fc443b755afb2e3a
+package=tools/pciutils-3.13.0
+arch=x86_64
+parts=1
+file=tools-pciutils-3.13.0-a32d6f69b1f3785b.kpkbin
