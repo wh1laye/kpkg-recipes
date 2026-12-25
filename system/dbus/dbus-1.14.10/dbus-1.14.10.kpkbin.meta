@@ -1,0 +1,6 @@
+key=84d6754e9e3d1ab149bd56fc01d1cfc002be660af11ba681a9bd3062dde2d99c
+sha256=9ed43047033eb23f8f11849973f52ef4c3d0ae02afea67598736ab35bf14135d
+package=system/dbus-1.14.10
+arch=x86_64
+parts=1
+file=system-dbus-1.14.10-84d6754e9e3d1ab1.kpkbin
