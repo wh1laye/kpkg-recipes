@@ -1,0 +1,6 @@
+key=20dff1bbd1b415e50546b2702fa67dc4761647124442ff10aab59bede9b3b0e2
+sha256=5a3c3d3aa95911b6947d3a1dc56b7aa67a80ad3b39d7addc452c3f4d18a2086f
+package=libs/gmp-6.3.0
+arch=x86_64
+parts=1
+file=libs-gmp-6.3.0-20dff1bbd1b415e5.kpkbin
