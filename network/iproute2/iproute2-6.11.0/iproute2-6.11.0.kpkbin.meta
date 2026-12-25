@@ -1,0 +1,6 @@
+key=c15e2bcd440dec2da6cdebbdde84551230f12f97b0ba3cfef8e849c770da7841
+sha256=fb5355ec68c02efa1df3fe01dd82c1f8d8a8d5aaab36b0072669067f77a01045
+package=network/iproute2-6.11.0
+arch=x86_64
+parts=1
+file=network-iproute2-6.11.0-c15e2bcd440dec2d.kpkbin
