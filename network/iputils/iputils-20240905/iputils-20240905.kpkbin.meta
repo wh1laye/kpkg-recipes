@@ -1,0 +1,6 @@
+key=66daa362585d5fc8063adad7eb356b179e4f0deb5777cbc2cb99995a4f2b3de0
+sha256=0f07723d0c84ce76d7c611e7dd15194f6b0cf2db45f5aaaf7ba3f963044c06e3
+package=network/iputils-20240905
+arch=x86_64
+parts=1
+file=network-iputils-20240905-66daa362585d5fc8.kpkbin
