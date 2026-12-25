@@ -1,0 +1,6 @@
+key=e8cb9e4c4e9eed86de47a9e712f3ba91258c49b28bf47cf14ce557053f7695c2
+sha256=22ebc16104c4501473a50e2a8acbc8a986a77f8e48b1f0e683d838b37230a895
+package=toolchain/php-8.4.14
+arch=x86_64
+parts=1
+file=toolchain-php-8.4.14-e8cb9e4c4e9eed86.kpkbin
