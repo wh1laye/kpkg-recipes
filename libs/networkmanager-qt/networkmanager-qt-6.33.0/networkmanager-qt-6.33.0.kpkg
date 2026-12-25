@@ -4,8 +4,9 @@ DESCRIPTION="networkmanager-qt library"
 LICENSE="LGPL-2.0-or-later"
 SRC_URI="https://github.com/KDE/networkmanager-qt/archive/refs/tags/v6.33.0.tar.gz -> networkmanager-qt-6.33.0.tar.gz"
 SHA256="89583d532a2ef6d3bdda2165e5c6b26ae356f2a98662004ca375f4f59d1d82c3"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase network/networkmanager"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase network/networkmanager libs/qttools"
 RDEPEND="libs/extra-cmake-modules libs/qtbase network/networkmanager system/glibc"
+BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

@@ -4,8 +4,9 @@ DESCRIPTION="prison for the KDE Plasma stack"
 LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
 SRC_URI="https://github.com/KDE/prison/archive/refs/tags/v6.33.0.tar.gz -> prison-6.33.0.tar.gz"
 SHA256="72401a3dc6bd976e7d28042c1376b0684ed2143d535a97bb3505f0aaaa68afbd"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase"
-RDEPEND="libs/extra-cmake-modules libs/qtbase system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase libs/qrencode libs/qtmultimedia libs/qtdeclarative libs/qttools"
+RDEPEND="libs/extra-cmake-modules libs/qtbase libs/qrencode libs/qtmultimedia libs/qtdeclarative system/glibc"
+BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF -DWITH_DMTX=OFF -DWITH_ZXING=OFF"
 
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

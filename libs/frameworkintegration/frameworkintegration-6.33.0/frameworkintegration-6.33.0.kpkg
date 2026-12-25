@@ -4,8 +4,9 @@ DESCRIPTION="frameworkintegration for the KDE Plasma stack"
 LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
 SRC_URI="https://github.com/KDE/frameworkintegration/archive/refs/tags/v6.33.0.tar.gz -> frameworkintegration-6.33.0.tar.gz"
 SHA256="22c7c46daf759fa8af203b13a0f8705382c225decece184efdd1d17fbd6d512d"
-DEPEND="libs/knewstuff toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kcolorscheme libs/kconfig libs/ki18n libs/kiconthemes libs/knotifications libs/kpackage libs/kwidgetsaddons libs/qtbase"
+DEPEND="libs/knewstuff toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kcolorscheme libs/kconfig libs/ki18n libs/kiconthemes libs/knotifications libs/kpackage libs/kwidgetsaddons libs/qtbase libs/qttools"
 RDEPEND="libs/knewstuff libs/extra-cmake-modules libs/kcolorscheme libs/kconfig libs/ki18n libs/kiconthemes libs/knotifications libs/kpackage libs/kwidgetsaddons libs/qtbase system/glibc"
+BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

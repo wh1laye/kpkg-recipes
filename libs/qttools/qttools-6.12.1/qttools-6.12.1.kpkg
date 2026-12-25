@@ -1,0 +1,21 @@
+PACKAGE=qttools
+VERSION=6.12.1
+DESCRIPTION="Qt developer and translation tools"
+LICENSE="LGPL-3.0-only OR GPL-2.0-only"
+SRC_URI="https://github.com/qt/qttools/archive/refs/tags/v6.12.1.tar.gz -> qttools-6.12.1.tar.gz"
+SHA256="7a31bba8823a03e68b4c32a8f56a72b517a03615d9fdfb6c035b311074ab1baa"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/qtbase"
+RDEPEND="libs/qtbase system/glibc"
+BUILD_FLAGS="-DFEATURE_clang=OFF -DQT_BUILD_TESTS=OFF -DQT_BUILD_EXAMPLES=OFF"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

@@ -4,8 +4,9 @@ DESCRIPTION="kcoreaddons for the KDE Plasma stack"
 LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
 SRC_URI="https://github.com/KDE/kcoreaddons/archive/refs/tags/v6.33.0.tar.gz -> kcoreaddons-6.33.0.tar.gz"
 SHA256="29e2c04f9ae2d376d614e113311d5a0cbd40b7f69e3a380135c6a11d5250824d"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules system/util-linux libs/qtbase system/eudev"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules system/util-linux libs/qtbase system/eudev libs/qttools"
 RDEPEND="libs/extra-cmake-modules system/util-linux libs/qtbase system/eudev system/glibc"
+BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

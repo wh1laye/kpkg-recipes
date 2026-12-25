@@ -4,8 +4,9 @@ DESCRIPTION="kquickcharts for the KDE Plasma stack"
 LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
 SRC_URI="https://github.com/KDE/kquickcharts/archive/refs/tags/v6.33.0.tar.gz -> kquickcharts-6.33.0.tar.gz"
 SHA256="ae87c84fdeeef6420ab0b8185fa7a8ba0a88c94f340df3a431535a73c61cd33a"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase libs/qttools"
 RDEPEND="libs/extra-cmake-modules libs/qtbase system/glibc"
+BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

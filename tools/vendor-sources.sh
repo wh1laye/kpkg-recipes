@@ -13,6 +13,33 @@ for f in "$repo"/toolchain/cbindgen/*/*.kpkg; do
   gh release view vendor >/dev/null 2>&1 || gh release create vendor --title vendor --notes "Vendored source archives"
   gh release upload vendor "$work/$asset"
 done
+for name in cargo-c librsvg; do
+  for f in "$repo"/*/"$name"/*/*.kpkg; do
+    ver=$(sed -n 's/^VERSION=//p' "$f")
+    asset=$name-$ver-vendored.tar.gz
+    if gh release view vendor --json assets -q '.assets[].name' 2>/dev/null | grep -qx "$asset"; then
+      gh release download vendor -p "$asset" -O "$work/$asset" --clobber
+    else
+      mkdir -p "$work/$name-$ver"
+      if [ "$name" = cargo-c ]; then
+        curl -fsSL --retry 3 "https://github.com/lu-zero/cargo-c/archive/refs/tags/v$ver.tar.gz" | tar xz -C "$work/$name-$ver" --strip-components=1
+        curl -fsSL --retry 3 -o "$work/$name-$ver/Cargo.lock" "https://github.com/lu-zero/cargo-c/releases/download/v$ver/Cargo.lock"
+      else
+        curl -fsSL --retry 3 "https://archive.ubuntu.com/ubuntu/pool/main/libr/librsvg/librsvg_$ver.orig.tar.xz" | tar xJ -C "$work/$name-$ver" --strip-components=1
+      fi
+      (cd "$work/$name-$ver" && mkdir -p .cargo && cargo vendor --locked vendor > .cargo/config.toml)
+      tar -C "$work" --sort=name --owner=0 --group=0 --mtime=@0 -cf - "$name-$ver" | gzip -n > "$work/$asset"
+      gh release view vendor >/dev/null 2>&1 || gh release create vendor --title vendor --notes "Vendored source archives"
+      gh release upload vendor "$work/$asset"
+    fi
+    sum=$(sha256sum < "$work/$asset" | cut -d' ' -f1)
+    if grep -q '^SHA256=' "$f"; then
+      sed -i "s/^SHA256=.*/SHA256=\"$sum\"/" "$f"
+    else
+      sed -i "/^SRC_URI=/a SHA256=\"$sum\"" "$f"
+    fi
+  done
+done
 for f in "$repo"/libs/shared-mime-info/*/*.kpkg; do
   ver=$(sed -n 's/^VERSION=//p' "$f")
   asset=shared-mime-info-$ver.tar.bz2

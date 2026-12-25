@@ -16,6 +16,6 @@ build() {
 }
 
 install() {
-  install -d "$DESTDIR/usr/lib/python3.12/site-packages"
-  cp -r mako "$DESTDIR/usr/lib/python3.12/site-packages/"
+  install -d "$DESTDIR$(python3 -c 'import site; print(site.getsitepackages()[-1])')"
+  cp -r mako "$DESTDIR$(python3 -c 'import site; print(site.getsitepackages()[-1])')/"
 }

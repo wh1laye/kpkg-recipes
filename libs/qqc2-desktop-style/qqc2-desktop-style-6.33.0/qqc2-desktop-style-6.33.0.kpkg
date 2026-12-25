@@ -4,8 +4,9 @@ DESCRIPTION="qqc2-desktop-style library"
 LICENSE="LGPL-2.0-or-later"
 SRC_URI="https://github.com/KDE/qqc2-desktop-style/archive/refs/tags/v6.33.0.tar.gz -> qqc2-desktop-style-6.33.0.tar.gz"
 SHA256="f57dacaa971408de4071b24cf8218621a0d8fb30dee629bab030a6189aabc50b"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase libs/qtdeclarative libs/kirigami"
-RDEPEND="libs/extra-cmake-modules libs/qtbase libs/qtdeclarative libs/kirigami system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase libs/qtdeclarative libs/kirigami libs/kcolorscheme libs/kconfig libs/kiconthemes libs/qttools"
+RDEPEND="libs/extra-cmake-modules libs/qtbase libs/qtdeclarative libs/kirigami libs/kcolorscheme libs/kconfig libs/kiconthemes system/glibc"
+BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

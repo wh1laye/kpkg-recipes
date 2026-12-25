@@ -4,8 +4,9 @@ DESCRIPTION="colord library"
 LICENSE="GPL-2.0-or-later"
 SRC_URI="https://github.com/hughsie/colord/archive/refs/tags/1.4.8.tar.gz -> colord-1.4.8.tar.gz"
 SHA256="4f707604f1d8c3e9d9191bc4499605ebcf03b2e4f45a246a78cbd381333879b7"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/lcms2 libs/sqlite system/eudev"
-RDEPEND="libs/glib libs/lcms2 libs/sqlite system/eudev system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/lcms2 libs/sqlite system/eudev libs/libgusb libs/libgudev system/polkit"
+RDEPEND="libs/glib libs/lcms2 libs/sqlite system/eudev libs/libgusb libs/libgudev system/polkit system/glibc"
+BUILD_FLAGS="-Dintrospection=false -Dman=false -Ddocs=false -Dtests=false -Dargyllcms_sensor=false -Dsystemd=false -Dbash_completion=false"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}

@@ -2,12 +2,13 @@ PACKAGE=librsvg
 VERSION=2.63.5
 DESCRIPTION="librsvg for the desktop stack"
 LICENSE="LGPL-2.1-or-later"
-SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libr/librsvg/librsvg_2.63.5.orig.tar.xz"
-SHA256="66c5f04477d5a7b12da2d14fc7d7f4773b43ad3db77746d97d5d4c53c9858b2d"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/rust libs/cairo libs/pango libs/libxml2 libs/glib"
-RDEPEND="libs/cairo libs/pango libs/libxml2 libs/glib system/glibc"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/librsvg-2.63.5-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/rust libs/cairo libs/pango libs/libxml2 libs/glib toolchain/cargo-c libs/gdk-pixbuf"
+RDEPEND="libs/cairo libs/pango libs/libxml2 libs/glib libs/gdk-pixbuf system/glibc"
+BUILD_FLAGS="-Dintrospection=disabled -Dvala=disabled -Ddocs=disabled -Dtests=false"
 
 configure() {
+  export CARGO_NET_OFFLINE=true
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
 }
 

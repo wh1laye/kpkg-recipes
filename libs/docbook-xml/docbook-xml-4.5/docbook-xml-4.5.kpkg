@@ -1,0 +1,21 @@
+PACKAGE=docbook-xml
+VERSION=4.5
+DESCRIPTION="DocBook XML document type definitions"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/d/docbook-xml/docbook-xml_4.5.orig.tar.gz"
+SHA256="b0f8edcf697f5318e63dd98c9a931f3fee167af0805ba441db372e0f17b2a44f"
+DEPEND=""
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  command install -d "$DESTDIR/usr/share/xml/docbook/schema/dtd/4.5"
+  cp -r docbook-4.5/. "$DESTDIR/usr/share/xml/docbook/schema/dtd/4.5/"
+}

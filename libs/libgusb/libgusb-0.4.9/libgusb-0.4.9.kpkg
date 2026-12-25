@@ -1,0 +1,21 @@
+PACKAGE=libgusb
+VERSION=0.4.9
+DESCRIPTION="GObject wrapper for libusb"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://github.com/hughsie/libgusb/archive/refs/tags/0.4.9.tar.gz -> libgusb-0.4.9.tar.gz"
+SHA256="aa1242a308183d4ca6c2e8c9e3f2e345370b94308ef2d4b6e9c10d5ff6d7763e"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/json-glib libs/libusb toolchain/python"
+RDEPEND="libs/glib libs/json-glib libs/libusb toolchain/python system/glibc"
+BUILD_FLAGS="-Ddocs=false -Dintrospection=false -Dvapi=false -Dtests=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

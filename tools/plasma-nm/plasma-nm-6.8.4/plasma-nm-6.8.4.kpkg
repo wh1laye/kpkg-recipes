@@ -4,8 +4,9 @@ DESCRIPTION="plasma-nm for the KDE Plasma stack"
 LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
 SRC_URI="https://github.com/KDE/plasma-nm/archive/refs/tags/v6.8.4.tar.gz -> plasma-nm-6.8.4.tar.gz"
 SHA256="c22665d22f708eeab7be7901c3d5e44afebf92073385c6bd3d7c13b1a394eaa6"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kirigami libs/prison libs/kquickcharts libs/libplasma libs/qcoro libs/qtbase libs/qtkeychain network/networkmanager"
-RDEPEND="libs/extra-cmake-modules libs/kirigami libs/prison libs/kquickcharts libs/libplasma libs/qcoro libs/qtbase libs/qtkeychain network/networkmanager system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kirigami libs/prison libs/kquickcharts libs/libplasma libs/qcoro libs/qtbase libs/qtkeychain network/networkmanager libs/qtdeclarative libs/qttools"
+RDEPEND="libs/extra-cmake-modules libs/kirigami libs/prison libs/kquickcharts libs/libplasma libs/qcoro libs/qtbase libs/qtkeychain network/networkmanager libs/qtdeclarative system/glibc"
+BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

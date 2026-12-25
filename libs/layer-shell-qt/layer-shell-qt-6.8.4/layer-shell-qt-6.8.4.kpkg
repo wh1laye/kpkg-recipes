@@ -4,8 +4,9 @@ DESCRIPTION="layer-shell-qt for the KDE Plasma stack"
 LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
 SRC_URI="https://github.com/KDE/layer-shell-qt/archive/refs/tags/v6.8.4.tar.gz -> layer-shell-qt-6.8.4.tar.gz"
 SHA256="9a14e4e833a5882dcda73bd9c7f49ce0799428ad19bf853b72c886703e2e5ca2"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase libs/wayland libs/wayland-protocols libs/libxkbcommon"
-RDEPEND="libs/extra-cmake-modules libs/qtbase libs/wayland libs/wayland-protocols libs/libxkbcommon system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase libs/wayland libs/wayland-protocols libs/libxkbcommon libs/qtdeclarative libs/qttools"
+RDEPEND="libs/extra-cmake-modules libs/qtbase libs/wayland libs/wayland-protocols libs/libxkbcommon libs/qtdeclarative system/glibc"
+BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

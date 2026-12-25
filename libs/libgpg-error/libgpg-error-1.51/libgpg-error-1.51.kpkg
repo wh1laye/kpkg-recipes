@@ -1,0 +1,9 @@
+PACKAGE=libgpg-error
+VERSION=1.51
+DESCRIPTION="GnuPG error code library"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libg/libgpg-error/libgpg-error_1.51.orig.tar.bz2"
+SHA256="be0f1b2db6b93eed55369cdf79f19f72750c8c7c39fc20b577e724545427e6b2"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+BUILD_FLAGS="--disable-static --disable-nls --disable-doc --disable-tests"

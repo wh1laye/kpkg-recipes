@@ -4,8 +4,9 @@ DESCRIPTION="kpackage for the KDE Plasma stack"
 LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
 SRC_URI="https://github.com/KDE/kpackage/archive/refs/tags/v6.33.0.tar.gz -> kpackage-6.33.0.tar.gz"
 SHA256="7117143d5a6eb7f34d53677151b354a29f7efdfc998582d8373323693c6424a1"
-DEPEND="libs/kdoctools toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/karchive libs/kcoreaddons libs/ki18n libs/qtbase"
+DEPEND="libs/kdoctools toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/karchive libs/kcoreaddons libs/ki18n libs/qtbase libs/qttools"
 RDEPEND="libs/kdoctools libs/extra-cmake-modules libs/karchive libs/kcoreaddons libs/ki18n libs/qtbase system/glibc"
+BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

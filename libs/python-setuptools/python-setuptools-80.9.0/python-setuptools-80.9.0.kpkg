@@ -16,6 +16,6 @@ build() {
 }
 
 install() {
-  command install -d "$DESTDIR/usr/lib/python3.12/site-packages"
-  cp -r setuptools _distutils_hack "$DESTDIR/usr/lib/python3.12/site-packages/"
+  command install -d "$DESTDIR$(python3 -c 'import site; print(site.getsitepackages()[-1])')"
+  cp -r setuptools _distutils_hack "$DESTDIR$(python3 -c 'import site; print(site.getsitepackages()[-1])')/"
 }

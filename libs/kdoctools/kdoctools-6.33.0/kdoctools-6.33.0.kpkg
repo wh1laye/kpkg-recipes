@@ -4,8 +4,9 @@ DESCRIPTION="kdoctools library"
 LICENSE="LGPL-2.0-or-later"
 SRC_URI="https://github.com/KDE/kdoctools/archive/refs/tags/v6.33.0.tar.gz -> kdoctools-6.33.0.tar.gz"
 SHA256="d09a6e3709cbfe2bd1781631b22939104d560ca1edcf1716614140cb220bed43"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase libs/libxml2"
-RDEPEND="libs/extra-cmake-modules libs/qtbase libs/libxml2 system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase libs/libxml2 libs/docbook-xml libs/docbook-xsl libs/karchive libs/ki18n libs/qttools"
+RDEPEND="libs/extra-cmake-modules libs/qtbase libs/libxml2 libs/docbook-xml libs/docbook-xsl libs/karchive libs/ki18n system/glibc"
+BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

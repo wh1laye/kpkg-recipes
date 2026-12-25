@@ -4,8 +4,9 @@ DESCRIPTION="kservice for the KDE Plasma stack"
 LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
 SRC_URI="https://github.com/KDE/kservice/archive/refs/tags/v6.33.0.tar.gz -> kservice-6.33.0.tar.gz"
 SHA256="bececb1c395a02657796b8426ba944825a3c6c237f86fa00717308c30deb4ef3"
-DEPEND="libs/kdoctools toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/ki18n libs/qtbase"
+DEPEND="libs/kdoctools toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/ki18n libs/qtbase libs/qttools"
 RDEPEND="libs/kdoctools libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/ki18n libs/qtbase system/glibc"
+BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

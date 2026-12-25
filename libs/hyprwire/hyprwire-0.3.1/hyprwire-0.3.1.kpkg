@@ -4,8 +4,8 @@ DESCRIPTION="hyprwire for the Hyprland stack"
 LICENSE="BSD-3-Clause"
 SRC_URI="https://github.com/hyprwm/hyprwire/archive/refs/tags/v0.3.1.tar.gz -> hyprwire-0.3.1.tar.gz"
 SHA256="92a673d40ae6a7d66fbcd0a34ec071e026e17eaeeb0040c3375e4b2a80dba737"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/llvm libs/hyprutils"
-RDEPEND="libs/hyprutils system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/llvm libs/hyprutils libs/pugixml"
+RDEPEND="libs/hyprutils libs/pugixml system/glibc"
 
 prepare() {
   grep -rl append_range src | xargs sed -i 's/\([A-Za-z_.]*\)\.append_range(\(.*\));/for (auto\&\& element_ : \2) \1.push_back(element_);/'

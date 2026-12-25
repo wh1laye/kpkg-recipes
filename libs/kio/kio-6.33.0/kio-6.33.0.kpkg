@@ -4,8 +4,9 @@ DESCRIPTION="kio for the KDE Plasma stack"
 LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
 SRC_URI="https://github.com/KDE/kio/archive/refs/tags/v6.33.0.tar.gz -> kio-6.33.0.tar.gz"
 SHA256="ff7112563a554e05a59c56978b8f94d63039c28b6c30a625dfdfb54eec8609b0"
-DEPEND="libs/kdoctools toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kbookmarks libs/kcolorscheme libs/kcompletion libs/kconfig libs/kcoreaddons libs/kcrash libs/kdbusaddons libs/kguiaddons libs/ki18n libs/kiconthemes libs/kitemviews libs/kjobwidgets libs/kded libs/kservice libs/solid libs/kwidgetsaddons libs/kwindowsystem system/util-linux libs/qtbase"
-RDEPEND="libs/kdoctools libs/extra-cmake-modules libs/kbookmarks libs/kcolorscheme libs/kcompletion libs/kconfig libs/kcoreaddons libs/kcrash libs/kdbusaddons libs/kguiaddons libs/ki18n libs/kiconthemes libs/kitemviews libs/kjobwidgets libs/kded libs/kservice libs/solid libs/kwidgetsaddons libs/kwindowsystem system/util-linux libs/qtbase system/glibc"
+DEPEND="libs/kdoctools toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kbookmarks libs/kcolorscheme libs/kcompletion libs/kconfig libs/kcoreaddons libs/kcrash libs/kdbusaddons libs/kguiaddons libs/ki18n libs/kiconthemes libs/kitemviews libs/kjobwidgets libs/kded libs/kservice libs/solid libs/kwidgetsaddons libs/kwindowsystem system/util-linux libs/qtbase libs/karchive libs/kwallet libs/qttools"
+RDEPEND="libs/kdoctools libs/extra-cmake-modules libs/kbookmarks libs/kcolorscheme libs/kcompletion libs/kconfig libs/kcoreaddons libs/kcrash libs/kdbusaddons libs/kguiaddons libs/ki18n libs/kiconthemes libs/kitemviews libs/kjobwidgets libs/kded libs/kservice libs/solid libs/kwidgetsaddons libs/kwindowsystem system/util-linux libs/qtbase libs/karchive libs/kwallet system/glibc"
+BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

@@ -4,8 +4,9 @@ DESCRIPTION="libplasma for the KDE Plasma stack"
 LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
 SRC_URI="https://github.com/KDE/libplasma/archive/refs/tags/v6.8.4.tar.gz -> libplasma-6.8.4.tar.gz"
 SHA256="61866730ea349db5ceb97a99942f71c787d8147371ec976d87c718fec1bfed1f"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kcolorscheme libs/kconfig libs/kcoreaddons libs/kdbusaddons libs/kglobalaccel libs/kguiaddons libs/ki18n libs/kiconthemes libs/kio libs/kirigami libs/knotifications libs/kpackage libs/ksvg libs/kwindowsystem libs/plasma-activities libs/plasma-wayland-protocols libs/qtbase libs/wayland libs/wayland-protocols"
-RDEPEND="libs/extra-cmake-modules libs/kcolorscheme libs/kconfig libs/kcoreaddons libs/kdbusaddons libs/kglobalaccel libs/kguiaddons libs/ki18n libs/kiconthemes libs/kio libs/kirigami libs/knotifications libs/kpackage libs/ksvg libs/kwindowsystem libs/plasma-activities libs/plasma-wayland-protocols libs/qtbase libs/wayland libs/wayland-protocols system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kcolorscheme libs/kconfig libs/kcoreaddons libs/kdbusaddons libs/kglobalaccel libs/kguiaddons libs/ki18n libs/kiconthemes libs/kio libs/kirigami libs/knotifications libs/kpackage libs/ksvg libs/kwindowsystem libs/plasma-activities libs/plasma-wayland-protocols libs/qtbase libs/wayland libs/wayland-protocols libs/qtdeclarative libs/qtsvg libs/qttools"
+RDEPEND="libs/extra-cmake-modules libs/kcolorscheme libs/kconfig libs/kcoreaddons libs/kdbusaddons libs/kglobalaccel libs/kguiaddons libs/ki18n libs/kiconthemes libs/kio libs/kirigami libs/knotifications libs/kpackage libs/ksvg libs/kwindowsystem libs/plasma-activities libs/plasma-wayland-protocols libs/qtbase libs/wayland libs/wayland-protocols libs/qtdeclarative libs/qtsvg system/glibc"
+BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

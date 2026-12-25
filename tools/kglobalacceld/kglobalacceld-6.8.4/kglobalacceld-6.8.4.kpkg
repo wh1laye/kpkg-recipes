@@ -4,8 +4,9 @@ DESCRIPTION="kglobalacceld for the KDE Plasma stack"
 LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
 SRC_URI="https://github.com/KDE/kglobalacceld/archive/refs/tags/v6.8.4.tar.gz -> kglobalacceld-6.8.4.tar.gz"
 SHA256="599137c72268cf2e8c2c803d7f23805cf6876d85bb2967bd5d5244d8f60d2464"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/kglobalaccel libs/kjobwidgets libs/kio libs/kservice libs/qtbase"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/kglobalaccel libs/kjobwidgets libs/kio libs/kservice libs/qtbase libs/qttools"
 RDEPEND="libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/kglobalaccel libs/kjobwidgets libs/kio libs/kservice libs/qtbase system/glibc"
+BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

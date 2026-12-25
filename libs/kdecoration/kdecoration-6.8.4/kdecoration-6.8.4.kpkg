@@ -4,8 +4,9 @@ DESCRIPTION="kdecoration for the KDE Plasma stack"
 LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
 SRC_URI="https://github.com/KDE/kdecoration/archive/refs/tags/v6.8.4.tar.gz -> kdecoration-6.8.4.tar.gz"
 SHA256="618bc2726d10b813084ed0448f0bc1520167d95b46faff2c6aeafe8300cb8825"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/ki18n libs/qtbase"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/ki18n libs/qtbase libs/qttools"
 RDEPEND="libs/extra-cmake-modules libs/ki18n libs/qtbase system/glibc"
+BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

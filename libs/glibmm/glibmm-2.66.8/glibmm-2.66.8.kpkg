@@ -8,6 +8,11 @@ DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/gli
 RDEPEND="libs/glib libs/libsigc system/glibc"
 BUILD_FLAGS="-Dbuild-documentation=false -Dbuild-examples=false"
 
+prepare() {
+  sed -i 's/^using GEmblemClass = struct _GEmblemClass;$/using GEmblemClass = struct GEmblemClass;/' untracked/gio/giomm/emblem.h
+  sed -i 's/^using GDBusActionGroupClass = struct _GDBusActionGroupClass;$/using GDBusActionGroupClass = struct GDBusActionGroupClass;/' untracked/gio/giomm/dbusactiongroup.h
+}
+
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
 }

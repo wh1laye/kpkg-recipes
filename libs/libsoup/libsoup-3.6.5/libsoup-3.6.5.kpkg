@@ -1,0 +1,21 @@
+PACKAGE=libsoup
+VERSION=3.6.5
+DESCRIPTION="GNOME HTTP client and server library"
+LICENSE="LGPL-2.0-or-later"
+SRC_URI="https://github.com/GNOME/libsoup/archive/refs/tags/3.6.5.tar.gz -> libsoup-3.6.5.tar.gz"
+SHA256="a97f88f9182db8dd7b46afc139a0ff19e463cf4a9f799682e8c4189cbd5815c4"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/sqlite libs/libpsl libs/nghttp2 system/zlib"
+RDEPEND="libs/glib libs/sqlite libs/libpsl libs/nghttp2 system/zlib system/glibc"
+BUILD_FLAGS="-Dgssapi=disabled -Dntlm=disabled -Dbrotli=disabled -Dtls_check=false -Dintrospection=disabled -Dvapi=disabled -Ddocs=disabled -Dtests=false -Dautobahn=disabled -Dsysprof=disabled -Dpkcs11_tests=disabled"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

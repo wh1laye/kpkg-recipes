@@ -1,0 +1,9 @@
+PACKAGE=libpsl
+VERSION=0.21.5
+DESCRIPTION="Public Suffix List library"
+LICENSE="MIT"
+SRC_URI="https://github.com/rockdaboot/libpsl/releases/download/0.21.5/libpsl-0.21.5.tar.gz"
+SHA256="1dcc9ceae8b128f3c0b3f654decd0e1e891afc6ff81098f227ef260449dae208"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/python"
+RDEPEND="toolchain/python system/glibc"
+BUILD_FLAGS="--disable-static --disable-runtime --disable-gtk-doc --disable-man"

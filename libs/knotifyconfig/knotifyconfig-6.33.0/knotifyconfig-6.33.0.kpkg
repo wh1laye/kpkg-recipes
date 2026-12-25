@@ -4,8 +4,9 @@ DESCRIPTION="knotifyconfig for the KDE Plasma stack"
 LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
 SRC_URI="https://github.com/KDE/knotifyconfig/archive/refs/tags/v6.33.0.tar.gz -> knotifyconfig-6.33.0.tar.gz"
 SHA256="b78b2793644bc60864f38093c5d9fee0c08150c5441c6acb473dac3e550421f3"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/libcanberra libs/extra-cmake-modules libs/kcompletion libs/kconfig libs/ki18n libs/kio libs/qtbase libs/qtmultimedia"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/libcanberra libs/extra-cmake-modules libs/kcompletion libs/kconfig libs/ki18n libs/kio libs/qtbase libs/qtmultimedia libs/qttools"
 RDEPEND="libs/libcanberra libs/extra-cmake-modules libs/kcompletion libs/kconfig libs/ki18n libs/kio libs/qtbase libs/qtmultimedia system/glibc"
+BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

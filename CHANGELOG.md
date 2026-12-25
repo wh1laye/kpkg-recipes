@@ -4,6 +4,11 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Added `qttools`, `docbook-xml`, `docbook-xsl`, `libgpg-error`, `libgcrypt`, `libusb`, `libgusb`, `nghttp2`, `libpsl`, `libsoup`, `qrencode` and `cargo-c`
+- Fixed the KDE recipes: added missing dependencies, disabled X11 and Python bindings, disabled unavailable optional backends
+- Fixed `gdk-pixbuf`, `gobject-introspection`, `geocode-glib`, `libsecret`, `glibmm`, `hyprwire`, `wlroots`, `elogind`, `colord` and `upower` build errors
+- Fixed the Python modules: install into the directory of the running interpreter
+- Changed `librsvg` to a vendored source archive built by `tools/vendor-sources.sh`
 - Fixed `libs/glib` and `libs/glib-gir` 2.90.3: added the missing `gvdb` sources
 - Fixed `libs/libxkbcommon` 1.13.3: restored the dependencies and disabled X11
 - Fixed `toolchain/ruby`: removed `--enable-wide-getaddrinfo`

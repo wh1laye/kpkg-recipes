@@ -1,0 +1,22 @@
+PACKAGE=cargo-c
+VERSION=0.10.15
+DESCRIPTION="Cargo subcommand that builds C libraries"
+LICENSE="MIT"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/cargo-c-0.10.15-vendored.tar.gz"
+DEPEND="toolchain/rust toolchain/gcc toolchain/pkgconf system/openssl system/zlib network/curl"
+RDEPEND="system/openssl system/zlib system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  cargo build --release --offline --locked -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  local b
+  for b in cargo-capi cargo-cbuild cargo-cinstall cargo-ctest; do
+    command install -Dm755 "target/release/$b" "$DESTDIR/usr/bin/$b"
+  done
+}

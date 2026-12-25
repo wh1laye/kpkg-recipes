@@ -1,0 +1,21 @@
+PACKAGE=docbook-xsl
+VERSION=1.79.2
+DESCRIPTION="DocBook XSL stylesheets"
+LICENSE="MIT"
+SRC_URI="https://github.com/docbook/xslt10-stylesheets/releases/download/release/1.79.2/docbook-xsl-nons-1.79.2.tar.bz2"
+SHA256="ee8b9eca0b7a8f89075832a2da7534bce8c5478fc8fc2676f512d5d87d832102"
+DEPEND=""
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  command install -d "$DESTDIR/usr/share/xml/docbook/stylesheet/docbook-xsl"
+  cp -r VERSION VERSION.xsl common html xhtml manpages lib params highlighting fo "$DESTDIR/usr/share/xml/docbook/stylesheet/docbook-xsl/"
+}
