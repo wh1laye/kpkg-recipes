@@ -1,0 +1,6 @@
+key=7c574d4a80b66546ebc0937af6da11c7f097035a94fd5487864f3ea5209ea70c
+sha256=4a7a4dda372384ee2d8719bc0e4adbeae806dbb7d8ac33ee535c59e32214bbbc
+package=system/elogind-255.5
+arch=x86_64
+parts=1
+file=system-elogind-255.5-7c574d4a80b66546.kpkbin
