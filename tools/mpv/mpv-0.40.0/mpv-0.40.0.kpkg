@@ -8,6 +8,10 @@ DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/way
 RDEPEND="libs/ffmpeg libs/libass libs/libplacebo libs/wayland libs/libxkbcommon libs/libdrm libs/mesa libs/alsa-lib libs/pulseaudio system/pipewire system/zlib system/glibc"
 BUILD_FLAGS="-Dlua=disabled -Djavascript=disabled -Dx11=disabled -Dwayland=enabled -Dlibmpv=true -Dmanpage-build=disabled"
 
+prepare() {
+  sed -i 's/FF_PROFILE_/AV_PROFILE_/g' demux/demux_mkv.c
+}
+
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
 }

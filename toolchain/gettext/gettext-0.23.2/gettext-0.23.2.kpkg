@@ -1,0 +1,9 @@
+PACKAGE=gettext
+VERSION=0.23.2
+DESCRIPTION="GNU internationalization tools, including msgfmt"
+LICENSE="GPL-3.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://ftp.gnu.org/pub/gnu/gettext/gettext-0.23.2.tar.xz"
+SHA256="86bec63472ae1e7a18871758a1358a9e9776f74643992a0276dd67e36de2da7d"
+DEPEND="toolchain/gcc toolchain/make"
+RDEPEND="system/glibc"
+BUILD_FLAGS="--disable-static --disable-java --disable-csharp --without-emacs"

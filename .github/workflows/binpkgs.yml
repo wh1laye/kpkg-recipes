@@ -1,8 +1,5 @@
 name: binpkgs
 on:
-  push:
-    branches: [master]
-    paths: ['**/*.kpkg', '*/*/*/files/**', 'tools/bin-build.sh', '.github/workflows/binpkgs.yml']
   workflow_dispatch:
     inputs:
       stage3_tag:

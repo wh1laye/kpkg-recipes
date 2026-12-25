@@ -4,6 +4,14 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## [Unreleased]
 
+### 🔧 Build fixes
+- `cups` no longer ships `/var/run`, `ruby` drops `--enable-wide-getaddrinfo`, `networkmanager` and `pango` drop unknown meson options
+- `mpv` builds with FFmpeg 8, `xwayland` builds without GLX, `adwaita-icon-theme` depends on `gtk3`
+- New `toolchain/gettext` provides `msgfmt` for `shared-mime-info`, `gdk-pixbuf` and `gtk3`
+
+### ⚙️ Workflows
+- `binpkgs`, `release` and `recipes` no longer run on push; start them from the Actions tab
+
 ### 📦 Binary packages
 - The `binpkgs` workflow builds new and changed recipes, signs them with `BINPKG_KEY`, keeps the packages in the `binpkgs` release and the signed metadata next to the recipes; `kpkg` installs them as `name-bin`
 

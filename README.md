@@ -27,7 +27,7 @@ category/name/name-version/name-version.kpkg
 
 Categories: `system`, `fs`, `network`, `toolchain`, `build`, `tools`, `libs`, `boot`, `init`, `admin`.
 
-The tree holds **216 recipes**. The release is signed with `minisign`; the public key is `kpkg-recipes.pub`, and `kpkg` trusts it as `/etc/kpkg/recipes.pub`.
+The tree holds **217 recipes**. The release is signed with `minisign`; the public key is `kpkg-recipes.pub`, and `kpkg` trusts it as `/etc/kpkg/recipes.pub`.
 
 ## ✅ Checksums and checks
 
@@ -58,6 +58,8 @@ doas kpkg install ./name-1.0.kpkg
 `kpkg install rust` compiles from source, `kpkg install rust-bin` downloads the signed binary. The **binpkgs** workflow builds only new and changed recipes uploads them to the `binpkgs` release, and commits only the signed `name-version.kpkbin.meta` next to each recipe. Unused files are removed after 14 days.
 
 Setup, once: run `minisign -G -W -E -p binhost.pub -s binhost.key`, put the whole `binhost.key` into the repository secret `BINPKG_KEY`, and commit `binhost.pub` to Kryonux as `kpkg/etc/kpkg/binhost.pub`.
+
+Commits do not start any workflow in this repository. Start **recipes**, **binpkgs** and **release** from the Actions tab; `recipes` also runs on pull requests. After a push, run **release** so that `kpkg sync` receives the new tree, and **binpkgs** to build the changed packages.
 
 ## ✍️ Writing a recipe
 
