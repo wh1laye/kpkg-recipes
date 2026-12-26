@@ -1,0 +1,21 @@
+PACKAGE=libxslt
+VERSION=1.1.39
+DESCRIPTION="XSLT processing library"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libx/libxslt/libxslt_1.1.39.orig.tar.xz -> libxslt-1.1.39.tar.xz"
+SHA256="2a20ad621148339b0759c4d4e96719362dee64c9a096dbba625ba053846349f0"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/libxml2"
+RDEPEND="libs/libxml2 system/glibc"
+BUILD_FLAGS="--disable-static --without-python --without-crypto"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

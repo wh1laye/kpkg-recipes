@@ -4,6 +4,8 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Added `libs/libxslt` 1.1.39 and `libs/attr` 2.5.2 for `kdoctools` and `kfilemetadata`
+- Fixed `libs/glib-gir`: disabled `libmount`; `libs/shared-mime-info`: the MIME database is now generated
 - Added `libs/giflib` 5.2.2 and `libs/perl-uri` 5.31; updated `libs/pcre2` to 10.45
 - Fixed `glibmm`, `sway`, `prison`, `kstatusnotifieritem`, `hyprgraphics`, `kdoctools`, `xdg-desktop-portal-wlr` and the missing Qt Quick dependencies
 - Added `libs/duktape` 2.7.0 and `libs/pygobject` 3.50.0

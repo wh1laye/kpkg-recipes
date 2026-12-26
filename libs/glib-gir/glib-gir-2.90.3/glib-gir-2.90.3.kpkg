@@ -13,7 +13,7 @@ prepare() {
 }
 
 configure() {
-  meson setup build glib-2.90.3 --prefix=/usr --libdir=lib --buildtype=release -Dintrospection=enabled -Dtests=false
+  meson setup build glib-2.90.3 --prefix=/usr --libdir=lib --buildtype=release -Dintrospection=enabled -Dlibmount=disabled -Dtests=false
 }
 
 build() {
