@@ -1,6 +1,6 @@
-key=cd574e66e429b5855208f089cda523f5cebfe5431c6d6366c235e9d5b0fb5948
-sha256=b6746e2bc0346936d95540690a517e780d99275d76b25f48c5fce9a292fbe7de
+key=7a92dd3519e0d34df3c37338b3c939bccbb2d8a10a6afc18ecf6bcc5bd9325c0
+sha256=429645a509c415e6b50e8df537cd078f9d609beb1828a74105fb41fe5c979efe
 package=libs/ktexttemplate-6.33.0
 arch=x86_64
 parts=1
-file=libs-ktexttemplate-6.33.0-cd574e66e429b585.kpkbin
+file=libs-ktexttemplate-6.33.0-7a92dd3519e0d34d.kpkbin

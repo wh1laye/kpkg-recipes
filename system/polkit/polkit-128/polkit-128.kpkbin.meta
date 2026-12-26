@@ -1,0 +1,6 @@
+key=72fa7d558a80d8ce2780ba514263c8aa2a7b4851e9cb5375413cbc5f115c119e
+sha256=88b6caf74a045a705adb94b5167bc1cbdd77b600c1dbb6d4436a385b79f268cb
+package=system/polkit-128
+arch=x86_64
+parts=1
+file=system-polkit-128-72fa7d558a80d8ce.kpkbin

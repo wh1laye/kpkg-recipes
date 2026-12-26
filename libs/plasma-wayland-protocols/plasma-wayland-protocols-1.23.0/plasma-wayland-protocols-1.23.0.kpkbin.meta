@@ -1,6 +1,6 @@
-key=cf586d8ac32537e44611f634220ea9a138e41f57c5effa8093ba819f5de0ede2
-sha256=ad2cbd578b1c8342cf87bc75190fef2833eb0b9015daa977887fa3f2c9572ff1
+key=cbd601369f3fd036691522e21b8796f7b708b856ada510498a925fdd93aa22c1
+sha256=5fc43d878125cf32ddaf5ec89681dbd9602df833ff7d579dafd4e852d6c3f3ad
 package=libs/plasma-wayland-protocols-1.23.0
 arch=x86_64
 parts=1
-file=libs-plasma-wayland-protocols-1.23.0-cf586d8ac32537e4.kpkbin
+file=libs-plasma-wayland-protocols-1.23.0-cbd601369f3fd036.kpkbin

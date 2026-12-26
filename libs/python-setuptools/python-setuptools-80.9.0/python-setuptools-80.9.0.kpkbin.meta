@@ -1,6 +1,6 @@
-key=6b44bc04f3c9442e89d4ed4c5cd742b742996d24b0cf4499422777eab97d6239
-sha256=77638cdb4a5aec7db32efcdf8bd24d6bb65981d083fdb54452454fabfc3f55b5
+key=fe5c18fa175b42e516b84bf292355cf8bcab793ad5bbaadc142d249577b51f94
+sha256=05b6d8635cb16806ef9919561d6106b4f9551c9742cff51c89b6caa6ae2e6404
 package=libs/python-setuptools-80.9.0
 arch=x86_64
 parts=1
-file=libs-python-setuptools-80.9.0-6b44bc04f3c9442e.kpkbin
+file=libs-python-setuptools-80.9.0-fe5c18fa175b42e5.kpkbin

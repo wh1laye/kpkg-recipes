@@ -1,0 +1,6 @@
+key=e4d2bf3a21f59d9c49f53e7e221e0bfb4ed8413aae3970fa85468ceaa7d6fd9e
+sha256=7e80c7ef8d0b00b91b10d1984e3e799121fc9b590d464e8a6c3c205b05e82de1
+package=libs/kconfig-6.33.0
+arch=x86_64
+parts=1
+file=libs-kconfig-6.33.0-e4d2bf3a21f59d9c.kpkbin
