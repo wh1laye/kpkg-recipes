@@ -1,0 +1,23 @@
+PACKAGE=giflib
+VERSION=5.2.2
+DESCRIPTION="GIF image library"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/giflib/giflib_5.2.2.orig.tar.gz"
+SHA256="be7ffbd057cadebe2aa144542fd90c6838c6a083b5e8a9048b8ee3b66b29d5fb"
+DEPEND="toolchain/gcc toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make libgif.so
+}
+
+install() {
+  command install -Dm755 libgif.so "$DESTDIR/usr/lib/libgif.so.7.2.0"
+  ln -s libgif.so.7.2.0 "$DESTDIR/usr/lib/libgif.so.7"
+  ln -s libgif.so.7.2.0 "$DESTDIR/usr/lib/libgif.so"
+  command install -Dm644 gif_lib.h "$DESTDIR/usr/include/gif_lib.h"
+}

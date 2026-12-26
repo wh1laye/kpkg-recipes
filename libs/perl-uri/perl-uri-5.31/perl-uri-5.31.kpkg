@@ -1,0 +1,21 @@
+PACKAGE=perl-uri
+VERSION=5.31
+DESCRIPTION="Perl URI handling modules"
+LICENSE="Artistic-1.0-Perl OR GPL-1.0-or-later"
+SRC_URI="https://github.com/libwww-perl/URI/archive/refs/tags/v5.31.tar.gz -> URI-5.31.tar.gz"
+SHA256="cfc00f1ab568d7f6e0e103ddb0154296214cde874197683ced41b0cb03d6c448"
+DEPEND="toolchain/perl"
+RDEPEND="toolchain/perl system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  command install -d "$DESTDIR$(perl -MConfig -e 'print $Config{vendorlib} || $Config{privlib}')"
+  cp -r lib/. "$DESTDIR$(perl -MConfig -e 'print $Config{vendorlib} || $Config{privlib}')/"
+}

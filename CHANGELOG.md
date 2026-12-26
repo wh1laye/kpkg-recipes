@@ -4,6 +4,8 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Added `libs/giflib` 5.2.2 and `libs/perl-uri` 5.31; updated `libs/pcre2` to 10.45
+- Fixed `glibmm`, `sway`, `prison`, `kstatusnotifieritem`, `hyprgraphics`, `kdoctools`, `xdg-desktop-portal-wlr` and the missing Qt Quick dependencies
 - Added `libs/duktape` 2.7.0 and `libs/pygobject` 3.50.0
 - Fixed `docbook-xml`, `cargo-c`, `libgcrypt`, `glibmm`, `gdk-pixbuf`, `python-setuptools`, `qttools`, `wlroots`, `polkit`, `libgweather` and `xdg-desktop-portal` build errors
 - Added `qttools`, `docbook-xml`, `docbook-xsl`, `libgpg-error`, `libgcrypt`, `libusb`, `libgusb`, `nghttp2`, `libpsl`, `libsoup`, `qrencode` and `cargo-c`
