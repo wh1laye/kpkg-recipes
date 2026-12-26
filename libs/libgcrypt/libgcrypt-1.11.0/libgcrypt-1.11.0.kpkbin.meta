@@ -1,0 +1,6 @@
+key=041b1ab3ef5bfd93abd4f45d128d5d8091633bd1c7da6e9f49ea2af3e0d8c5c3
+sha256=1153f19aba89cd352139da4ba642c5a7aec337b1ab11805fd56413aa7b960197
+package=libs/libgcrypt-1.11.0
+arch=x86_64
+parts=1
+file=libs-libgcrypt-1.11.0-041b1ab3ef5bfd93.kpkbin
