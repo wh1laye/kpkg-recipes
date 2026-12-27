@@ -1,6 +1,6 @@
-key=6b25f554a42b008739b0197facb0b7d471013d09ec5640d13ffcd2d99b42da9d
-sha256=e9a8542a7e357ffa743e1feff7098c09acfda3c64584082d7316fae8da8ea48c
+key=2a67f70213ecd87495cf6beb0b63c98b22567c202fafbdeb52eeed7f4df89c67
+sha256=3885490bee45a0b953e3019844470e70aa3a1ef8f2ceb3ba76e733f9bf2bb608
 package=libs/libdrm-2.4.120
 arch=x86_64
 parts=1
-file=libs-libdrm-2.4.120-6b25f554a42b0087.kpkbin
+file=libs-libdrm-2.4.120-2a67f70213ecd874.kpkbin
