@@ -4,6 +4,8 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Enabled the AMD and Nouveau parts of `libdrm` for Mesa
+
 - Fixed the `mesa` configure quoting and the `libgee` build with GCC 14
 - Fixed the `mesa`, `p11-kit`, `iso-codes`, `vala` and `brightnessctl` builds and added `llvm18` for Mesa
 - Added Vulkan, SPIR-V, SDL3, p11-kit, LMDB, iso-codes, elfutils, ALSA UCM and Vala support libraries
