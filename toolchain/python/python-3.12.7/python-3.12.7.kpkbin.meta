@@ -1,6 +1,6 @@
-key=b5ccb63fa6411c26fcec75c3b7ade232680b5bef4fdd68d60fb5682e345e7d9e
-sha256=2031b712acf64493670f1a2083000ae97722e04a956a3596e3cfab2f989f6bb4
+key=8a186df8740ff6c789cd24a740f2a0c980a2cc6d2928b2267a72084818991317
+sha256=f2370232b4d0e498a6cee0c12adabb5224b26a7d3fa359856eb98041acf648ae
 package=toolchain/python-3.12.7
 arch=x86_64
 parts=1
-file=toolchain-python-3.12.7-b5ccb63fa6411c26.kpkbin
+file=toolchain-python-3.12.7-8a186df8740ff6c7.kpkbin
