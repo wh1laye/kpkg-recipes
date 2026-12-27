@@ -1,0 +1,6 @@
+key=1804ef880fa19a4a797292d65abd55b0a6fa8db6ed6d90c84c0e9a31a3f014f5
+sha256=95538006a62380733edf83eb7b8b28ff98424b8a2cd97c646ce8f527b0573494
+package=tools/hyprlock-0.9.8
+arch=x86_64
+parts=1
+file=tools-hyprlock-0.9.8-1804ef880fa19a4a.kpkbin
