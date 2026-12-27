@@ -4,6 +4,8 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- `tools/bin-build.sh` refreshes the base `python` and `meson` first: the stale `_ctypes` of the stage3 crashed `firefox` and `zen-browser`
+- Added `libXfixes`, `libXrender`, `libXcursor`, `libei`, `python-attrs` and `sassc`; fixed `sqlite` (FTS5), `graphene`, `gtk4`, `hyprtoolkit`, `hyprland`, `hyprpaper`, `xdg-desktop-portal-hyprland`, `kwallet` and the `ki18n` dependents
 - Fixed `pango` with fontconfig 2.15, `gnome-autoar` with the base meson, `tinysparql` and `gdm`; added `libs/libstemmer` and `libs/dconf`
 - Updated `libs/pango` to 1.58.0 and `libs/cairo` to 1.18.4 for `gtk4`; added `libtiff`, `libarchive`, `perl-xml-parser`, `intltool` and `glaze`
 - Fixed `icu`, `gtk4`, `gnome-autoar`, `accountsservice`, `kwallet`, `pavucontrol`, `hyprtoolkit` and `hyprland`; `toolchain/python` now depends on `libs/libffi`

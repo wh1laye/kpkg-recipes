@@ -4,7 +4,7 @@ DESCRIPTION="baloo for the KDE Plasma stack"
 LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
 SRC_URI="https://github.com/KDE/baloo/archive/refs/tags/v6.33.0.tar.gz -> baloo-6.33.0.tar.gz"
 SHA256="82fb47c6e0eeda2ac584be31cc509cd2aba51a566f8c88b877687fe3f39cd68e"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/kcrash libs/kdbusaddons libs/kfilemetadata libs/ki18n libs/kidletime libs/kio libs/solid libs/qtbase libs/qtdeclarative libs/qttools"
+DEPEND="toolchain/gettext toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/kcrash libs/kdbusaddons libs/kfilemetadata libs/ki18n libs/kidletime libs/kio libs/solid libs/qtbase libs/qtdeclarative libs/qttools"
 RDEPEND="libs/extra-cmake-modules libs/kconfig libs/kcoreaddons libs/kcrash libs/kdbusaddons libs/kfilemetadata libs/ki18n libs/kidletime libs/kio libs/solid libs/qtbase libs/qtdeclarative system/glibc"
 BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 

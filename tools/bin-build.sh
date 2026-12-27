@@ -26,6 +26,12 @@ order=$(for p in "${!FILE[@]}"; do
   for d in ${DEPS[$p]}; do [ -z "${FILE[$d]:-}" ] || echo "$d $p"; done
 done | LC_ALL=C sort | tsort 2>/dev/null)
 
+for p in toolchain/python toolchain/meson; do
+  [ -n "${FILE[$p]:-}" ] || continue
+  $KPKG unhold "${p##*/}" >/dev/null 2>&1
+  $KPKG --allow-root-build --no-strict-sandbox install -y -o --bin --rebuild "$p" > "$LOGS/base_${p##*/}.log" 2>&1 || { tail -n 30 "$LOGS/base_${p##*/}.log"; echo "failed to refresh $p" >&2; exit 1; }
+done
+
 built=0 failed=0 blocked=0 left=0
 start=$(date +%s)
 for p in $order; do

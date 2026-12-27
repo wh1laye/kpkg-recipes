@@ -7,6 +7,11 @@ SHA256="d5868931dc485fd2e798717ce885bc62abd1e00796ff921f31e1903147bff3bf"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/llvm libs/hyprlang libs/hyprtoolkit libs/hyprutils libs/hyprwayland-scanner libs/hyprwire libs/libdrm libs/pixman libs/wayland"
 RDEPEND="libs/hyprlang libs/hyprtoolkit libs/hyprutils libs/hyprwayland-scanner libs/hyprwire libs/libdrm libs/pixman libs/wayland system/glibc"
 
+prepare() {
+  sed -i 's/m_settings.append_range(std::move(s));/for (auto\& x : s) m_settings.emplace_back(std::move(x));/' src/config/WallpaperMatcher.cpp
+  sed -i '/^  OpenGL$/d' CMakeLists.txt
+}
+
 configure() {
   export CC=clang CXX=clang++
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

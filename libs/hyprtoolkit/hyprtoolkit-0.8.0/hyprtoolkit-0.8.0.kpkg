@@ -9,6 +9,9 @@ RDEPEND="libs/mesa libs/hyprwayland-scanner libs/aquamarine libs/hyprutils libs/
 
 prepare() {
   sed -i 's/OpenGL::OpenGL/OpenGL::GLES3/g' CMakeLists.txt
+  sed -i 's/value_or({ 0, 0 })/value_or(Vector2D{0, 0})/g' src/element/columnLayout/ColumnLayout.cpp src/element/rowLayout/RowLayout.cpp
+  sed -i 's/\bSPixelBuffer\b/Hyprtoolkit::SPixelBuffer/g' src/screencopy/WaylandScreencopyFrame.cpp src/screencopy/WaylandScreencopyFrame.hpp
+  sed -i 's/as default fallback", themeDir.value());/as default fallback", themeDir->size());/; s/parsing inherited theme {}", \*inheritTheme);/parsing inherited theme {}", std::string{inheritName});/' src/system/Icons.cpp
 }
 
 configure() {

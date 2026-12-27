@@ -4,7 +4,7 @@ DESCRIPTION="kdeclarative for the KDE Plasma stack"
 LICENSE="LGPL-2.0-or-later AND GPL-2.0-or-later"
 SRC_URI="https://github.com/KDE/kdeclarative/archive/refs/tags/v6.33.0.tar.gz -> kdeclarative-6.33.0.tar.gz"
 SHA256="e838b85b4d0c59c0ff13224d195b7307bf78dc7a3ab837c23d7395916239f899"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kconfig libs/kglobalaccel libs/kguiaddons libs/ki18n libs/kwidgetsaddons libs/qtbase libs/qtshadertools libs/qttools libs/qtdeclarative"
+DEPEND="toolchain/gettext toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kconfig libs/kglobalaccel libs/kguiaddons libs/ki18n libs/kwidgetsaddons libs/qtbase libs/qtshadertools libs/qttools libs/qtdeclarative"
 RDEPEND="libs/extra-cmake-modules libs/kconfig libs/kglobalaccel libs/kguiaddons libs/ki18n libs/kwidgetsaddons libs/qtbase libs/qtshadertools libs/qtdeclarative system/glibc"
 BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 

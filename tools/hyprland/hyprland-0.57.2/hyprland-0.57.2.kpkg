@@ -4,8 +4,17 @@ DESCRIPTION="hyprland for the Hyprland stack"
 LICENSE="BSD-3-Clause"
 SRC_URI="https://github.com/hyprwm/Hyprland/releases/download/v0.57.2/source-v0.57.2.tar.gz"
 SHA256="34dbec0738ab88c8228caf89385662688ab1601ea58fbe5c60a6b6ab383db46d"
-DEPEND="libs/glaze toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/llvm libs/mesa libs/aquamarine libs/cairo libs/glib libs/glslang libs/hyprcursor libs/hyprgraphics libs/hyprland-protocols libs/hyprlang libs/hyprutils libs/hyprwayland-scanner libs/lcms2 libs/libcanberra libs/libdrm libs/libinput libs/lua libs/muparser libs/pango libs/pixman libs/re2 system/util-linux libs/wayland-protocols libs/wayland libs/libX11 libs/libxkbcommon"
-RDEPEND="libs/mesa libs/aquamarine libs/cairo libs/glib libs/glslang libs/hyprcursor libs/hyprgraphics libs/hyprland-protocols libs/hyprlang libs/hyprutils libs/hyprwayland-scanner libs/lcms2 libs/libcanberra libs/libdrm libs/libinput libs/lua libs/muparser libs/pango libs/pixman libs/re2 system/util-linux libs/wayland-protocols libs/wayland libs/libX11 libs/libxkbcommon system/glibc"
+DEPEND="libs/hyprwire libs/libXcursor libs/libei libs/glaze toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/llvm libs/mesa libs/aquamarine libs/cairo libs/glib libs/glslang libs/hyprcursor libs/hyprgraphics libs/hyprland-protocols libs/hyprlang libs/hyprutils libs/hyprwayland-scanner libs/lcms2 libs/libcanberra libs/libdrm libs/libinput libs/lua libs/muparser libs/pango libs/pixman libs/re2 system/util-linux libs/wayland-protocols libs/wayland libs/libX11 libs/libxkbcommon"
+RDEPEND="libs/hyprwire libs/libXcursor libs/libei libs/mesa libs/aquamarine libs/cairo libs/glib libs/glslang libs/hyprcursor libs/hyprgraphics libs/hyprland-protocols libs/hyprlang libs/hyprutils libs/hyprwayland-scanner libs/lcms2 libs/libcanberra libs/libdrm libs/libinput libs/lua libs/muparser libs/pango libs/pixman libs/re2 system/util-linux libs/wayland-protocols libs/wayland libs/libX11 libs/libxkbcommon system/glibc"
+BUILD_FLAGS="-DNO_XWAYLAND=ON"
+
+prepare() {
+  sed -i 's/std::string{"0x"} + value)/std::string{"0x"} + std::string{value})/' src/config/shared/parserUtils/ParserUtils.cpp
+  sed -i 's/std::ranges::starts_with(str_view, prefixes)/std::ranges::equal(str_view | std::views::take(std::string_view{prefixes}.size()), std::string_view{prefixes})/' src/helpers/MiscFunctions.cpp
+  sed -i 's/request\.subview(i, 2)/std::string_view{request}.substr(i, 2)/' src/ipc/s1/S1.cpp
+  sed -i '/return ev\.visit(/,/^    });/{s/return ev\.visit(/return std::visit(/;s/^    });/    }, ev);/}' src/keybinds/Key.cpp
+  sed -i 's/requestedModes\.insert_range(requestedModes\.end(), sortedModes | std::views::reverse);/std::ranges::copy(sortedModes | std::views::reverse, std::back_inserter(requestedModes));/' src/output/Monitor.cpp
+}
 
 configure() {
   export CC=clang CXX=clang++

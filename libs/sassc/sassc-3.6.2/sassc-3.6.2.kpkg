@@ -1,0 +1,20 @@
+PACKAGE=sassc
+VERSION=3.6.2
+DESCRIPTION="Sass CSS compiler"
+LICENSE="MIT"
+SRC_URI="https://github.com/sass/sassc/archive/refs/tags/3.6.2.tar.gz -> sassc-3.6.2.tar.gz https://github.com/sass/libsass/archive/refs/tags/3.6.6.tar.gz -> libsass-3.6.6.tar.gz"
+SHA256="608dc9002b45a91d11ed59e352469ecc05e4f58fc1259fc9a9f5b8f0f8348a03 11f0bb3709a4f20285507419d7618f3877a425c0131ea8df40fe6196129df15d"
+DEPEND="toolchain/gcc toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  true
+}
+
+build() {
+  make -C sassc-3.6.2 -j"${JOBS:-$(nproc)}" SASS_LIBSASS_PATH="$PWD/libsass-3.6.6" BUILD=static SASSC_VERSION=3.6.2 LIBSASS_VERSION=3.6.6
+}
+
+install() {
+  command install -Dm755 sassc-3.6.2/bin/sassc "$DESTDIR/usr/bin/sassc"
+}

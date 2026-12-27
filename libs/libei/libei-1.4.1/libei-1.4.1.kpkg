@@ -1,0 +1,20 @@
+PACKAGE=libei
+VERSION=1.4.1
+DESCRIPTION="Emulated input library"
+LICENSE="MIT"
+SRC_URI="https://gitlab.freedesktop.org/libinput/libei/-/archive/1.4.1/libei-1.4.1.tar.gz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/python libs/python-jinja libs/python-attrs libs/libevdev"
+RDEPEND="libs/libevdev system/glibc"
+BUILD_FLAGS="-Dtests=disabled -Dliboeffis=disabled"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}
