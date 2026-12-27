@@ -1,0 +1,21 @@
+PACKAGE=sdl3
+VERSION=3.4.22
+DESCRIPTION="Simple DirectMedia Layer for games"
+LICENSE="Zlib"
+SRC_URI="https://github.com/libsdl-org/SDL/archive/refs/tags/release-3.4.22.tar.gz -> sdl3-3.4.22.tar.gz"
+SHA256="57f2e10625fcc9190e3393d1c28dc9162e86c72414c50fff679d3e3c3519c349"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/wayland libs/wayland-protocols libs/libxkbcommon libs/alsa-lib system/pipewire libs/pulseaudio libs/mesa system/eudev system/dbus"
+RDEPEND="libs/wayland libs/wayland-protocols libs/libxkbcommon libs/alsa-lib system/pipewire libs/pulseaudio libs/mesa system/eudev system/dbus system/glibc"
+BUILD_FLAGS="-DSDL_X11=OFF -DSDL_TESTS=OFF -DSDL_TEST_LIBRARY=OFF"
+
+configure() {
+  cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

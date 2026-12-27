@@ -1,0 +1,21 @@
+PACKAGE=cli11
+VERSION=2.7.2
+DESCRIPTION="Command line parser for C++"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/CLIUtils/CLI11/archive/refs/tags/v2.7.2.tar.gz -> cli11-2.7.2.tar.gz"
+SHA256="46eef3101da70852ec7af026e09d485ccee81813331c8c6052d39344443b83da"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
+RDEPEND="system/glibc"
+BUILD_FLAGS="-DCLI11_BUILD_TESTS=OFF -DCLI11_BUILD_EXAMPLES=OFF"
+
+configure() {
+  cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

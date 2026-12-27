@@ -1,0 +1,21 @@
+PACKAGE=wine
+VERSION=10.0
+DESCRIPTION="Run 64 bit Windows programs"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://github.com/wine-mirror/wine/archive/refs/tags/wine-10.0.tar.gz -> wine-10.0.tar.gz"
+SHA256="b3edf134a5698d55bd210f11c3ae833c943abcece75810f6aa8cbd7a9f293ff7"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/flex toolchain/bison libs/wayland libs/wayland-protocols libs/libxkbcommon libs/mesa libs/freetype libs/fontconfig libs/vulkan-loader libs/alsa-lib libs/pulseaudio system/dbus"
+RDEPEND="libs/wayland libs/wayland-protocols libs/libxkbcommon libs/mesa libs/freetype libs/fontconfig libs/vulkan-loader libs/alsa-lib libs/pulseaudio system/dbus system/glibc"
+BUILD_FLAGS="--enable-win64 --without-mingw --without-x --with-wayland --disable-tests"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

@@ -1,0 +1,20 @@
+PACKAGE=vala
+VERSION=0.56.18
+DESCRIPTION="Vala compiler"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://download.gnome.org/sources/vala/0.56/vala-0.56.18.tar.xz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/flex toolchain/bison libs/glib"
+RDEPEND="libs/glib system/glibc"
+BUILD_FLAGS="--disable-valadoc"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

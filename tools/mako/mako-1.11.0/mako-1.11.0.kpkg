@@ -1,0 +1,21 @@
+PACKAGE=mako
+VERSION=1.11.0
+DESCRIPTION="Notification daemon for Wayland"
+LICENSE="MIT"
+SRC_URI="https://github.com/emersion/mako/archive/refs/tags/v1.11.0.tar.gz -> mako-1.11.0.tar.gz"
+SHA256="72d11d3fca20a3dfbca0107ff875eace479751be0cf2ddd1dd5bafa131ac7282"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/wayland libs/wayland-protocols libs/cairo libs/pango libs/gdk-pixbuf system/elogind system/dbus"
+RDEPEND="libs/wayland libs/wayland-protocols libs/cairo libs/pango libs/gdk-pixbuf system/elogind system/dbus system/glibc"
+BUILD_FLAGS="-Dsd-bus-provider=libelogind -Dman-pages=disabled"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

@@ -1,0 +1,20 @@
+PACKAGE=libgee
+VERSION=0.20.6
+DESCRIPTION="Collection library for Vala"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://download.gnome.org/sources/libgee/0.20/libgee-0.20.6.tar.xz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/vala libs/glib"
+RDEPEND="libs/glib system/glibc"
+BUILD_FLAGS="--disable-introspection"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

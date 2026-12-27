@@ -1,0 +1,21 @@
+PACKAGE=slurp
+VERSION=1.5.0
+DESCRIPTION="Region selector for Wayland"
+LICENSE="MIT"
+SRC_URI="https://github.com/emersion/slurp/archive/refs/tags/v1.5.0.tar.gz -> slurp-1.5.0.tar.gz"
+SHA256="0fa880d4a93e1c795e3b5929fbea47546df0955bea34fc2f7ffeb1751678f663"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/wayland libs/wayland-protocols libs/cairo libs/libxkbcommon"
+RDEPEND="libs/wayland libs/wayland-protocols libs/cairo libs/libxkbcommon system/glibc"
+BUILD_FLAGS="-Dman-pages=disabled"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

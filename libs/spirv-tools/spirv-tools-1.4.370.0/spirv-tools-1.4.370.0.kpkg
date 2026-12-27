@@ -1,0 +1,21 @@
+PACKAGE=spirv-tools
+VERSION=1.4.370.0
+DESCRIPTION="SPIR-V optimizer and validator"
+LICENSE="Apache-2.0"
+SRC_URI="https://github.com/KhronosGroup/SPIRV-Tools/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz -> spirv-tools-1.4.370.0.tar.gz"
+SHA256="0be17a836252c1337b9a9a77a77d3d9fcc7bf6f6c9b13b8c5106639b96a838a7"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/python libs/spirv-headers"
+RDEPEND="libs/spirv-headers system/glibc"
+BUILD_FLAGS="-DSPIRV-Headers_SOURCE_DIR=/usr -DSPIRV_SKIP_TESTS=ON -DBUILD_SHARED_LIBS=ON -DSPIRV_WERROR=OFF"
+
+configure() {
+  cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

@@ -1,0 +1,20 @@
+PACKAGE=pamixer
+VERSION=1.6
+DESCRIPTION="PulseAudio command line mixer"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://github.com/cdemoulins/pamixer/archive/refs/tags/1.6.tar.gz -> pamixer-1.6.tar.gz"
+SHA256="8b7199e495dc19b190f8f02ace8782f533266a4bd7c7d3cf6f4cf09b2de13e71"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/pulseaudio libs/cxxopts"
+RDEPEND="libs/pulseaudio libs/cxxopts system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

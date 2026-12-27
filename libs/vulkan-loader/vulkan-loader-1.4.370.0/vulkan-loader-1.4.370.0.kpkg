@@ -1,0 +1,21 @@
+PACKAGE=vulkan-loader
+VERSION=1.4.370.0
+DESCRIPTION="Vulkan driver loader"
+LICENSE="Apache-2.0"
+SRC_URI="https://github.com/KhronosGroup/Vulkan-Loader/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz -> vulkan-loader-1.4.370.0.tar.gz"
+SHA256="9cee8f35624609197e5d9893867bd49b6be2c527099925bf782c916883abaff3"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/python libs/vulkan-headers libs/wayland"
+RDEPEND="libs/vulkan-headers libs/wayland system/glibc"
+BUILD_FLAGS="-DBUILD_WSI_XCB_SUPPORT=OFF -DBUILD_WSI_XLIB_SUPPORT=OFF -DBUILD_WSI_XLIB_XRANDR_SUPPORT=OFF"
+
+configure() {
+  cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

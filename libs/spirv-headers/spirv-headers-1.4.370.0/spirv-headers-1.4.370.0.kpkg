@@ -1,0 +1,20 @@
+PACKAGE=spirv-headers
+VERSION=1.4.370.0
+DESCRIPTION="SPIR-V headers"
+LICENSE="MIT"
+SRC_URI="https://github.com/KhronosGroup/SPIRV-Headers/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz -> spirv-headers-1.4.370.0.tar.gz"
+SHA256="81774784df75dbb93a5eb0561e66e90f656bf412f5ddd232cce7360e13fe0263"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

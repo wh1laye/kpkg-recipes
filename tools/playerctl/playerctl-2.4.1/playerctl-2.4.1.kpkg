@@ -1,0 +1,21 @@
+PACKAGE=playerctl
+VERSION=2.4.1
+DESCRIPTION="Media player control"
+LICENSE="LGPL-3.0-or-later"
+SRC_URI="https://github.com/altdesktop/playerctl/archive/refs/tags/v2.4.1.tar.gz -> playerctl-2.4.1.tar.gz"
+SHA256="75957ad5071956f563542c7557af16a57e40b4a7f66bc9b6373d022ec5eef548"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib"
+RDEPEND="libs/glib system/glibc"
+BUILD_FLAGS="-Dintrospection=false -Dgtk-doc=false -Dbash-completions=false -Dzsh-completions=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

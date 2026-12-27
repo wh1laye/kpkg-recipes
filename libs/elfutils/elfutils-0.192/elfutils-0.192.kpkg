@@ -1,0 +1,20 @@
+PACKAGE=elfutils
+VERSION=0.192
+DESCRIPTION="ELF object file libraries"
+LICENSE="LGPL-3.0-or-later OR GPL-2.0-or-later"
+SRC_URI="https://sourceware.org/elfutils/ftp/0.192/elfutils-0.192.tar.bz2"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/m4 system/zlib system/bzip2 system/xz-utils"
+RDEPEND="system/zlib system/bzip2 system/xz-utils system/glibc"
+BUILD_FLAGS="--disable-debuginfod --disable-libdebuginfod --disable-werror --disable-nls"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

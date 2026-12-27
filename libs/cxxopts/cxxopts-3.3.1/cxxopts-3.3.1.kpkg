@@ -1,0 +1,21 @@
+PACKAGE=cxxopts
+VERSION=3.3.1
+DESCRIPTION="Command line parser for C++"
+LICENSE="MIT"
+SRC_URI="https://github.com/jarro2783/cxxopts/archive/refs/tags/v3.3.1.tar.gz -> cxxopts-3.3.1.tar.gz"
+SHA256="3bfc70542c521d4b55a46429d808178916a579b28d048bd8c727ee76c39e2072"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
+RDEPEND="system/glibc"
+BUILD_FLAGS="-DCXXOPTS_BUILD_TESTS=OFF -DCXXOPTS_BUILD_EXAMPLES=OFF"
+
+configure() {
+  cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

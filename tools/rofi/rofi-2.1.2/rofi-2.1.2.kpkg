@@ -1,0 +1,21 @@
+PACKAGE=rofi
+VERSION=2.1.2
+DESCRIPTION="Application launcher and switcher"
+LICENSE="MIT"
+SRC_URI="https://github.com/davatorium/rofi/releases/download/2.1.2/rofi-2.1.2.tar.xz"
+SHA256="c56efd8fa64c20c847d9cfeac6ffbc94190196e7c8b64104b90fe7b57c679555"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/flex toolchain/bison libs/glib libs/cairo libs/pango libs/gdk-pixbuf libs/wayland libs/wayland-protocols libs/libxkbcommon"
+RDEPEND="libs/glib libs/cairo libs/pango libs/gdk-pixbuf libs/wayland libs/wayland-protocols libs/libxkbcommon system/glibc"
+BUILD_FLAGS="-Dxcb=disabled -Dwayland=enabled -Dcheck=disabled"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

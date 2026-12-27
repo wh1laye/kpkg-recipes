@@ -1,0 +1,19 @@
+PACKAGE=iso-codes
+VERSION=4.18.0
+DESCRIPTION="ISO country and language code lists"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/v4.18.0/iso-codes-v4.18.0.tar.gz -> iso-codes-4.18.0.tar.gz"
+DEPEND="toolchain/meson toolchain/ninja toolchain/python toolchain/gettext"
+RDEPEND="system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

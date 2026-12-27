@@ -1,0 +1,21 @@
+PACKAGE=gamemode
+VERSION=1.8.2
+DESCRIPTION="CPU and GPU performance mode for games"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/FeralInteractive/gamemode/archive/refs/tags/1.8.2.tar.gz -> gamemode-1.8.2.tar.gz"
+SHA256="2b4a20894822caf04767af6a1601130d6b718fc30b8a77895607341b1674740f"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/inih system/dbus system/elogind"
+RDEPEND="libs/inih system/dbus system/elogind system/glibc"
+BUILD_FLAGS="-Dwith-sd-bus-provider=elogind -Dwith-systemd-user-unit=false -Dwith-systemd-group=false -Dwith-examples=false -Dwith-util=true"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

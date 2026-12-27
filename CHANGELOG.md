@@ -4,6 +4,13 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Added Vulkan, SPIR-V, SDL3, p11-kit, LMDB, iso-codes, elfutils, ALSA UCM and Vala support libraries
+- Added rofi, mako, swaync, slurp, grim, brightnessctl, playerctl, pamixer, quickshell, gamemode and wine
+- Built Mesa with Intel, AMD and Nouveau drivers and Vulkan
+- Fixed Python semaphores so Firefox and Zen can configure, and added missing dependencies to KDE and GNOME recipes
+
+## Unreleased
+
 - `tools/bin-build.sh` refreshes the base `python` and `meson` first: the stale `_ctypes` of the stage3 crashed `firefox` and `zen-browser`
 - Added `libXfixes`, `libXrender`, `libXcursor`, `libei`, `python-attrs` and `sassc`; fixed `sqlite` (FTS5), `graphene`, `gtk4`, `hyprtoolkit`, `hyprland`, `hyprpaper`, `xdg-desktop-portal-hyprland`, `kwallet` and the `ki18n` dependents
 - Fixed `pango` with fontconfig 2.15, `gnome-autoar` with the base meson, `tinysparql` and `gdm`; added `libs/libstemmer` and `libs/dconf`

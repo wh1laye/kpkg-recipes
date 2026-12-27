@@ -1,0 +1,20 @@
+PACKAGE=alsa-ucm-conf
+VERSION=1.2.16.1
+DESCRIPTION="ALSA use case profiles for laptop audio"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/alsa-project/alsa-ucm-conf/archive/refs/tags/v1.2.16.1.tar.gz -> alsa-ucm-conf-1.2.16.1.tar.gz"
+SHA256="cbfa3c34add2b22375536362a42a36b1488c1ee82503117730d62524ff653aa0"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  mkdir -p "$DESTDIR/usr/share/alsa"
+  cp -a ucm2 "$DESTDIR/usr/share/alsa/"
+}

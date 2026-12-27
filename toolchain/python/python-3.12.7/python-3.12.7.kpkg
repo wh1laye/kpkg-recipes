@@ -6,7 +6,7 @@ SRC_URI="https://www.python.org/ftp/python/3.12.7/Python-3.12.7.tar.xz"
 SHA256="24887b92e2afd4a2ac602419ad4b596372f67ac9b077190f459aba390faf5550"
 DEPEND="libs/libffi system/zlib system/bzip2 system/xz-utils system/openssl"
 RDEPEND="libs/libffi system/zlib system/bzip2 system/xz-utils system/openssl"
-BUILD_FLAGS="--enable-shared --without-ensurepip --with-openssl=/usr --with-openssl-rpath=auto"
+BUILD_FLAGS="--enable-shared --without-ensurepip --with-openssl=/usr --with-openssl-rpath=auto ac_cv_posix_semaphores_enabled=yes ac_cv_broken_sem_getvalue=no"
 
 install() {
   unset MAKEFLAGS

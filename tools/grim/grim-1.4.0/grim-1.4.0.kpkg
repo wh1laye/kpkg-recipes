@@ -1,0 +1,21 @@
+PACKAGE=grim
+VERSION=1.4.0
+DESCRIPTION="Screenshot tool for Wayland"
+LICENSE="MIT"
+SRC_URI="https://github.com/emersion/grim/archive/refs/tags/v1.4.0.tar.gz -> grim-1.4.0.tar.gz"
+SHA256="b6786e889ed93568634189a59f6b6429c041bf74883c10e8b6e2ed6772ae7ffb"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/wayland libs/wayland-protocols libs/pixman libs/libpng libs/libjpeg-turbo"
+RDEPEND="libs/wayland libs/wayland-protocols libs/pixman libs/libpng libs/libjpeg-turbo system/glibc"
+BUILD_FLAGS="-Dman-pages=disabled -Dbash-completions=false -Dfish-completions=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}
