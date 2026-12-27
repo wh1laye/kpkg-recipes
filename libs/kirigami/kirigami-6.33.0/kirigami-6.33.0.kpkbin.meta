@@ -1,6 +1,6 @@
-key=cddde682af3d9687475d222d9f158588cc671e7b4fbf1b9731f1c72a39573771
-sha256=3de920dea1487c73bd63fe3b30b967ec3bd62cb85fb5bde75a2a4aa1da2efeb7
+key=70cd46ee8bbfb2fab2b6c6f78ddf3bba228dc95920d237915694e86cc4093fa0
+sha256=aa5e0aef1cac05832946e03ccc4b758c96464e3bc7f9a750971cf3c4cc6eac49
 package=libs/kirigami-6.33.0
 arch=x86_64
 parts=1
-file=libs-kirigami-6.33.0-cddde682af3d9687.kpkbin
+file=libs-kirigami-6.33.0-70cd46ee8bbfb2fa.kpkbin
