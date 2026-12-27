@@ -7,6 +7,10 @@ SHA256="9dc546ec22210bd0a3a3b4b0dff9418fd322ab63b9a8f6205e81fef302e1b8f3"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/llvm libs/mesa libs/hyprwayland-scanner libs/aquamarine libs/hyprutils libs/hyprgraphics libs/hyprlang libs/libxkbcommon libs/pango libs/cairo libs/pixman libs/libdrm libs/abseil-cpp libs/iniparser libs/wayland libs/wayland-protocols"
 RDEPEND="libs/mesa libs/hyprwayland-scanner libs/aquamarine libs/hyprutils libs/hyprgraphics libs/hyprlang libs/libxkbcommon libs/pango libs/cairo libs/pixman libs/libdrm libs/abseil-cpp libs/iniparser libs/wayland system/glibc"
 
+prepare() {
+  sed -i 's/OpenGL::OpenGL/OpenGL::GLES3/g' CMakeLists.txt
+}
+
 configure() {
   export CC=clang CXX=clang++
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

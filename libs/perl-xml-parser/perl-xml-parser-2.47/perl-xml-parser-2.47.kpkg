@@ -1,0 +1,20 @@
+PACKAGE=perl-xml-parser
+VERSION=2.47
+DESCRIPTION="Perl XML parser module"
+LICENSE="Artistic-1.0-Perl OR GPL-1.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libx/libxml-parser-perl/libxml-parser-perl_2.47.orig.tar.gz -> xml-parser-2.47.tar.gz"
+SHA256="ad4aae643ec784f489b956abe952432871a622d4e2b5c619e8855accbfc4d1d8"
+DEPEND="toolchain/gcc toolchain/make toolchain/perl libs/expat"
+RDEPEND="toolchain/perl libs/expat system/glibc"
+
+configure() {
+  perl Makefile.PL INSTALLDIRS=vendor
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

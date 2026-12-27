@@ -1,0 +1,20 @@
+PACKAGE=libarchive
+VERSION=3.7.2
+DESCRIPTION="Multi-format archive and compression library"
+LICENSE="BSD-2-Clause"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/liba/libarchive/libarchive_3.7.2.orig.tar.xz -> libarchive-3.7.2.tar.xz"
+SHA256="04357661e6717b6941682cde02ad741ae4819c67a260593dfb2431861b251acb"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf system/zlib system/bzip2 system/xz-utils libs/zstd"
+RDEPEND="system/zlib system/bzip2 system/xz-utils libs/zstd system/glibc"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --disable-static --without-xml2 --without-expat --without-openssl
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

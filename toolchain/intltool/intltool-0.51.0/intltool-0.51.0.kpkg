@@ -1,0 +1,24 @@
+PACKAGE=intltool
+VERSION=0.51.0
+DESCRIPTION="Internationalization tool collection"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/i/intltool/intltool_0.51.0.orig.tar.gz -> intltool-0.51.0.tar.gz"
+SHA256="67c74d94196b153b774ab9f89b2fa6c6ba79352407037c8c14d5aeb334e959cd"
+DEPEND="toolchain/make toolchain/perl libs/perl-xml-parser toolchain/gettext"
+RDEPEND="toolchain/perl libs/perl-xml-parser toolchain/gettext"
+
+prepare() {
+  sed -i 's:\\\${:\\\$\\{:' intltool-update.in
+}
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}
