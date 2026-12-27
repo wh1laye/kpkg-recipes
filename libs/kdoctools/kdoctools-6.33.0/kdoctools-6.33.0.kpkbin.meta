@@ -1,6 +1,6 @@
-key=a1e25a9e6dc9167d2d0618df7d25b6b26e0f7c3375fea3994e5059073e48120f
-sha256=d2adefd07c516d3f4dd13bb2cd83969fde4caedf5dd105b21544a0690c1a2e0e
+key=f550ff654095e877aae74aab6d2f7914e75537e5a688b28fdf638ffeae8ec627
+sha256=6662bc023da1045a5394393e295fcbb7c5a76b887e0a02de8021e99e0812250b
 package=libs/kdoctools-6.33.0
 arch=x86_64
 parts=1
-file=libs-kdoctools-6.33.0-a1e25a9e6dc9167d.kpkbin
+file=libs-kdoctools-6.33.0-f550ff654095e877.kpkbin
