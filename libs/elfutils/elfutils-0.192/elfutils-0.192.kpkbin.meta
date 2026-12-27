@@ -1,0 +1,6 @@
+key=860b62c9e326f436cfdf8e86bc20de092d6af3cd4e10a61078c6c6bbe7c11555
+sha256=c089f5fe64be080a2e56f9a481e28167f5ab01ff3161a214090f8e4b30bc50cd
+package=libs/elfutils-0.192
+arch=x86_64
+parts=1
+file=libs-elfutils-0.192-860b62c9e326f436.kpkbin
