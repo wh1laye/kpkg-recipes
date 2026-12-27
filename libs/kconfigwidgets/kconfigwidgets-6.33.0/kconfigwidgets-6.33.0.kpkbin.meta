@@ -1,6 +1,6 @@
-key=c3d9a21f7c47406b3f1be7dbd49aa9bfcaef6645846985ee6abe1dbceb16c669
-sha256=1fd85eb01ae858c35d6c004e36a2fc4efc6f42b506ed1fd834ca44969b9fff89
+key=9b5723502857f55717951addbc1c94cc6715f123905ddd0d76018be6abb60271
+sha256=c2b469f5ab178a86494e404a0c0e515dc55eebf6886c323ab2208a4feeeacb62
 package=libs/kconfigwidgets-6.33.0
 arch=x86_64
 parts=1
-file=libs-kconfigwidgets-6.33.0-c3d9a21f7c47406b.kpkbin
+file=libs-kconfigwidgets-6.33.0-9b5723502857f557.kpkbin
