@@ -3,6 +3,7 @@ VERSION=1.4.1
 DESCRIPTION="Emulated input library"
 LICENSE="MIT"
 SRC_URI="https://gitlab.freedesktop.org/libinput/libei/-/archive/1.4.1/libei-1.4.1.tar.gz"
+SHA256="d0e8f18eb3617fbcc3d860bb54a47e17709e94e8e7cb0ae01ae221c67f000872"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/python libs/python-jinja libs/python-attrs libs/libevdev"
 RDEPEND="libs/libevdev system/glibc"
 BUILD_FLAGS="-Dtests=disabled -Dliboeffis=disabled"

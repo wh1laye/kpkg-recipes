@@ -3,6 +3,7 @@ VERSION=6.0.1
 DESCRIPTION="X fixes extension library"
 LICENSE="MIT"
 SRC_URI="https://xorg.freedesktop.org/archive/individual/lib/libXfixes-6.0.1.tar.xz"
+SHA256="b695f93cd2499421ab02d22744458e650ccc88c1d4c8130d60200213abc02d58"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/xorgproto libs/libX11"
 RDEPEND="libs/libX11 system/glibc"
 BUILD_FLAGS="--disable-static"

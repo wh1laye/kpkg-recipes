@@ -3,6 +3,7 @@ VERSION=1.2.3
 DESCRIPTION="X cursor management library"
 LICENSE="MIT"
 SRC_URI="https://xorg.freedesktop.org/archive/individual/lib/libXcursor-1.2.3.tar.xz"
+SHA256="fde9402dd4cfe79da71e2d96bb980afc5e6ff4f8a7d74c159e1966afb2b2c2c0"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/xorgproto libs/libX11 libs/libXfixes libs/libXrender"
 RDEPEND="libs/libX11 libs/libXfixes libs/libXrender system/glibc"
 BUILD_FLAGS="--disable-static"
