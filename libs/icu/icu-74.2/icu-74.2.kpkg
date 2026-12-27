@@ -1,0 +1,23 @@
+PACKAGE=icu
+VERSION=74.2
+DESCRIPTION="International Components for Unicode"
+LICENSE="Unicode-3.0"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/i/icu/icu_74.2.orig.tar.gz -> icu-74.2.tar.gz"
+SHA256="5e4fb11d6a3e6b85afb55de8da8a71538f1d8fd64fce893986b37d60e5bb0091"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf toolchain/python"
+RDEPEND="system/glibc"
+
+configure() {
+  cd source
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --disable-samples --disable-tests
+}
+
+build() {
+  cd source
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  cd source
+  make DESTDIR="$DESTDIR" install
+}

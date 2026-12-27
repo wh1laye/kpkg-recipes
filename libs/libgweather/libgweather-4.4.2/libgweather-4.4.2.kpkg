@@ -1,9 +1,9 @@
 PACKAGE=libgweather
-VERSION=4.0.0
+VERSION=4.4.2
 DESCRIPTION="libgweather library"
 LICENSE="LGPL-2.1-or-later"
-SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/libg/libgweather4/libgweather4_4.0.0.orig.tar.xz"
-SHA256="d7ffbe858ac583a8e4992a2e4dac1861bca2bbf214c87fc0dfce6d763305e99a"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libg/libgweather4/libgweather4_4.4.2.orig.tar.xz"
+SHA256="eb759d99da85fe969f1e83e50216d868bc9f30540775161bc9ce39a55e63add8"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/json-glib libs/geocode-glib libs/libsoup libs/libxml2 libs/pygobject toolchain/gettext"
 RDEPEND="libs/glib libs/json-glib libs/geocode-glib libs/libsoup libs/libxml2 system/glibc"
 BUILD_FLAGS="-Dintrospection=false -Denable_vala=false -Dgtk_doc=false -Dtests=false -Dsoup2=false"

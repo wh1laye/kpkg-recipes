@@ -4,6 +4,8 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Updated `toolchain/meson` to 1.8.5 and `libs/libgweather` to 4.4.2; added `libs/icu` 74.2 and `libs/lm-sensors` 3.6.0
+- Fixed `tinysparql`, `accountsservice`, `network-manager-applet`, `hyprgraphics`, `libcanberra` (Wayland without X11) and `libksysguard`; `firefox` and `zen-browser` now print the Python crash trace
 - Added `libs/libxslt` 1.1.39 and `libs/attr` 2.5.2 for `kdoctools` and `kfilemetadata`
 - Fixed `libs/glib-gir`: disabled `libmount`; `libs/shared-mime-info`: the MIME database is now generated
 - Added `libs/giflib` 5.2.2 and `libs/perl-uri` 5.31; updated `libs/pcre2` to 10.45

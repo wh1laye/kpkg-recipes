@@ -12,7 +12,7 @@ configure() {
 }
 
 build() {
-  export MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=none MOZBUILD_STATE_PATH="$PWD/.mozbuild" SHELL=/bin/bash CC=clang CXX=clang++
+  export PYTHONFAULTHANDLER=1 MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=none MOZBUILD_STATE_PATH="$PWD/.mozbuild" SHELL=/bin/bash CC=clang CXX=clang++
   ./mach build
 }
 

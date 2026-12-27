@@ -1,0 +1,20 @@
+PACKAGE=lm-sensors
+VERSION=3.6.0
+DESCRIPTION="Hardware monitoring library and tools"
+LICENSE="LGPL-2.1-or-later AND GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/l/lm-sensors/lm-sensors_3.6.0.orig.tar.gz -> lm-sensors-3.6.0.tar.gz"
+SHA256="0591f9fa0339f0d15e75326d0365871c2d4e2ed8aa1ff759b3a55d3734b7d197"
+DEPEND="toolchain/gcc toolchain/make toolchain/bison toolchain/flex"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make PREFIX=/usr ETCDIR=/etc BUILD_STATIC_LIB=0
+}
+
+install() {
+  make PREFIX=/usr ETCDIR=/etc MANDIR=/usr/share/man BUILD_STATIC_LIB=0 DESTDIR="$DESTDIR" install
+}
