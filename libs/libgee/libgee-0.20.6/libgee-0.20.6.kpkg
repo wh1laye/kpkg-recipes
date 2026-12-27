@@ -9,7 +9,7 @@ RDEPEND="libs/glib system/glibc"
 BUILD_FLAGS="--disable-introspection"
 
 configure() {
-  ./configure --prefix=/usr --libdir=/usr/lib ${BUILD_FLAGS}
+  CFLAGS="${CFLAGS:--O2} -Wno-incompatible-pointer-types" ./configure --prefix=/usr --libdir=/usr/lib ${BUILD_FLAGS}
 }
 
 build() {

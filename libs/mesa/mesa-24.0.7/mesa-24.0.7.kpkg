@@ -9,7 +9,7 @@ RDEPEND="libs/libdrm libs/wayland libs/wayland-protocols libs/expat system/zlib 
 BUILD_FLAGS="-Dplatforms=wayland -Dgallium-drivers=swrast,virgl,iris,crocus,nouveau,r600,radeonsi -Dvulkan-drivers=amd,intel,swrast -Dglx=disabled -Degl=enabled -Dgles1=disabled -Dgles2=enabled -Dgbm=enabled -Dopengl=true -Dllvm=enabled -Dshared-llvm=enabled -Dshared-glapi=enabled -Dvalgrind=disabled -Dlibunwind=disabled -Dlmsensors=disabled -Dbuild-tests=false -Dgallium-vdpau=disabled -Dgallium-va=disabled -Dgallium-xa=disabled -Dosmesa=false"
 
 configure() {
-  printf '[binaries]\nllvm-config = \'/usr/lib/llvm18/bin/llvm-config\'\n' > llvm18.ini
+  printf "[binaries]\nllvm-config = '/usr/lib/llvm18/bin/llvm-config'\n" > llvm18.ini
   meson setup build --native-file llvm18.ini --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
 }
 
