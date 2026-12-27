@@ -1,0 +1,6 @@
+key=1ee15da594d64ed6031fad3b4693ff88efb655d066b4a750548d7a2b41bd4b0b
+sha256=8f180f03cb0344bd24fc8a94d66c3cb9dd8e2f76a27652dc4e9c1fe0206da628
+package=libs/gtk4-4.24.2
+arch=x86_64
+parts=1
+file=libs-gtk4-4.24.2-1ee15da594d64ed6.kpkbin
