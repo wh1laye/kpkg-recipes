@@ -1,0 +1,6 @@
+key=f1d699ded241d83a44607c19174d05b398977bf1886c68eb3361723dab748977
+sha256=0368edc106c1e84d169f7ffe11ca9f69415fa46fc0505cbc484e23a419fe10be
+package=libs/gtk4-layer-shell-1.3.0
+arch=x86_64
+parts=1
+file=libs-gtk4-layer-shell-1.3.0-f1d699ded241d83a.kpkbin
