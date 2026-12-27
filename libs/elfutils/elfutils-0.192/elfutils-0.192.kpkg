@@ -3,6 +3,7 @@ VERSION=0.192
 DESCRIPTION="ELF object file libraries"
 LICENSE="LGPL-3.0-or-later OR GPL-2.0-or-later"
 SRC_URI="https://sourceware.org/elfutils/ftp/0.192/elfutils-0.192.tar.bz2"
+SHA256="616099beae24aba11f9b63d86ca6cc8d566d968b802391334c91df54eab416b4"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/m4 system/zlib system/bzip2 system/xz-utils"
 RDEPEND="system/zlib system/bzip2 system/xz-utils system/glibc"
 BUILD_FLAGS="--disable-debuginfod --disable-libdebuginfod --disable-werror --disable-nls"

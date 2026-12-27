@@ -3,6 +3,7 @@ VERSION=1.8.3
 DESCRIPTION="Adaptive widgets for GTK 3"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://download.gnome.org/sources/libhandy/1.8/libhandy-1.8.3.tar.xz"
+SHA256="05b497229073ff557f10b326e074c5066f8743a302d4820ab97bcb5cd2dab087"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/vala libs/gtk3 libs/glib libs/fribidi"
 RDEPEND="libs/gtk3 libs/glib libs/fribidi system/glibc"
 BUILD_FLAGS="-Dintrospection=disabled -Dvapi=true -Dtests=false -Dexamples=false -Dglade_catalog=disabled"

@@ -3,6 +3,7 @@ VERSION=0.20.6
 DESCRIPTION="Collection library for Vala"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://download.gnome.org/sources/libgee/0.20/libgee-0.20.6.tar.xz"
+SHA256="1bf834f5e10d60cc6124d74ed3c1dd38da646787fbf7872220b8b4068e476d4d"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/vala libs/glib"
 RDEPEND="libs/glib system/glibc"
 BUILD_FLAGS="--disable-introspection"
