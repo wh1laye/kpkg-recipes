@@ -1,0 +1,6 @@
+key=45cd28819f1bab01dad3bf227bc203ce5970a9beb854bcf999fd538263d172ba
+sha256=81d5af4b2fb1a88265589ab386692b07bb3e9a57010a96f7cec0045cc94e5e9b
+package=tools/wine-10.0
+arch=x86_64
+parts=1
+file=tools-wine-10.0-45cd28819f1bab01.kpkbin
