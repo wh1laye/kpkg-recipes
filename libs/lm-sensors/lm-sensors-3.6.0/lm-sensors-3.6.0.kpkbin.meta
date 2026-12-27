@@ -1,0 +1,6 @@
+key=ac5b9893adc8372ef460609d03782978de49858732a3858895e438c8365f9526
+sha256=a3f5df6bd2078b321ad10f3c1c6d1d34fdec9cba669bbfdc056b628beb4ee1ce
+package=libs/lm-sensors-3.6.0
+arch=x86_64
+parts=1
+file=libs-lm-sensors-3.6.0-ac5b9893adc8372e.kpkbin
