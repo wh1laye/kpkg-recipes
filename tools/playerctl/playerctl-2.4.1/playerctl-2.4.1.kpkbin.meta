@@ -1,0 +1,6 @@
+key=2ab5a208771464beca8842a9b5e445b30a1d011c1a80f7afe757f3f84462121a
+sha256=d351ea15b78571cbae7ef36ddaffd4ec4674941ee362a52791c092530d9e1e2f
+package=tools/playerctl-2.4.1
+arch=x86_64
+parts=1
+file=tools-playerctl-2.4.1-2ab5a208771464be.kpkbin
