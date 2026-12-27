@@ -1,0 +1,21 @@
+PACKAGE=llvm18
+VERSION=18.1.8
+DESCRIPTION="LLVM 18 libraries for Mesa"
+LICENSE="Apache-2.0 WITH LLVM-exception"
+SRC_URI="https://github.com/llvm/llvm-project/releases/download/llvmorg-18.1.8/llvm-project-18.1.8.src.tar.xz"
+SHA256="0b58557a6d32ceee97c8d533a59b9212d87e0fc4d2833924eb6c611247db2f2a"
+DEPEND="toolchain/gcc toolchain/cmake toolchain/ninja toolchain/python system/zlib"
+RDEPEND="system/zlib system/glibc"
+
+configure() {
+  cmake -S llvm -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/lib/llvm18 -DCMAKE_CXX_FLAGS="-include cstdint" -DLLVM_TARGETS_TO_BUILD="X86;AMDGPU" -DLLVM_BUILD_LLVM_DYLIB=ON -DLLVM_LINK_LLVM_DYLIB=ON -DLLVM_ENABLE_RTTI=ON -DLLVM_INCLUDE_TESTS=OFF -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_EXAMPLES=OFF
+}
+
+build() {
+  cmake --build build -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+  ln -s llvm18/lib/libLLVM-18.so "$DESTDIR/usr/lib/libLLVM-18.so"
+}

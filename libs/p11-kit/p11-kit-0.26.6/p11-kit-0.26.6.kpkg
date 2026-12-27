@@ -2,8 +2,8 @@ PACKAGE=p11-kit
 VERSION=0.26.6
 DESCRIPTION="PKCS#11 module manager"
 LICENSE="BSD-3-Clause"
-SRC_URI="https://github.com/p11-glue/p11-kit/archive/refs/tags/0.26.6.tar.gz -> p11-kit-0.26.6.tar.gz"
-SHA256="0c4a6d445618b8938a76d545ce64baaf1c84e96847ab70b8a4bd7f5a1ef7b3b7"
+SRC_URI="https://github.com/p11-glue/p11-kit/releases/download/0.26.6/p11-kit-0.26.6.tar.xz"
+SHA256="5fda95dc89964af32dbd8e01b139c166717cf96c4fee3d601bcd60bdb23d23c6"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/gettext libs/libffi"
 RDEPEND="libs/libffi system/glibc"
 BUILD_FLAGS="-Dtrust_module=disabled -Dman=false -Dgtk_doc=false -Dsystemd=disabled -Dbash_completion=disabled -Dzsh_completion=disabled"

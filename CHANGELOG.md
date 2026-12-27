@@ -4,6 +4,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Fixed the `mesa`, `p11-kit`, `iso-codes`, `vala` and `brightnessctl` builds and added `llvm18` for Mesa
 - Added Vulkan, SPIR-V, SDL3, p11-kit, LMDB, iso-codes, elfutils, ALSA UCM and Vala support libraries
 - Added rofi, mako, swaync, slurp, grim, brightnessctl, playerctl, pamixer, quickshell, gamemode and wine
 - Built Mesa with Intel, AMD and Nouveau drivers and Vulkan

@@ -12,9 +12,9 @@ configure() {
 }
 
 build() {
-  make ENABLE_SYSTEMD=0
+  make
 }
 
 install() {
-  make DESTDIR="$DESTDIR" PREFIX=/usr ENABLE_SYSTEMD=0 install
+  make DESTDIR="$DESTDIR" PREFIX=/usr install
 }
