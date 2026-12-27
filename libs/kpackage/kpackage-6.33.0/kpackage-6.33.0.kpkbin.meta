@@ -1,0 +1,6 @@
+key=0e69649dfb25d5d09d46d00c985ca3883e130fbfac7b8283636effcb4b46c5f9
+sha256=365694e5f90381f55d4765d88f0b76f757135a632cce9cfa398b65231ddb6761
+package=libs/kpackage-6.33.0
+arch=x86_64
+parts=1
+file=libs-kpackage-6.33.0-0e69649dfb25d5d0.kpkbin
