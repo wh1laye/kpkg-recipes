@@ -1,0 +1,6 @@
+key=aedae4cd76acdbb44c3f5f25d7367f53607f91eb325a6ff2ea60906fa8efb44d
+sha256=0b624d2ea0dcaf92b04c84b221a207edd6bd55aaf3803b85cc87da4d8f88f450
+package=libs/lmdb-1.0.2
+arch=x86_64
+parts=1
+file=libs-lmdb-1.0.2-aedae4cd76acdbb4.kpkbin
