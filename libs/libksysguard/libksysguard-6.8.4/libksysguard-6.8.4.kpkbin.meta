@@ -1,0 +1,6 @@
+key=b7614271a394b22200a4540f099c85cb1fb5c73837c03284464b8971e62251b6
+sha256=d2de2cc0223c5ef0374f5bad33ad1ee0c0f43fc979bb25615951e6be6dd28d0b
+package=libs/libksysguard-6.8.4
+arch=x86_64
+parts=1
+file=libs-libksysguard-6.8.4-b7614271a394b222.kpkbin
