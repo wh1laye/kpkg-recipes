@@ -1,6 +1,6 @@
-key=143850aea4c8c9d940f108dcf019022c181edc7a57588c63324c6bdf8196bd0c
-sha256=c21162f6f55ef148ab4f36822661068417ac15fed8b40fef97e870428c0fe006
+key=3cec744fb3adcc87198928dea74e893a6edc6b194fa0d4ce65235cd8646a52ba
+sha256=2489e98773868b2ed1fbbf2d0badc917850918850456d4938429945128f835ef
 package=libs/frameworkintegration-6.33.0
 arch=x86_64
 parts=1
-file=libs-frameworkintegration-6.33.0-143850aea4c8c9d9.kpkbin
+file=libs-frameworkintegration-6.33.0-3cec744fb3adcc87.kpkbin
