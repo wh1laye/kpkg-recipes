@@ -1,0 +1,6 @@
+key=00f4b0145700b457a07d8aafc20b739cc331bca7d74c00600328a7d5dbd42256
+sha256=6badde647f9e186686b3965bea802d34192311b1d523ed3a6e3c9f19a416613d
+package=toolchain/llvm18-18.1.8
+arch=x86_64
+parts=1
+file=toolchain-llvm18-18.1.8-00f4b0145700b457.kpkbin
