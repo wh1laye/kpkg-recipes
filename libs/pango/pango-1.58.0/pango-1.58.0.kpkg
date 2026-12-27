@@ -10,6 +10,7 @@ BUILD_FLAGS="-Dintrospection=disabled -Dxft=disabled -Dsysprof=disabled -Dlibtha
 
 prepare() {
   sed -i "s/^fontconfig_req = .*/fontconfig_req = '>= 2.15.0'/" meson.build
+  sed -i 's/FcConfigSetDefaultSubstitute (pango_fc_font_map_get_config (fcfontmap), /FcDefaultSubstitute (/' pango/pangocairo-fcfontmap.c pango/pangoft2-fontmap.c
 }
 
 configure() {

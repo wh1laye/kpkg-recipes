@@ -7,6 +7,10 @@ SHA256="3ede09f2a77c30066ffd2a42c90681e94f8b8cfb428cfa8ac7388a87f86c0ce6"
 DEPEND="libs/libarchive toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gobject-introspection libs/glib-gir"
 RDEPEND="libs/libarchive libs/glib libs/gobject-introspection system/glibc libs/glib-gir"
 
+prepare() {
+  sed -i "s/meson_version: '>= 1.8.0'/meson_version: '>= 1.5.0'/" meson.build
+}
+
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
 }

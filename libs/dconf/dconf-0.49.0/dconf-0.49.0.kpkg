@@ -1,0 +1,26 @@
+PACKAGE=dconf
+VERSION=0.49.0
+DESCRIPTION="Low-level configuration database"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/dconf/archive/refs/tags/0.49.0.tar.gz -> dconf-0.49.0.tar.gz https://github.com/GNOME/gvdb/archive/4758f6fb7f889e074e13df3f914328f3eecb1fd3.tar.gz -> gvdb-4758f6fb7f889e074e13df3f914328f3eecb1fd3.tar.gz"
+SHA256="9f0b02a1ce882615f57498a93cb89028cace3144f5e83148c623ab05fbdd14c0 da3680bd38314546a915df5ea265f8c963a42ff5ddc7d69dc1b339775f05dbd6"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib system/dbus"
+RDEPEND="libs/glib system/dbus system/glibc"
+BUILD_FLAGS="-Dbash_completion=false -Dman=false -Dvapi=false"
+
+prepare() {
+  rm -rf dconf-0.49.0/subprojects/gvdb
+  cp -r gvdb-4758f6fb7f889e074e13df3f914328f3eecb1fd3 dconf-0.49.0/subprojects/gvdb
+}
+
+configure() {
+  meson setup build dconf-0.49.0 --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

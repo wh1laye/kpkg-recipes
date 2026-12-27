@@ -4,8 +4,9 @@ DESCRIPTION="gdm for the GNOME stack"
 LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
 SRC_URI="https://github.com/GNOME/gdm/archive/refs/tags/51.2.tar.gz -> gdm-51.2.tar.gz"
 SHA256="6c92e6d8f29d6d13f61789cfa38a0607d7ffa4acf6f652c9572b99208527caab"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja system/accountsservice libs/glib libs/libgudev libs/json-glib system/elogind system/polkit"
-RDEPEND="system/accountsservice libs/glib libs/libgudev libs/json-glib system/elogind system/polkit system/glibc"
+DEPEND="libs/dconf system/linux-pam libs/gobject-introspection libs/glib-gir toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja system/accountsservice libs/glib libs/libgudev libs/json-glib system/elogind system/polkit"
+RDEPEND="libs/dconf system/linux-pam libs/gobject-introspection libs/glib-gir system/accountsservice libs/glib libs/libgudev libs/json-glib system/elogind system/polkit system/glibc"
+BUILD_FLAGS="-Dx11-support=false -Dlogind-provider=elogind -Dplymouth=disabled -Dselinux=disabled -Dlibaudit=disabled -Dsystemd-journal=false -Dsystemdsystemunitdir=no -Dsystemduserunitdir=no -Ddefault-pam-config=arch"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}

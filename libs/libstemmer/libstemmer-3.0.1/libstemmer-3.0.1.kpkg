@@ -1,0 +1,21 @@
+PACKAGE=libstemmer
+VERSION=3.0.1
+DESCRIPTION="Snowball stemming library"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/snowballstem/snowball/archive/refs/tags/v3.0.1.tar.gz -> snowball-3.0.1.tar.gz"
+SHA256="80ac10ce40dc4fcfbfed8d085c457b5613da0e86a73611a3d5527d044a142d60"
+DEPEND="toolchain/gcc toolchain/make toolchain/perl"
+RDEPEND="system/glibc"
+
+configure() {
+  true
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" libstemmer.a CFLAGS="${CFLAGS:--O2} -fPIC"
+}
+
+install() {
+  install -Dm644 libstemmer.a "$DESTDIR/usr/lib/libstemmer.a"
+  install -Dm644 include/libstemmer.h "$DESTDIR/usr/include/libstemmer.h"
+}
