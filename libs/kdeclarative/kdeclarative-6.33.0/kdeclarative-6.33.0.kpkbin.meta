@@ -1,6 +1,6 @@
-key=a47ea21a19fbc2ce818fc19f933b76f1f8096e237b8db15b38fac1829c330c08
-sha256=9d093b5b62d563e20669ad527ae8ae04a015027194beda24c8d77232004635b5
+key=775cd4078de40b74b013dcb69b78cd130f7e2ba7027c81f81754beade8612e58
+sha256=bd9a439af7b9f6e741eb67c4e0362ae50671f9db4cfc554ab5e8e539086a7837
 package=libs/kdeclarative-6.33.0
 arch=x86_64
 parts=1
-file=libs-kdeclarative-6.33.0-a47ea21a19fbc2ce.kpkbin
+file=libs-kdeclarative-6.33.0-775cd4078de40b74.kpkbin
