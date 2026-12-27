@@ -1,0 +1,6 @@
+key=80a729a18e0a3d74bc05456b9f04c15c9c19b18648a316daca897854fa392f52
+sha256=707319c440f5d02ff334d53a9d4f9367aa71a75ec59ea37c926511264f5ee1d7
+package=system/accountsservice-26.27.3
+arch=x86_64
+parts=1
+file=system-accountsservice-26.27.3-80a729a18e0a3d74.kpkbin
