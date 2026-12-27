@@ -1,0 +1,6 @@
+key=3389efc2af263034f81b64b02f44b0311c1b8c130e91c9911aab5563a49c8bf3
+sha256=b28bbc18875bc391e9f5ded6bb46165e5c541688283b8577d58087695b0c27ae
+package=tools/slurp-1.5.0
+arch=x86_64
+parts=1
+file=tools-slurp-1.5.0-3389efc2af263034.kpkbin
