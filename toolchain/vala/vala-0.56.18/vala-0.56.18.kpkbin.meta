@@ -1,0 +1,6 @@
+key=8acb2ea5232a1f3125958ac9a6fa0c2716ffeb00ff4985e31ce254f9e9d91529
+sha256=cf68c0be122956a3e4b85014230675daa3d96363332986f60ca92c3027ca7119
+package=toolchain/vala-0.56.18
+arch=x86_64
+parts=1
+file=toolchain-vala-0.56.18-8acb2ea5232a1f31.kpkbin
