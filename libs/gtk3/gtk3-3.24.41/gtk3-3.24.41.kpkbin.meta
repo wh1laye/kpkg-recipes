@@ -1,0 +1,6 @@
+key=13d8aa89cc9bb19afd161b9b928ca33764152268b594573d7a44c73b060d1a3d
+sha256=cf0b8fc38c4908cf13991062bd32e853d6b50a1d8a10c406846fba5046d2ab73
+package=libs/gtk3-3.24.41
+arch=x86_64
+parts=1
+file=libs-gtk3-3.24.41-13d8aa89cc9bb19a.kpkbin
