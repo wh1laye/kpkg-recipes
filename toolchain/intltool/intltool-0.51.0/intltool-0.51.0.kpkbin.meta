@@ -1,0 +1,6 @@
+key=b33b6ea8ac90f9d555eafc8e365aa612ca77eb6e2f45a931413cd8282bf9a0d8
+sha256=2c5bd3b0e9b3534cea37c1ceff96c2154b0941e41cbb210011f00c7b94255776
+package=toolchain/intltool-0.51.0
+arch=x86_64
+parts=1
+file=toolchain-intltool-0.51.0-b33b6ea8ac90f9d5.kpkbin
