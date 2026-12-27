@@ -1,0 +1,6 @@
+key=ad51d0fd9bcee4152fc3e3c20a3aab80bcdef5eb103fc65cf0744853189e01a4
+sha256=7de5363b028d1eeccaffb6a3c29bf624511adf8b48fc12aca31f57ba44712951
+package=libs/cairo-1.18.4
+arch=x86_64
+parts=1
+file=libs-cairo-1.18.4-ad51d0fd9bcee415.kpkbin
