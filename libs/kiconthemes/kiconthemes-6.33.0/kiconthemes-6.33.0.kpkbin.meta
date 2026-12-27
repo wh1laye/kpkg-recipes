@@ -1,6 +1,6 @@
-key=a66e64970bdbd50504327c713683cad79ff86f3dacd466d3c3e7dbb3769143f6
-sha256=322eb5b98e0d8b2f90140eecdbe80877958a2db9c3c2e2e69224b7df7f06d4e3
+key=cdd0a1ea500ea451f8a08c29265312f1a0adb6612b2273b3313327b20cf52f0d
+sha256=9872ba26f08ef3998a4369c431f34220fc40d591dc9d1cd2d286df9c975e632c
 package=libs/kiconthemes-6.33.0
 arch=x86_64
 parts=1
-file=libs-kiconthemes-6.33.0-a66e64970bdbd505.kpkbin
+file=libs-kiconthemes-6.33.0-cdd0a1ea500ea451.kpkbin
