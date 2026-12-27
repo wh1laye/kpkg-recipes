@@ -1,6 +1,6 @@
-key=9e2b428225fccedb5cfa2fe3e3ecec8f077d4a752346c421ce9ce7415255f909
-sha256=3b6cd99a28d39c6e3bb7a7b4c3980b7c12e4ddb498633b15d317d7c767184e96
+key=85c4bbcbbdf12f2db4db36149f69cc9afadb3f009f5b9181fd74dab9e72d3f29
+sha256=a31396c6e9fb215658cbcb1cc1683e2b48b10f4232fbf38d778e5bfdbc384826
 package=libs/kdecoration-6.8.4
 arch=x86_64
 parts=1
-file=libs-kdecoration-6.8.4-9e2b428225fccedb.kpkbin
+file=libs-kdecoration-6.8.4-85c4bbcbbdf12f2d.kpkbin
