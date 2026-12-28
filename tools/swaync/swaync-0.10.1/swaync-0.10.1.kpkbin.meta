@@ -1,0 +1,6 @@
+key=d1c14ca0d75534e5d17218a52e2253efc4a0610af6827bc371052c468ef49e71
+sha256=2ab8d82531ef0023445a77198a6d39b6b462799dffc8d4370b5d3e1dab078b22
+package=tools/swaync-0.10.1
+arch=x86_64
+parts=1
+file=tools-swaync-0.10.1-d1c14ca0d75534e5.kpkbin
