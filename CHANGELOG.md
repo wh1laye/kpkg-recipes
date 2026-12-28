@@ -4,6 +4,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Updated `libs/libdrm` to 2.4.127 and fixed the `gjs` and `kwin` builds
 - Fixed the `gjs`, `network-manager-applet`, `gnome-bluetooth`, `kwin`, `plasma-workspace` and `plasma-desktop` builds
 - Added `mozjs`, `qtlocation`, `gsound` and `libwacom`, enabled GObject introspection in the GTK 3 stack and fixed the `gnome-desktop`, `kwin` and NetworkManager builds
 - Fixed the `libadwaita`, `libnma`, `gnome-desktop` and `kscreenlocker` builds
