@@ -8,6 +8,10 @@ DEPEND="libs/libnma libs/libsecret toolchain/gcc toolchain/meson toolchain/ninja
 RDEPEND="libs/libnma libs/libsecret network/networkmanager libs/gtk3 libs/glib system/glibc"
 BUILD_FLAGS="-Dwwan=false -Dselinux=false -Dappindicator=no -Dteam=false"
 
+prepare() {
+  sed -i "/#include <gdk\/gdkx.h>/d" src/applet.h src/connection-editor/nm-connection-editor.c src/connection-editor/nm-connection-list.c
+}
+
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
 }

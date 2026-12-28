@@ -6,6 +6,11 @@ SRC_URI="https://github.com/GNOME/gjs/archive/refs/tags/1.90.2.tar.gz -> gjs-1.9
 SHA256="9ba3740b289f02db712d87acdb8430b9814716ddb76d6efab985f8969798a936"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/cairo libs/glib libs/gtk3 libs/gtk4 libs/mozjs"
 RDEPEND="libs/cairo libs/glib libs/gtk3 libs/gtk4 system/glibc libs/mozjs"
+BUILD_FLAGS="-Dinstalled_tests=false -Dskip_dbus_tests=true -Dskip_gtk_tests=true"
+
+prepare() {
+  sed -i "/^gi_tests = subproject/,/^valgrind_environment/{/^valgrind_environment/!d}" meson.build
+}
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
