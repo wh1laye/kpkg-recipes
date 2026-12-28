@@ -1,0 +1,21 @@
+PACKAGE=union
+VERSION=6.8.4
+DESCRIPTION="Union style system for Plasma"
+LICENSE="LGPL-2.0-or-later"
+SRC_URI="https://github.com/KDE/union/archive/refs/tags/v6.8.4.tar.gz -> union-6.8.4.tar.gz"
+SHA256="32ac32c416b308425e497cfe81584ef54705ee9c1c80c974b5f449e90773c600"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase libs/qtdeclarative libs/qtshadertools libs/kirigami libs/kcoreaddons libs/kguiaddons libs/kconfig libs/kiconthemes libs/kcolorscheme system/zlib"
+RDEPEND="libs/qtbase libs/qtdeclarative libs/qtshadertools libs/kirigami libs/kcoreaddons libs/kguiaddons libs/kconfig libs/kiconthemes libs/kcolorscheme system/zlib system/glibc"
+BUILD_FLAGS="-DBUILD_INPUT_CSS=OFF -DBUILD_INPUT_PLASMASVG=OFF"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

@@ -1,0 +1,21 @@
+PACKAGE=modemmanager
+VERSION=1.24.0
+DESCRIPTION="Mobile broadband modem daemon"
+LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
+SRC_URI="https://github.com/linux-mobile-broadband/ModemManager/archive/refs/tags/1.24.0.tar.gz -> modemmanager-1.24.0.tar.gz"
+SHA256="50e166bb24acb00bcaed814483920dfbc5b26d5424faee974b54c702e425a7c7"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/gettext libs/glib libs/libgudev system/eudev system/polkit system/dbus"
+RDEPEND="libs/glib libs/libgudev system/eudev system/polkit system/dbus system/glibc"
+BUILD_FLAGS="-Dmbim=false -Dqmi=false -Dqrtr=false -Dintrospection=false -Dman=false -Dbash_completion=false -Dexamples=false -Dtests=false -Dsystemd_suspend_resume=false -Dsystemd_journal=false -Dsystemdsystemunitdir=no"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

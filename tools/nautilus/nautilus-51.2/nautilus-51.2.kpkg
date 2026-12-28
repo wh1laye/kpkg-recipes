@@ -2,19 +2,27 @@ PACKAGE=nautilus
 VERSION=51.2
 DESCRIPTION="nautilus for the GNOME stack"
 LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
-SRC_URI="https://github.com/GNOME/nautilus/archive/refs/tags/51.2.tar.gz -> nautilus-51.2.tar.gz"
-SHA256="afc22ec79a759b1bdae4e5791bc315d8f170e06cc1afc19f5aa572b6cda799bb"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gnome-autoar libs/gnome-desktop libs/gtk4 libs/libadwaita libs/tinysparql"
+SRC_URI="https://github.com/GNOME/nautilus/archive/refs/tags/51.2.tar.gz -> nautilus-51.2.tar.gz https://github.com/GNOME/libgxdp/archive/528966b82cfb8c276319aa1436d424b949a274e0.tar.gz -> libgxdp-528966b82cfb.tar.gz"
+SHA256="afc22ec79a759b1bdae4e5791bc315d8f170e06cc1afc19f5aa572b6cda799bb cb6df9754480f76c4a15ac3cb8ea4bc00e5a8edeb0831e6f098e7a8877899bed"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gnome-autoar libs/gnome-desktop libs/gtk4 libs/libadwaita libs/tinysparql libs/blueprint-compiler"
 RDEPEND="libs/glib libs/gnome-autoar libs/gnome-desktop libs/gtk4 libs/libadwaita libs/tinysparql system/glibc"
 
+prepare() {
+  mkdir -p nautilus-51.2/subprojects/libgxdp
+  cp -a libgxdp-528966b82cfb8c276319aa1436d424b949a274e0/. nautilus-51.2/subprojects/libgxdp/
+}
+
 configure() {
+  cd nautilus-51.2
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
 }
 
 build() {
+  cd nautilus-51.2
   meson compile -C build -j "${JOBS:-$(nproc)}"
 }
 
 install() {
+  cd nautilus-51.2
   DESTDIR="$DESTDIR" meson install -C build --no-rebuild
 }
