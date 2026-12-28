@@ -1,6 +1,6 @@
-key=a4f63d4ed782c9ac707214ec715892d11efa97f94dbed1b04981678e320e3778
-sha256=ad80b7a75c4c1f064f8ee0416e4fc3a95709e9dd393aacc8fc0c81d66710bd0e
+key=9b2c61f72121d930ca11668a0b4e45c6ad04e73350bc04c5d32cde4d22e90ac4
+sha256=cb65f2e18ff1fd8f7e0174fc6b4cfa31ad553637690c55a164b4090fab9fc40a
 package=libs/gtk-layer-shell-0.9.2
 arch=x86_64
 parts=1
-file=libs-gtk-layer-shell-0.9.2-a4f63d4ed782c9ac.kpkbin
+file=libs-gtk-layer-shell-0.9.2-9b2c61f72121d930.kpkbin
