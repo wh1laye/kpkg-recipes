@@ -4,8 +4,8 @@ DESCRIPTION="Notification center for Sway and Hyprland"
 LICENSE="GPL-3.0-only"
 SRC_URI="https://github.com/ErikReider/SwayNotificationCenter/archive/refs/tags/v0.10.1.tar.gz -> swaync-0.10.1.tar.gz"
 SHA256="5586d8a679dde5e530cb8b6f0c86abdd0d5e41362fc1c4e56e2211edea0f7a13"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/vala libs/gtk3 libs/gtk-layer-shell libs/libhandy libs/libgee libs/json-glib libs/pulseaudio libs/wayland-protocols libs/sassc system/dbus"
-RDEPEND="libs/gtk3 libs/gtk-layer-shell libs/libhandy libs/libgee libs/json-glib libs/pulseaudio libs/wayland-protocols libs/sassc system/dbus system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/vala libs/gtk3 libs/gtk-layer-shell libs/libhandy libs/libgee libs/json-glib libs/pulseaudio libs/wayland-protocols libs/sassc system/dbus libs/granite"
+RDEPEND="libs/gtk3 libs/gtk-layer-shell libs/libhandy libs/libgee libs/json-glib libs/pulseaudio libs/wayland-protocols libs/sassc system/dbus system/glibc libs/granite"
 BUILD_FLAGS="-Dsystemd-service=false -Dman-pages=false -Dbash-completions=false -Dzsh-completions=false -Dfish-completions=false -Dwerror=false"
 
 configure() {

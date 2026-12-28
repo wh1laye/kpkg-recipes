@@ -6,7 +6,7 @@ SRC_URI="https://github.com/quickshell-mirror/quickshell/archive/refs/tags/v0.3.
 SHA256="946a27e2a276917a03c1079e5c60971af84ece73088c3661dee455d92eb420f7"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/cli11 libs/qtbase libs/qtdeclarative libs/qtwayland libs/qtshadertools libs/qtsvg libs/spirv-tools libs/wayland libs/wayland-protocols system/pipewire libs/libdrm libs/mesa system/linux-pam libs/polkit-qt"
 RDEPEND="libs/cli11 libs/qtbase libs/qtdeclarative libs/qtwayland libs/qtshadertools libs/qtsvg libs/spirv-tools libs/wayland libs/wayland-protocols system/pipewire libs/libdrm libs/mesa system/linux-pam libs/polkit-qt system/glibc"
-BUILD_FLAGS="-DCRASH_HANDLER=OFF -DCRASH_REPORTER=OFF -DUSE_JEMALLOC=OFF -DX11=OFF -DI3=ON -DSERVICE_POLKIT=OFF -DDISTRIBUTOR=Kryonux"
+BUILD_FLAGS="-DCRASH_HANDLER=OFF -DCRASH_REPORTER=OFF -DUSE_JEMALLOC=OFF -DX11=OFF -DI3=ON -DSERVICE_POLKIT=OFF -DSCREENCOPY=OFF -DDISTRIBUTOR=Kryonux"
 
 configure() {
   cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib ${BUILD_FLAGS}

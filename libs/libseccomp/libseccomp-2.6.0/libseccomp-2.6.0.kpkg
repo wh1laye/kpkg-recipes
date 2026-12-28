@@ -1,0 +1,20 @@
+PACKAGE=libseccomp
+VERSION=2.6.0
+DESCRIPTION="Syscall filtering library"
+LICENSE="LGPL-2.1-only"
+SRC_URI="https://github.com/seccomp/libseccomp/releases/download/v2.6.0/libseccomp-2.6.0.tar.gz"
+SHA256="83b6085232d1588c379dc9b9cae47bb37407cf262e6e74993c61ba72d2a784dc"
+DEPEND="toolchain/gcc toolchain/make toolchain/gperf"
+RDEPEND="system/glibc"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --disable-static
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

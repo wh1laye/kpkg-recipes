@@ -4,6 +4,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Added `libseccomp`, `granite` and `ministream` and fixed the `gcr`, `libplasma` and `quickshell` builds
 - Enabled the AMD and Nouveau parts of `libdrm` for Mesa
 
 - Fixed the `mesa` configure quoting and the `libgee` build with GCC 14

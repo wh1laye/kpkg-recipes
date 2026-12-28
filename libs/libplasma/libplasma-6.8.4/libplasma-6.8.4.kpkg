@@ -8,6 +8,10 @@ DEPEND="toolchain/gettext toolchain/gcc toolchain/pkgconf toolchain/cmake toolch
 RDEPEND="libs/extra-cmake-modules libs/kcolorscheme libs/kconfig libs/kcoreaddons libs/kdbusaddons libs/kglobalaccel libs/kguiaddons libs/ki18n libs/kiconthemes libs/kio libs/kirigami libs/knotifications libs/kpackage libs/ksvg libs/kwindowsystem libs/plasma-activities libs/plasma-wayland-protocols libs/qtbase libs/wayland libs/wayland-protocols libs/qtdeclarative libs/qtsvg system/glibc libs/qtwayland libs/qt5compat libs/kcmutils system/gzip"
 BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
+prepare() {
+  sed -i '/^#include <KWindowInfo>$/d' src/plasmaquick/dialog.cpp
+}
+
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
 }
