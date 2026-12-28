@@ -1,0 +1,6 @@
+key=5813a73b8abd4a2e4a499139a0a255a0898c24b1bd3f8a8f18058bfc38a1ca88
+sha256=e3bc63d4f1efd1e6da9580ae05912c306ba37b00984fe820c3793ac3e0abee02
+package=libs/mozjs-140.6.0
+arch=x86_64
+parts=1
+file=libs-mozjs-140.6.0-5813a73b8abd4a2e.kpkbin
