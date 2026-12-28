@@ -4,9 +4,9 @@ DESCRIPTION="Text layout and rendering library"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://github.com/GNOME/pango/archive/refs/tags/1.58.0.tar.gz -> pango-1.58.0.tar.gz"
 SHA256="1672290d28193de8985322c64ade30fa5f0308eeb2737a03f214cdf5d8878464"
-DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/glib libs/harfbuzz libs/fribidi libs/fontconfig libs/cairo libs/freetype"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/glib libs/harfbuzz libs/fribidi libs/fontconfig libs/cairo libs/freetype libs/gobject-introspection libs/glib-gir"
 RDEPEND="libs/glib libs/harfbuzz libs/fribidi libs/fontconfig libs/cairo libs/freetype system/glibc"
-BUILD_FLAGS="-Dintrospection=disabled -Dxft=disabled -Dsysprof=disabled -Dlibthai=disabled"
+BUILD_FLAGS="-Dintrospection=enabled -Dxft=disabled -Dsysprof=disabled -Dlibthai=disabled"
 
 prepare() {
   sed -i "s/^fontconfig_req = .*/fontconfig_req = '>= 2.15.0'/" meson.build

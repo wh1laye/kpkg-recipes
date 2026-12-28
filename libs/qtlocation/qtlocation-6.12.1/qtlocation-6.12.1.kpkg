@@ -1,0 +1,20 @@
+PACKAGE=qtlocation
+VERSION=6.12.1
+DESCRIPTION="Qt 6 location module"
+LICENSE="LGPL-3.0-only OR GPL-3.0-only"
+SRC_URI="https://github.com/qt/qtlocation/archive/refs/tags/v6.12.1.tar.gz -> qtlocation-6.12.1.tar.gz"
+SHA256="ab0fc076591ab2421c019574eb4ec5903bc6d138481dd236d3d3cbe226816402"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/qtbase libs/qtdeclarative libs/qtpositioning"
+RDEPEND="libs/qtbase libs/qtdeclarative libs/qtpositioning system/glibc"
+
+configure() {
+  cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install build
+}

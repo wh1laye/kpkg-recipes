@@ -4,7 +4,7 @@ DESCRIPTION="NetworkManager tray applet and connection editor"
 LICENSE="GPL-2.0-or-later"
 SRC_URI="https://download.gnome.org/sources/network-manager-applet/1.36/network-manager-applet-1.36.0.tar.xz"
 SHA256="a84704487ea3afe1485c47fb2ab598b8f779f540ae0dcbf0a1c5f85e64a7e253"
-DEPEND="libs/libnma libs/libsecret toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf network/networkmanager libs/gtk3 libs/glib"
+DEPEND="libs/libnma libs/libsecret toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf network/networkmanager libs/gtk3 libs/glib toolchain/gettext"
 RDEPEND="libs/libnma libs/libsecret network/networkmanager libs/gtk3 libs/glib system/glibc"
 BUILD_FLAGS="-Dwwan=false -Dselinux=false -Dappindicator=no -Dteam=false"
 
