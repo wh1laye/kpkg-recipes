@@ -2,20 +2,28 @@ PACKAGE=gnome-settings-daemon
 VERSION=51.1
 DESCRIPTION="gnome-settings-daemon for the GNOME stack"
 LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
-SRC_URI="https://github.com/GNOME/gnome-settings-daemon/archive/refs/tags/51.1.tar.gz -> gnome-settings-daemon-51.1.tar.gz"
-SHA256="8c601f9cbcc10a0d30ddc726077bf3ed5541a0c51fe9f8d16bf02f39bfb288a8"
+SRC_URI="https://github.com/GNOME/gnome-settings-daemon/archive/refs/tags/51.1.tar.gz -> gnome-settings-daemon-51.1.tar.gz https://github.com/GNOME/libgnome-volume-control/archive/0a4eda0cdc2deb352bebc70ec697c42af46094e4.tar.gz -> gvc-0a4eda0cdc2d.tar.gz"
+SHA256="8c601f9cbcc10a0d30ddc726077bf3ed5541a0c51fe9f8d16bf02f39bfb288a8 39b3fb067d2e96a83a0750dc5e43d168febd79d01352560e06d4d3579d49926e"
 DEPEND="system/colord libs/libnotify toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gcr libs/geocode-glib libs/glib libs/gnome-desktop libs/gsettings-desktop-schemas libs/libgudev libs/libcanberra system/elogind network/networkmanager system/polkit system/eudev libs/libgweather libs/geoclue system/upower libs/pulseaudio"
 RDEPEND="system/colord libs/libnotify libs/gcr libs/geocode-glib libs/glib libs/gnome-desktop libs/gsettings-desktop-schemas libs/libgudev libs/libcanberra system/elogind network/networkmanager system/polkit system/eudev system/glibc libs/libgweather libs/geoclue system/upower libs/pulseaudio"
 BUILD_FLAGS="-Dsystemd=false -Dsystemd-units=false -Delogind=true -Dwwan=false -Dcups=false -Dsmartcard=false"
 
+prepare() {
+  mkdir -p gnome-settings-daemon-51.1/subprojects/gvc
+  cp -a libgnome-volume-control-0a4eda0cdc2deb352bebc70ec697c42af46094e4/. gnome-settings-daemon-51.1/subprojects/gvc/
+}
+
 configure() {
+  cd gnome-settings-daemon-51.1
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
 }
 
 build() {
+  cd gnome-settings-daemon-51.1
   meson compile -C build -j "${JOBS:-$(nproc)}"
 }
 
 install() {
+  cd gnome-settings-daemon-51.1
   DESTDIR="$DESTDIR" meson install -C build --no-rebuild
 }

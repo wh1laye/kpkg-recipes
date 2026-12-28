@@ -4,6 +4,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Built `mutter`, `plasma-nm` and `plasma-workspace` without X11 and vendored the `gnome-settings-daemon` and `gnome-control-center` subprojects
 - Fixed the `mutter`, `plasma-nm`, `plasma-workspace` and `gnome-settings-daemon` builds
 - Added `union`, `modemmanager`, `modemmanager-qt`, `geoclue` and `blueprint-compiler`; fixed dependencies of `plasma-workspace`, `plasma-nm` and `gnome-settings-daemon` and vendored the `mutter` and `nautilus` subprojects
 - Updated `libs/libdrm` to 2.4.127 and fixed the `gjs` and `kwin` builds

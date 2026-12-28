@@ -8,6 +8,10 @@ DEPEND="libs/kirigami-addons libs/networkmanager-qt toolchain/gcc toolchain/pkgc
 RDEPEND="libs/kirigami-addons libs/networkmanager-qt libs/kwallet libs/kdoctools system/accountsservice libs/libcanberra libs/fontconfig libs/freetype libs/karchive libs/kauth libs/baloo libs/kcolorscheme libs/kcoreaddons libs/kcrash libs/kdbusaddons libs/kdeclarative libs/kglobalaccel libs/kguiaddons libs/kholidays libs/ki18n libs/kiconthemes libs/kidletime libs/kitemmodels libs/kcmutils libs/kded libs/kio libs/kirigami libs/knewstuff libs/knotifications libs/kpackage libs/kparts libs/prison libs/kquickcharts libs/krunner libs/libkscreen libs/kstatusnotifieritem libs/ksvg libs/ktexteditor libs/ktextwidgets libs/kuserfeedback tools/knighttime libs/libksysguard libs/kwayland libs/layer-shell-qt libs/libplasma libs/plasma-activities libs/plasma-activities-stats libs/polkit-qt libs/qcoro libs/qtbase system/eudev libs/wayland system/zlib system/dbus system/pipewire libs/qtdeclarative libs/qtpositioning libs/qtshadertools libs/qtsvg system/glibc libs/qtlocation tools/kwin libs/union"
 BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF -DBUILD_xembed-sni-proxy=OFF"
 
+prepare() {
+  sed -i '/^ *X11::X11$/d' kcms/colors/CMakeLists.txt
+}
+
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
 }

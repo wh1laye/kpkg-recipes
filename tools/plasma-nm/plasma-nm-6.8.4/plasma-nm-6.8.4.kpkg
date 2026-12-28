@@ -8,6 +8,10 @@ DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/ext
 RDEPEND="libs/extra-cmake-modules libs/kirigami libs/prison libs/kquickcharts libs/libplasma libs/qcoro libs/qtbase libs/qtkeychain network/networkmanager libs/qtdeclarative system/glibc libs/networkmanager-qt libs/modemmanager-qt network/modemmanager libs/kirigami-addons"
 BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
+prepare() {
+  sed -i '/KX11Extras/d' libs/handler.cpp kded/pindialog.cpp kded/secretagent.cpp
+}
+
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
 }
