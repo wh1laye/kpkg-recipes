@@ -1,0 +1,6 @@
+key=ad6897fb1ec89dbf3cee3336fbc89252e8e13090b97ddd91958e1a41052185f0
+sha256=d53efa95e3e4bbf703300848f432417de52c1646245af7f7b190e1b24c40620d
+package=libs/gcr-4.4.1
+arch=x86_64
+parts=1
+file=libs-gcr-4.4.1-ad6897fb1ec89dbf.kpkbin
