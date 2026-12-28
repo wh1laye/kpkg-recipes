@@ -1,0 +1,6 @@
+key=130d21a139a5ab2eb058913210056c632f22e4badc6d972d62ecff1843e18dab
+sha256=4af9ee06521ee94cd15c1c6ebfaf413a7f63f888c5856bc265e5091d13c17ccb
+package=libs/libseccomp-2.6.0
+arch=x86_64
+parts=1
+file=libs-libseccomp-2.6.0-130d21a139a5ab2e.kpkbin
