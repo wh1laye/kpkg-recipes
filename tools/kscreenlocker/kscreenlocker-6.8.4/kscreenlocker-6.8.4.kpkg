@@ -8,6 +8,10 @@ DEPEND="toolchain/gettext toolchain/gcc toolchain/pkgconf toolchain/cmake toolch
 RDEPEND="libs/extra-cmake-modules libs/kcrash libs/kglobalaccel libs/ki18n libs/kidletime libs/kcmutils libs/kio libs/knotifications libs/libkscreen libs/solid libs/ksvg libs/kwindowsystem libs/kxmlgui libs/layer-shell-qt system/linux-pam libs/qtbase libs/qtdeclarative system/glibc libs/libplasma"
 BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
+prepare() {
+  sed -i -e '/^#include <KKeyServer>$/d' -e 's/!KKeyServer::isShiftAsModifierAllowed(keyCodeQt)/false/' globalaccel.cpp
+}
+
 configure() {
   cmake -S . -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
 }

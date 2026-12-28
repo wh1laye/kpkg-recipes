@@ -6,7 +6,7 @@ SRC_URI="https://github.com/elementary/granite/archive/refs/tags/6.2.0.tar.gz ->
 SHA256="067d31445da9808a802fca523630c3e4b84d2d7c78ae547ced017cb7f3b9c6b5"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/vala toolchain/gettext libs/glib libs/gtk3 libs/libgee"
 RDEPEND="libs/glib libs/gtk3 libs/libgee system/glibc"
-BUILD_FLAGS="-Ddocumentation=false -Ddemo=false -Dintrospection=false"
+BUILD_FLAGS="-Ddocumentation=false -Dintrospection=false"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}

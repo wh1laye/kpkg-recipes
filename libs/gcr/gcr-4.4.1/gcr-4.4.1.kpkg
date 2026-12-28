@@ -6,6 +6,7 @@ SRC_URI="https://github.com/GNOME/gcr/archive/refs/tags/4.4.1.tar.gz -> gcr-4.4.
 SHA256="1ed7b40293dfe4db0c330456ffc5dafcdf80a656457b0720a41a1b4f1b0b99bc"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gtk4 libs/libsecret libs/p11-kit"
 RDEPEND="libs/glib libs/gtk4 libs/libsecret system/glibc libs/p11-kit"
+BUILD_FLAGS="-Dgtk_doc=false"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}

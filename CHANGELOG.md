@@ -4,6 +4,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Fixed the `granite`, `gcr`, `gnome-desktop`, `libadwaita`, `kscreenlocker` and `zen-browser` builds
 - Added `libseccomp`, `granite` and `ministream` and fixed the `gcr`, `libplasma` and `quickshell` builds
 - Enabled the AMD and Nouveau parts of `libdrm` for Mesa
 

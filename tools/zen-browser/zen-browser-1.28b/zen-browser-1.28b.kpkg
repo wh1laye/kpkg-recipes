@@ -7,6 +7,10 @@ SHA256="6063b21ca6abb3e8ef986ddd30300f9d487be264b5646d0fb24658bebaf89af0"
 DEPEND="toolchain/gcc toolchain/make toolchain/llvm toolchain/rust toolchain/cbindgen toolchain/nodejs toolchain/nasm toolchain/python toolchain/perl toolchain/m4 toolchain/pkgconf tools/zip tools/unzip libs/gtk3 libs/glib libs/alsa-lib libs/pulseaudio libs/libffi system/dbus system/zlib libs/zstd"
 RDEPEND="libs/gtk3 libs/glib libs/alsa-lib libs/pulseaudio libs/libffi system/dbus system/zlib libs/fontconfig libs/freetype system/glibc"
 
+prepare() {
+  sed -i -e '0,/^#include /s//#include "mozilla\/WidgetUtilsGtk.h"\n#include /' -e 's/return GdkIsWaylandDisplay()/return mozilla::widget::GdkIsWaylandDisplay()/' widget/gtk/BufferSurface.cpp
+}
+
 configure() {
   printf '%s\n' 'ac_add_options --enable-application=browser' 'ac_add_options --prefix=/usr' 'ac_add_options --enable-release' 'ac_add_options --enable-default-toolkit=cairo-gtk3-wayland-only' 'ac_add_options --enable-audio-backends=pulseaudio' 'ac_add_options --without-wasm-sandboxed-libraries' 'ac_add_options --disable-debug-symbols' 'ac_add_options --disable-tests' 'ac_add_options --disable-updater' 'ac_add_options --disable-crashreporter' 'mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj' >> mozconfig
 }
