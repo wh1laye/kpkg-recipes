@@ -1,0 +1,6 @@
+key=8abf8f75e1fb75a9efe70728308cde93ad77733b7653968ca909dfb17dd57c96
+sha256=4243a6ca73f43c6c54e41e21e851c9b41c30c00a37308e3e3b939b423478966c
+package=libs/libdrm-2.4.127
+arch=x86_64
+parts=1
+file=libs-libdrm-2.4.127-8abf8f75e1fb75a9.kpkbin
