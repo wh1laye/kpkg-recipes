@@ -9,7 +9,7 @@ RDEPEND="libs/extra-cmake-modules libs/kcrash libs/kglobalaccel libs/ki18n libs/
 BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
 prepare() {
-  sed -i -e '/^#include <KKeyServer>$/d' -e 's/!KKeyServer::isShiftAsModifierAllowed(keyCodeQt)/false/' globalaccel.cpp
+  sed -i -e '/^#include <KKeyServer>$/d' -e '/^#include <netwm.h>$/d' -e 's/!KKeyServer::isShiftAsModifierAllowed(keyCodeQt)/false/' globalaccel.cpp
 }
 
 configure() {
