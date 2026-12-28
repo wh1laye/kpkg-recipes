@@ -1,0 +1,6 @@
+key=a6a62929663e5d4ce806e007e74b79b40ae2b551e529b955fa7351f4de3834be
+sha256=a51f425c09ae874d0c37dedd3b40b1fd5555db69a5d780b30b6d776de03199ee
+package=libs/libwacom-2.20.1
+arch=x86_64
+parts=1
+file=libs-libwacom-2.20.1-a6a62929663e5d4c.kpkbin
