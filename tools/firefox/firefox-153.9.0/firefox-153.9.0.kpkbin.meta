@@ -1,0 +1,6 @@
+key=ff8409df9c9587a1bb620defde423d5c87adf7c6a4a5a3da18e4fda75dd3d988
+sha256=6bb6b651ccafbfac868bf4a5b4324a3405f1e5ddbe17abfc66d5965c6a255327
+package=tools/firefox-153.9.0
+arch=x86_64
+parts=1
+file=tools-firefox-153.9.0-ff8409df9c9587a1.kpkbin
