@@ -1,0 +1,6 @@
+key=5b39ced15f0a3eea64ffc0648569b3785f4c2186e52ed9607d4fb57f67ba0851
+sha256=88002dc1ff92daa9776743b2c6820f9774f95e2a74f282e8dad4cd0531e81763
+package=tools/kscreenlocker-6.8.4
+arch=x86_64
+parts=1
+file=tools-kscreenlocker-6.8.4-5b39ced15f0a3eea.kpkbin
