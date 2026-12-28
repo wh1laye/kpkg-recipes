@@ -3,6 +3,7 @@ VERSION=0.99.1
 DESCRIPTION="Markup stream parsing library"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://gitlab.gnome.org/GNOME/ministream/-/archive/0.99.1/ministream-0.99.1.tar.gz"
+SHA256="4cd263f5b8c1e7c56a461b00fecfedc84e1eb5911ec7bf8749a76fdee5792192"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib"
 RDEPEND="libs/glib system/glibc"
 BUILD_FLAGS="-Dintrospection=disabled -Das-compare=disabled -Dtests=false"
