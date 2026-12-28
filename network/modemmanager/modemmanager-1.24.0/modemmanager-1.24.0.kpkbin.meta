@@ -1,0 +1,6 @@
+key=374a3d49f7ee8f9e6619b7c04f56a7cd9950a1b84627e9654aa2f7141951fae5
+sha256=e301cda03ad045398a482ed654b354c43148e0e3669848ae9f28ddb0d317fa70
+package=network/modemmanager-1.24.0
+arch=x86_64
+parts=1
+file=network-modemmanager-1.24.0-374a3d49f7ee8f9e.kpkbin
