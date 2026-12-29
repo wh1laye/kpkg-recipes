@@ -10,6 +10,7 @@ BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
 prepare() {
   sed -i '/#include <netwm.h>/d' applets/taskmanager/backend.h
+  sed -i '/add_subdirectory(kaccess)/d' CMakeLists.txt
   sed -i '/add_subdirectory(tastenbrett)/d;/add_dependencies(kcm_keyboard tastenbrett)/d' kcms/keyboard/CMakeLists.txt
   sed -i '/#include <KWindowInfo>/d' imports/activitymanager/switcherbackend.cpp
   sed -i '/#include <fixx11h.h>/d' kcms/mouse/inputbackend.cpp
