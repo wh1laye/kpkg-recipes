@@ -11,7 +11,7 @@ prepare() {
   mkdir -p mutter-51.2/subprojects/gvdb
   cp -a gvdb-b54bc5da25127ef416858a3ad92e57159ff565b3/. mutter-51.2/subprojects/gvdb/
 }
-BUILD_FLAGS="-Dxwayland=false -Dopengl=false -Dtests=disabled"
+BUILD_FLAGS="-Dxwayland=false -Dopengl=false -Dprofiler=false -Dtests=disabled"
 
 configure() {
   cd mutter-51.2

@@ -1,0 +1,21 @@
+PACKAGE=libpwquality
+VERSION=1.4.5
+DESCRIPTION="Password quality checking library"
+LICENSE="BSD-3-Clause OR GPL-2.0-or-later"
+SRC_URI="https://github.com/libpwquality/libpwquality/releases/download/libpwquality-1.4.5/libpwquality-1.4.5.tar.bz2"
+SHA256="6fcf18b75d305d99d04d2e42982ed5b787a081af2842220ed63287a2d6a10988"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/cracklib"
+RDEPEND="libs/cracklib system/glibc"
+BUILD_FLAGS="--disable-static --disable-python-bindings --disable-pam"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

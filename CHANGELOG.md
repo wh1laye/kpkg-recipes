@@ -4,6 +4,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Added `libs/cracklib` and `libs/libpwquality`, enabled introspection in `graphene`, `gtk4` and `libadwaita` for Blueprint and disabled the `mutter` profiler
 - Added `tools/desktop-file-utils` and fixed the `pipewire`, `gnome-online-accounts` and `nautilus` dependencies
 - Added `libs/gnome-online-accounts` and fixed the `pipewire` and `glycin` builds
 - Updated `system/pipewire` to 1.6.0, added `libs/glycin` and `libs/libportal`, and fixed the `nautilus` and `gnome-control-center` dependencies
