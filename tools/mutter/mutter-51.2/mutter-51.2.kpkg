@@ -10,8 +10,9 @@ RDEPEND="system/colord libs/cairo libs/mesa libs/fribidi libs/glib libs/gnome-de
 prepare() {
   mkdir -p mutter-51.2/subprojects/gvdb
   cp -a gvdb-b54bc5da25127ef416858a3ad92e57159ff565b3/. mutter-51.2/subprojects/gvdb/
+  sed -i "/^subdir('doc\/man')/d" mutter-51.2/meson.build
 }
-BUILD_FLAGS="-Dxwayland=false -Dopengl=false -Dprofiler=false -Dbash_completion=false -Dtests=disabled"
+BUILD_FLAGS="-Dxwayland=false -Dopengl=false -Dprofiler=false -Dbash_completion=false -Dtests=disabled -Ddevkit=disabled -Dinstalled_tests=false"
 
 configure() {
   cd mutter-51.2

@@ -4,6 +4,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Fixed the `mutter`, `gnome-shell`, `plasma-workspace` and `plasma-desktop` builds without `rst2man` and X11 and vendored `libshew`
 - `gnome-session` is now an OpenRC launcher because upstream requires `systemd`, `gnome-shell` builds without the calendar server, and `mutter`, `gnome-control-center` and `plasma-workspace` got missing dependencies
 - Disabled bash completion in `mutter` and IBus in `gnome-control-center`
 - Added `gettext` to `nautilus` and `mutter` and `cups` to `gnome-control-center`
@@ -33,6 +34,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Fixed the `mutter`, `gnome-shell`, `plasma-workspace` and `plasma-desktop` builds without `rst2man` and X11 and vendored `libshew`
 - `tools/bin-build.sh` refreshes the base `python` and `meson` first: the stale `_ctypes` of the stage3 crashed `firefox` and `zen-browser`
 - Added `libXfixes`, `libXrender`, `libXcursor`, `libei`, `python-attrs` and `sassc`; fixed `sqlite` (FTS5), `graphene`, `gtk4`, `hyprtoolkit`, `hyprland`, `hyprpaper`, `xdg-desktop-portal-hyprland`, `kwallet` and the `ki18n` dependents
 - Fixed `pango` with fontconfig 2.15, `gnome-autoar` with the base meson, `tinysparql` and `gdm`; added `libs/libstemmer` and `libs/dconf`
