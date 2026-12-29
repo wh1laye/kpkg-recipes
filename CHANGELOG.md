@@ -4,6 +4,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- `gnome-session` is now an OpenRC launcher because upstream requires `systemd`, `gnome-shell` builds without the calendar server, and `mutter`, `gnome-control-center` and `plasma-workspace` got missing dependencies
 - Disabled bash completion in `mutter` and IBus in `gnome-control-center`
 - Added `gettext` to `nautilus` and `mutter` and `cups` to `gnome-control-center`
 - Added `libs/cracklib` and `libs/libpwquality`, enabled introspection in `graphene`, `gtk4` and `libadwaita` for Blueprint and disabled the `mutter` profiler

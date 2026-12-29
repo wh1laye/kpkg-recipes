@@ -1,20 +1,37 @@
 PACKAGE=gnome-session
 VERSION=51.0
-DESCRIPTION="gnome-session for the GNOME stack"
+DESCRIPTION="GNOME session launcher for OpenRC and elogind"
 LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
 SRC_URI="https://github.com/GNOME/gnome-session/archive/refs/tags/51.0.tar.gz -> gnome-session-51.0.tar.gz"
 SHA256="e4910848a74bc569619ec24261db9e33cdddbb4845adb0e1009fbddeb1edd524"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gnome-desktop"
-RDEPEND="libs/glib libs/gnome-desktop system/glibc"
+DEPEND="system/dbus tools/gnome-shell tools/gnome-settings-daemon"
+RDEPEND="system/dbus system/elogind tools/gnome-shell tools/gnome-settings-daemon"
 
 configure() {
-  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+  true
 }
 
 build() {
-  meson compile -C build -j "${JOBS:-$(nproc)}"
+  printf '%s\n' '#!/bin/sh' \
+    'export XDG_CURRENT_DESKTOP=GNOME XDG_SESSION_DESKTOP=gnome XDG_SESSION_TYPE=wayland' \
+    'if [ -z "$KRYONUX_GNOME_BUS" ]; then exec env KRYONUX_GNOME_BUS=1 dbus-run-session -- "$0" "$@"; fi' \
+    'for p in pipewire wireplumber pipewire-pulse; do command -v "$p" >/dev/null 2>&1 && "$p" >/dev/null 2>&1 & done' \
+    'gnome-shell --wayland "$@" &' \
+    'shell=$!' \
+    'n=0' \
+    'while [ ! -S "$XDG_RUNTIME_DIR/wayland-0" ] && [ "$n" -lt 20 ]; do n=$((n+1)); sleep 1; done' \
+    'export WAYLAND_DISPLAY=wayland-0' \
+    'dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE' \
+    'for d in /usr/libexec/gsd-*; do [ -x "$d" ] && "$d" >/dev/null 2>&1 & done' \
+    'wait "$shell"' > gnome-session.sh
+  printf '%s\n' '[Desktop Entry]' \
+    'Name=GNOME' \
+    'Exec=gnome-session' \
+    'Type=Application' \
+    'DesktopNames=GNOME' > gnome.desktop
 }
 
 install() {
-  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+  install -Dm755 gnome-session.sh "$DESTDIR/usr/bin/gnome-session"
+  install -Dm644 gnome.desktop "$DESTDIR/usr/share/wayland-sessions/gnome.desktop"
 }
