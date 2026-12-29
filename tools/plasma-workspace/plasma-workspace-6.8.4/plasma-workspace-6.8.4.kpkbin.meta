@@ -1,0 +1,6 @@
+key=1f63348c0009b3e0115bef0d05de0efb9d02625c99270c94d123c914f9a1cc45
+sha256=41921b9713be1dd43e71ed1849b19a52f5b4e9db416ab0b48bd046f235f86d36
+package=tools/plasma-workspace-6.8.4
+arch=x86_64
+parts=1
+file=tools-plasma-workspace-6.8.4-1f63348c0009b3e0.kpkbin
