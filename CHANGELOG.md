@@ -4,6 +4,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Disabled bash completion in `mutter` and IBus in `gnome-control-center`
 - Added `gettext` to `nautilus` and `mutter` and `cups` to `gnome-control-center`
 - Added `libs/cracklib` and `libs/libpwquality`, enabled introspection in `graphene`, `gtk4` and `libadwaita` for Blueprint and disabled the `mutter` profiler
 - Added `tools/desktop-file-utils` and fixed the `pipewire`, `gnome-online-accounts` and `nautilus` dependencies
