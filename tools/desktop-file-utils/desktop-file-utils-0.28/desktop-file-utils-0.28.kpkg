@@ -1,0 +1,21 @@
+PACKAGE=desktop-file-utils
+VERSION=0.28
+DESCRIPTION="Utilities for desktop entry files"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/d/desktop-file-utils/desktop-file-utils_0.28.orig.tar.xz"
+SHA256="4401d4e231d842c2de8242395a74a395ca468cd96f5f610d822df33594898a70"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib"
+RDEPEND="libs/glib system/glibc"
+BUILD_FLAGS=""
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}
