@@ -1,0 +1,6 @@
+key=60e73a4d4b3f0394103f980c51919338139140d5cdfd99a1879dfae54f0cb012
+sha256=a89d317dd5a652740d9e2695b0fc846a0d1c877a83912e9676a50f18c3d3d2e2
+package=tools/gnome-shell-51.2
+arch=x86_64
+parts=1
+file=tools-gnome-shell-51.2-60e73a4d4b3f0394.kpkbin
