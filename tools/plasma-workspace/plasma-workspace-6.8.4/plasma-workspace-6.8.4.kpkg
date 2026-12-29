@@ -9,7 +9,7 @@ RDEPEND="libs/kirigami-addons libs/networkmanager-qt libs/kwallet libs/kdoctools
 BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF -DBUILD_xembed-sni-proxy=OFF"
 
 prepare() {
-  sed -i '/^ *X11::X11$/d' kcms/colors/CMakeLists.txt
+  sed -i '/^ *X11::X11$/d' kcms/colors/CMakeLists.txt logout-greeter/CMakeLists.txt
 }
 
 configure() {

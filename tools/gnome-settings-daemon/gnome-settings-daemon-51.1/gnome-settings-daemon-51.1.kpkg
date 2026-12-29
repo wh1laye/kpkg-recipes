@@ -6,7 +6,7 @@ SRC_URI="https://github.com/GNOME/gnome-settings-daemon/archive/refs/tags/51.1.t
 SHA256="8c601f9cbcc10a0d30ddc726077bf3ed5541a0c51fe9f8d16bf02f39bfb288a8 39b3fb067d2e96a83a0750dc5e43d168febd79d01352560e06d4d3579d49926e"
 DEPEND="system/colord libs/libnotify toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gcr libs/geocode-glib libs/glib libs/gnome-desktop libs/gsettings-desktop-schemas libs/libgudev libs/libcanberra system/elogind network/networkmanager system/polkit system/eudev libs/libgweather libs/geoclue system/upower libs/pulseaudio"
 RDEPEND="system/colord libs/libnotify libs/gcr libs/geocode-glib libs/glib libs/gnome-desktop libs/gsettings-desktop-schemas libs/libgudev libs/libcanberra system/elogind network/networkmanager system/polkit system/eudev system/glibc libs/libgweather libs/geoclue system/upower libs/pulseaudio"
-BUILD_FLAGS="-Dsystemd=false -Dsystemd-units=false -Delogind=true -Dwwan=false -Dcups=false -Dsmartcard=false"
+BUILD_FLAGS="-Dsystemd=false -Dsystemd-units=false -Delogind=true -Dwwan=false -Dcups=false -Dxwayland=false -Dsmartcard=false"
 
 prepare() {
   mkdir -p gnome-settings-daemon-51.1/subprojects/gvc
