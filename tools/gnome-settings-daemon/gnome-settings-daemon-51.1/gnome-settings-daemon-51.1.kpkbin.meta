@@ -1,0 +1,6 @@
+key=0b6600310138b8cd9a850c71a7b3270b303ba14916bd3b87b4a98bf7a5fcf26c
+sha256=890c610f6d4a753255fcf25ff731236825f793736b9942ad3f1187448fba6433
+package=tools/gnome-settings-daemon-51.1
+arch=x86_64
+parts=1
+file=tools-gnome-settings-daemon-51.1-0b6600310138b8cd.kpkbin
