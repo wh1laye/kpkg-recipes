@@ -1,6 +1,6 @@
-key=c8a7448cf329b08dea8cdc72c7b8ad0f746558ede21c21a7cf2492c8dbeab760
-sha256=fe90d95a84fe886d6d0c46ac220db1ef96ddbfd319cc1f6d8a8b71b711b9941d
+key=7f0a50eeef23d5fda9afd1bf4d14d56f3a8084ecfe2d3b199b21ad1cd1ee19c0
+sha256=f839190e2b7a76406b0fe8f3cc1bb0297ce30f163cac2dcdbd5eab44ce9bdf0d
 package=libs/libadwaita-1.10.0
 arch=x86_64
 parts=1
-file=libs-libadwaita-1.10.0-c8a7448cf329b08d.kpkbin
+file=libs-libadwaita-1.10.0-7f0a50eeef23d5fd.kpkbin
