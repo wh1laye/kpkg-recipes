@@ -12,6 +12,8 @@ prepare() {
   sed -i '/^ *X11::X11$/d' kcms/colors/CMakeLists.txt logout-greeter/CMakeLists.txt
   sed -i '/add_subdirectory( *kfontinst *)/d' kcms/CMakeLists.txt
   sed -i '/KX11Extras/d;/#include <KStartupInfo>/d;/#include <netwm.h>/d' libtaskmanager/virtualdesktopinfo.cpp shell/desktopview.cpp klipper/klipperpopup.cpp klipper/urlgrabber.cpp libnotificationmanager/server.cpp libnotificationmanager/portal_p.cpp applets/kicker/dashboardwindow.cpp applets/kicker/windowsystem.cpp applets/notifications/notificationapplet.cpp applets/notifications/notificationwindow.cpp
+  sed -i '/KUserTimestamp/d;/#include <KWindowInfo>/d' soliduiserver/soliduiserver.cpp appmenu/menuimporter.cpp
+  sed -i '/if (KWindowSystem::isPlatformX11()) {/,/^    }$/d' appmenu/menuimporter.cpp
   sed -i '/^namespace X11Info$/,+6d' libtaskmanager/virtualdesktopinfo.cpp
   sed -i '/KStartupInfoId startupId;/,/startupId\.id()/d' libnotificationmanager/server.cpp
   sed -i '/KStartupInfoId startupId;/,/^        });$/d' libnotificationmanager/portal_p.cpp

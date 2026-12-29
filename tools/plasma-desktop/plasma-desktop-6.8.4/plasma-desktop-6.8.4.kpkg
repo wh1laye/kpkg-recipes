@@ -10,6 +10,8 @@ BUILD_FLAGS="-DBUILD_PYTHON_BINDINGS=OFF -DWITH_X11=OFF"
 
 prepare() {
   sed -i '/#include <netwm.h>/d' applets/taskmanager/backend.h
+  sed -i '/#include <KWindowInfo>/d' imports/activitymanager/switcherbackend.cpp
+  sed -i '/#include <fixx11h.h>/d' kcms/mouse/inputbackend.cpp
 }
 
 configure() {
