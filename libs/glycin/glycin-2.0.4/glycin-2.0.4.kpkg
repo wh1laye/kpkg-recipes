@@ -1,0 +1,21 @@
+PACKAGE=glycin
+VERSION=2.0.4
+DESCRIPTION="Sandboxed image loading library"
+LICENSE="MPL-2.0 OR LGPL-2.1-or-later"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/glycin-2.0.4-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/rust libs/cairo libs/glib libs/gtk4 libs/lcms2 libs/libseccomp libs/fontconfig libs/librsvg"
+RDEPEND="libs/cairo libs/glib libs/gtk4 libs/lcms2 libs/libseccomp libs/fontconfig libs/librsvg tools/bubblewrap system/glibc"
+BUILD_FLAGS="-Dloaders=glycin-image-rs,glycin-svg -Dglycin-loaders=true -Dlibglycin=true -Dlibglycin-gtk4=true -Dglycin-thumbnailer=false -Dintrospection=false -Dvapi=false -Dtests=false"
+
+configure() {
+  export CARGO_NET_OFFLINE=true
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

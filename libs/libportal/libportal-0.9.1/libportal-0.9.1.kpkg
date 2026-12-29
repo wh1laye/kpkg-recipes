@@ -1,0 +1,21 @@
+PACKAGE=libportal
+VERSION=0.9.1
+DESCRIPTION="Flatpak portal client library"
+LICENSE="LGPL-3.0-only"
+SRC_URI="https://github.com/flatpak/libportal/archive/refs/tags/0.9.1.tar.gz -> libportal-0.9.1.tar.gz"
+SHA256="ea422b789ae487e04194d387bea031fd7485bf88a18aef8c767f7d1c29496a4e"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gtk4"
+RDEPEND="libs/glib libs/gtk4 system/glibc"
+BUILD_FLAGS="-Dbackend-gtk3=disabled -Dbackend-gtk4=enabled -Dbackend-qt5=disabled -Dbackend-qt6=disabled -Dintrospection=false -Dvapi=false -Ddocs=false -Dtests=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

@@ -13,7 +13,7 @@ for f in "$repo"/toolchain/cbindgen/*/*.kpkg; do
   gh release view vendor >/dev/null 2>&1 || gh release create vendor --title vendor --notes "Vendored source archives"
   gh release upload vendor "$work/$asset"
 done
-for name in cargo-c librsvg; do
+for name in cargo-c librsvg glycin; do
   for f in "$repo"/*/"$name"/*/*.kpkg; do
     ver=$(sed -n 's/^VERSION=//p' "$f")
     asset=$name-$ver-vendored.tar.gz
@@ -24,6 +24,8 @@ for name in cargo-c librsvg; do
       if [ "$name" = cargo-c ]; then
         curl -fsSL --retry 3 "https://github.com/lu-zero/cargo-c/archive/refs/tags/v$ver.tar.gz" | tar xz -C "$work/$name-$ver" --strip-components=1
         curl -fsSL --retry 3 -o "$work/$name-$ver/Cargo.lock" "https://github.com/lu-zero/cargo-c/releases/download/v$ver/Cargo.lock"
+      elif [ "$name" = glycin ]; then
+        curl -fsSL --retry 3 "https://github.com/GNOME/glycin/archive/refs/tags/$ver.tar.gz" | tar xz -C "$work/$name-$ver" --strip-components=1
       else
         curl -fsSL --retry 3 "https://archive.ubuntu.com/ubuntu/pool/main/libr/librsvg/librsvg_$ver.orig.tar.xz" | tar xJ -C "$work/$name-$ver" --strip-components=1
       fi
