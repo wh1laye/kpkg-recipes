@@ -2,20 +2,29 @@ PACKAGE=gnome-desktop
 VERSION=51.0
 DESCRIPTION="gnome-desktop for the GNOME stack"
 LICENSE="GPL-2.0-or-later AND LGPL-2.1-or-later"
-SRC_URI="https://github.com/GNOME/gnome-desktop/archive/refs/tags/51.0.tar.gz -> gnome-desktop-51.0.tar.gz"
-SHA256="e5e3f25cb39fa34cbd0465420ba91910dec30af787e464d620fb05d4e2c9d90c"
+SRC_URI="https://github.com/GNOME/gnome-desktop/archive/refs/tags/51.0.tar.gz -> gnome-desktop-51.0.tar.gz https://github.com/nayuki/QR-Code-generator/archive/8329a7108fc22be3e1eec0a9f9318978579e3621.tar.gz -> qrcodegen-8329a7108fc2.tar.gz"
+SHA256="e5e3f25cb39fa34cbd0465420ba91910dec30af787e464d620fb05d4e2c9d90c e45bca291a4f474c114db85a3d99357ab1fa7542f369f0c86da8b1cc1a0631fa"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/fontconfig libs/glib libs/gsettings-desktop-schemas libs/gtk3 libs/gtk4 system/eudev libs/iso-codes libs/xkeyboard-config libs/libxkbcommon libs/libseccomp"
 RDEPEND="libs/fontconfig libs/glib libs/gsettings-desktop-schemas libs/gtk3 libs/gtk4 system/eudev system/glibc libs/iso-codes libs/xkeyboard-config libs/libxkbcommon libs/libseccomp"
-BUILD_FLAGS="-Ddesktop_docs=false -Dqr=disabled -Dintrospection=false"
+BUILD_FLAGS="-Ddesktop_docs=false -Dqr=enabled -Dintrospection=false"
+
+prepare() {
+  mkdir -p gnome-desktop-51.0/subprojects/qrcodegen
+  cp -a QR-Code-generator-8329a7108fc22be3e1eec0a9f9318978579e3621/. gnome-desktop-51.0/subprojects/qrcodegen/
+  cp -a gnome-desktop-51.0/subprojects/packagefiles/qrcodegen/. gnome-desktop-51.0/subprojects/qrcodegen/
+}
 
 configure() {
+  cd gnome-desktop-51.0
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
 }
 
 build() {
+  cd gnome-desktop-51.0
   meson compile -C build -j "${JOBS:-$(nproc)}"
 }
 
 install() {
+  cd gnome-desktop-51.0
   DESTDIR="$DESTDIR" meson install -C build --no-rebuild
 }
