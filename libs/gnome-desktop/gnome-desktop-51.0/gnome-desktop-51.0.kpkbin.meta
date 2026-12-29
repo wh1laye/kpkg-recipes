@@ -1,6 +1,6 @@
-key=9216bde05bf91dbc81a5470c590438eb435079a34d82c92bd686d56ebd43a168
-sha256=f8e59680b9775773df2f555616729b2308e1521b0a93535e7a0e50d11c71164c
+key=b9c1b6b2cca6bdf3af0d761cf6b25fa9c3bbc80ff53880fcb58134f844cf03aa
+sha256=a1fe2710244997cad6f7d503d3750e362098d1dabb66e022049fce6dca0b4676
 package=libs/gnome-desktop-51.0
 arch=x86_64
 parts=1
-file=libs-gnome-desktop-51.0-9216bde05bf91dbc.kpkbin
+file=libs-gnome-desktop-51.0-b9c1b6b2cca6bdf3.kpkbin
