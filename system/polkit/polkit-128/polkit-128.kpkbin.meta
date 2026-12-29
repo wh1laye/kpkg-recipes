@@ -1,6 +1,6 @@
-key=72fa7d558a80d8ce2780ba514263c8aa2a7b4851e9cb5375413cbc5f115c119e
-sha256=88b6caf74a045a705adb94b5167bc1cbdd77b600c1dbb6d4436a385b79f268cb
+key=eaa39f60976aca918000c31b56e7df0c4eb30a735bf241766336b1917316706f
+sha256=d5c0b29605ef26ccf75ab6cf2f64bc8793b4dc2cbccb50e29428b3ff274ed5e6
 package=system/polkit-128
 arch=x86_64
 parts=1
-file=system-polkit-128-72fa7d558a80d8ce.kpkbin
+file=system-polkit-128-eaa39f60976aca91.kpkbin
