@@ -4,7 +4,7 @@ DESCRIPTION="Sandboxed image loading library"
 LICENSE="MPL-2.0 OR LGPL-2.1-or-later"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/glycin-2.0.4-vendored.tar.gz"
 SHA256="f57fe2af0281d5315f3300714e3adbc219ed88ab9f61ba512a485ec0e03b5e8d"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/rust libs/cairo libs/glib libs/gtk4 libs/lcms2 libs/libseccomp libs/fontconfig libs/librsvg"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/rust libs/cairo libs/glib libs/gtk4 libs/lcms2 libs/libseccomp libs/fontconfig libs/librsvg toolchain/gettext"
 RDEPEND="libs/cairo libs/glib libs/gtk4 libs/lcms2 libs/libseccomp libs/fontconfig libs/librsvg tools/bubblewrap system/glibc"
 BUILD_FLAGS="-Dloaders=glycin-image-rs,glycin-svg -Dglycin-loaders=true -Dlibglycin=true -Dlibglycin-gtk4=true -Dglycin-thumbnailer=false -Dintrospection=false -Dvapi=false -Dtests=false"
 

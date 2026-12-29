@@ -4,6 +4,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Added `libs/gnome-online-accounts` and fixed the `pipewire` and `glycin` builds
 - Updated `system/pipewire` to 1.6.0, added `libs/glycin` and `libs/libportal`, and fixed the `nautilus` and `gnome-control-center` dependencies
 - Enabled the QR library in `gnome-desktop` for `gnome-control-center` and added `libwacom` to `mutter`
 - Disabled the remaining X11 parts of `mutter`, `gnome-settings-daemon` and `plasma-workspace`; `gnome-control-center` now builds with `gettext`

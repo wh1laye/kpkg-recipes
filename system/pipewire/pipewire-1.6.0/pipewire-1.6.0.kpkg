@@ -6,7 +6,7 @@ SRC_URI="https://github.com/PipeWire/pipewire/archive/refs/tags/1.6.0.tar.gz -> 
 SHA256="eef582901d8323669560dd32e3b76b1b15011d73a38f0035a3f11b933112f397"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/alsa-lib system/dbus system/eudev"
 RDEPEND="libs/alsa-lib system/dbus system/eudev system/glibc"
-BUILD_FLAGS="-Ddocs=disabled -Dman=disabled -Dtests=disabled -Dexamples=disabled -Dsystemd=disabled -Dsession-managers=[] -Dgstreamer=disabled -Djack=disabled -Dlibcamera=disabled -Dvulkan=disabled -Dv4l2=disabled -Dbluez5=disabled -Dpw-cat=disabled -Dsdl2=disabled -Dsndfile=disabled -Dlibpulse=disabled -Dx11=disabled -Davahi=disabled -Dlibusb=disabled -Dlv2=disabled -Dreadline=disabled -Dselinux=disabled -Dalsa=enabled -Dudev=enabled -Ddbus=enabled -Dpipewire-alsa=enabled"
+BUILD_FLAGS="-Ddocs=disabled -Dman=disabled -Dtests=disabled -Dexamples=disabled -Dlibsystemd=disabled -Dsystemd-system-service=disabled -Dsystemd-user-service=disabled -Dsession-managers=[] -Dgstreamer=disabled -Djack=disabled -Dlibcamera=disabled -Dvulkan=disabled -Dv4l2=disabled -Dbluez5=disabled -Dpw-cat=disabled -Dsdl2=disabled -Dsndfile=disabled -Dlibpulse=disabled -Dx11=disabled -Davahi=disabled -Dlibusb=disabled -Dlv2=disabled -Dreadline=disabled -Dselinux=disabled -Dalsa=enabled -Dudev=enabled -Ddbus=enabled -Dpipewire-alsa=enabled"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
