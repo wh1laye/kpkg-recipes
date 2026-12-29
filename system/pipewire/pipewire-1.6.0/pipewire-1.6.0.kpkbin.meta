@@ -1,0 +1,6 @@
+key=ac325d8942e0285ba1e4b034fdcb24551593ed44fa50e8dc6be5ed6e04004fb0
+sha256=6c24a166af0e4051b777d42034d64ae291b3478cb5184919ff0edaad2eda74a9
+package=system/pipewire-1.6.0
+arch=x86_64
+parts=1
+file=system-pipewire-1.6.0-ac325d8942e0285b.kpkbin
