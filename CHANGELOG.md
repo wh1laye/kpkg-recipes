@@ -4,6 +4,8 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Removed `libinput` 1.25.0, its GitLab archive changed and failed the release checksum
+
 - Removed `sddm` and added OpenRC services for the daemons
 - Fixed many of the failed binary builds, enabled X11 in `gtk3` and `mesa` and updated `go` to 1.27.5
 - Added `ayugram-desktop`, `ski`, `deno`, `opencode`, `clash-verge-rev`, `ananicy-cpp`, `gpu-screen-recorder`, `shellcheck`, `unrar`, `ttf-rubik`, `scx`, `rav1e`, `libdovi`, `virtiofsd`, `bpf` and their dependencies
