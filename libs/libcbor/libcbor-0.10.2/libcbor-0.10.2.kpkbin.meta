@@ -1,0 +1,6 @@
+key=85b474ebf45df8c2e3e36bbadaf54265eaf2bd5ebf06fd96336ea0a5c723fe0a
+sha256=afe4b3a1fb1c4a3713407660afe7bbf04a1578d00a1130349c2f692b51a9d9e8
+package=libs/libcbor-0.10.2
+arch=x86_64
+parts=1
+file=libs-libcbor-0.10.2-85b474ebf45df8c2.kpkbin
