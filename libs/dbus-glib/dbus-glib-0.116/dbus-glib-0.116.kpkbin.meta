@@ -1,0 +1,6 @@
+key=3f0027d89c80dd7b993b33b4e9f95216855e318b5bfd16e3dd3370813dfc59e8
+sha256=da7da5bf77b25b0ffb77f7f731c5fc22ffc9722f2fa09be9ad1704446c9910c8
+package=libs/dbus-glib-0.116
+arch=x86_64
+parts=1
+file=libs-dbus-glib-0.116-3f0027d89c80dd7b.kpkbin
