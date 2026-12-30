@@ -1,0 +1,6 @@
+key=de8e939a98199ccfd90222385d55f6b4bfb70b3b3d45b0237e706cdedf4d27e7
+sha256=e1a02ebdae7731ed1083498299a2c80f65eda1d54461e7fe3f7301ed9940bd15
+package=tools/virtiofsd-1.13.3
+arch=x86_64
+parts=1
+file=tools-virtiofsd-1.13.3-de8e939a98199ccf.kpkbin
