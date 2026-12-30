@@ -4,8 +4,8 @@ DESCRIPTION="blueman for Kryonux"
 LICENSE="GPL-2.0-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/b/blueman/blueman_2.4.4.orig.tar.xz -> blueman_2.4.4.orig.tar.xz"
 SHA256="d34f9154c8c6887d15679d129744922ac72f6a71cb2bccfb6662f8ca446e85f0"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/glib toolchain/gettext network/bluez toolchain/python libs/pygobject system/polkit"
-RDEPEND="libs/glib network/bluez libs/pygobject system/polkit system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/glib toolchain/gettext network/bluez toolchain/python libs/pygobject system/polkit libs/python-cython libs/gtk3"
+RDEPEND="libs/python-cython libs/pygobject libs/gtk3 libs/glib network/bluez system/polkit system/glibc"
 
 configure() {
   [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi

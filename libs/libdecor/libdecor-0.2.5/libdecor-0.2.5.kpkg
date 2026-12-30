@@ -6,6 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libd/libdecor-0/libdecor-0_
 SHA256="5aa8cb05ed8e2bfea0791342072108aa41965700d7b848d4cc2f866c6a2b8734"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/cairo system/dbus libs/mesa libs/gtk3 libs/pango libs/wayland libs/libxkbcommon libs/wayland-protocols"
 RDEPEND="libs/cairo system/dbus libs/mesa libs/gtk3 libs/pango libs/wayland libs/libxkbcommon libs/wayland-protocols system/glibc"
+BUILD_FLAGS="-Ddemo=false"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}

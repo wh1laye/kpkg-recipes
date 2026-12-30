@@ -1,0 +1,11 @@
+#!/sbin/openrc-run
+
+description="IRQ balancing daemon"
+command=/usr/sbin/irqbalance
+command_args="--foreground"
+command_background=true
+pidfile=/run/irqbalance.pid
+
+depend() {
+  after bootmisc
+}

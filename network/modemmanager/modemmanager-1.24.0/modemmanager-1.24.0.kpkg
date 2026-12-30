@@ -18,4 +18,5 @@ build() {
 
 install() {
   DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+  command install -Dm755 "$FILESDIR/modemmanager.initd" "$DESTDIR/etc/init.d/modemmanager"
 }

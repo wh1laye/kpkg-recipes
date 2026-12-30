@@ -2,9 +2,9 @@ PACKAGE=libdbusmenu
 VERSION=18.10.20180917
 DESCRIPTION="libdbusmenu for Kryonux"
 LICENSE="LGPL-2.1-or-later"
-SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libd/libdbusmenu/libdbusmenu_18.10.20180917~bzr492+repack1.orig.tar.xz -> libdbusmenu_18.10.20180917~bzr492+repack1.orig.tar.xz"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libd/libdbusmenu/libdbusmenu_18.10.20180917~bzr492+repack1.orig.tar.xz -> libdbusmenu_18.10.20180917.bzr492+repack1.orig.tar.xz"
 SHA256="41298b926573419f21864205317461750b833c596af6ab0bd206e13336f8cee3"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/gobject-introspection toolchain/intltool libs/at-spi2-core libs/gdk-pixbuf libs/glib libs/gtk3 libs/json-glib libs/libX11 toolchain/vala"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/gobject-introspection toolchain/intltool libs/at-spi2-core libs/gdk-pixbuf libs/glib libs/gtk3 libs/json-glib libs/libX11 toolchain/vala libs/glib-gir"
 RDEPEND="libs/gobject-introspection libs/at-spi2-core libs/gdk-pixbuf libs/glib libs/gtk3 libs/json-glib libs/libX11 system/glibc"
 
 configure() {

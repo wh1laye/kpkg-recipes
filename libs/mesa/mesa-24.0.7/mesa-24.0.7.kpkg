@@ -4,9 +4,9 @@ DESCRIPTION="OpenGL and EGL implementation with software rendering"
 LICENSE="MIT"
 SRC_URI="https://archive.mesa3d.org/mesa-24.0.7.tar.xz"
 SHA256="7454425f1ed4a6f1b5b107e1672b30c88b22ea0efea000ae2c7d96db93f6c26a"
-DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/libdrm libs/wayland libs/wayland-protocols libs/expat system/zlib libs/zstd libs/python-mako toolchain/flex toolchain/bison toolchain/python toolchain/llvm18 libs/elfutils libs/glslang libs/python-packaging libs/python-setuptools libs/python-markupsafe"
-RDEPEND="libs/libdrm libs/wayland libs/wayland-protocols libs/expat system/zlib libs/zstd libs/python-mako toolchain/llvm18 libs/elfutils system/glibc"
-BUILD_FLAGS="-Dplatforms=wayland -Dgallium-drivers=swrast,virgl,iris,crocus,nouveau,r600,radeonsi -Dvulkan-drivers=amd,intel,swrast -Dglx=disabled -Degl=enabled -Dgles1=disabled -Dgles2=enabled -Dgbm=enabled -Dopengl=true -Dllvm=enabled -Dshared-llvm=enabled -Dshared-glapi=enabled -Dvalgrind=disabled -Dlibunwind=disabled -Dlmsensors=disabled -Dbuild-tests=false -Dgallium-vdpau=disabled -Dgallium-va=disabled -Dgallium-xa=disabled -Dosmesa=false"
+DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/libdrm libs/wayland libs/wayland-protocols libs/expat system/zlib libs/zstd libs/python-mako toolchain/flex toolchain/bison toolchain/python toolchain/llvm18 libs/elfutils libs/glslang libs/python-packaging libs/python-setuptools libs/python-markupsafe libs/libX11 libs/libXext libs/libXfixes libs/libXxf86vm libs/libxshmfence libs/libxcb libs/libXrandr libs/xorgproto"
+RDEPEND="libs/libX11 libs/libXext libs/libXfixes libs/libXxf86vm libs/libxshmfence libs/libxcb libs/libXrandr libs/xorgproto libs/libdrm libs/wayland libs/wayland-protocols libs/expat system/zlib libs/zstd libs/python-mako toolchain/llvm18 libs/elfutils system/glibc"
+BUILD_FLAGS="-Dplatforms=x11,wayland -Dgallium-drivers=swrast,virgl,iris,crocus,nouveau,r600,radeonsi -Dvulkan-drivers=amd,intel,swrast -Dglx=dri -Degl=enabled -Dgles1=disabled -Dgles2=enabled -Dgbm=enabled -Dopengl=true -Dllvm=enabled -Dshared-llvm=enabled -Dshared-glapi=enabled -Dvalgrind=disabled -Dlibunwind=disabled -Dlmsensors=disabled -Dbuild-tests=false -Dgallium-vdpau=disabled -Dgallium-va=disabled -Dgallium-xa=disabled -Dosmesa=false"
 
 configure() {
   printf "[binaries]\nllvm-config = '/usr/lib/llvm18/bin/llvm-config'\n" > llvm18.ini

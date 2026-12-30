@@ -1,0 +1,20 @@
+PACKAGE=ttf-rubik
+VERSION=2.300
+DESCRIPTION="ttf-rubik for Kryonux"
+LICENSE="OFL-1.1"
+SRC_URI="https://github.com/googlefonts/rubik/archive/e337a5f69a9bea30e58d05bd40184d79cc099628.tar.gz -> rubik-2.300.tar.gz"
+SHA256="084747d015f017e784d5e9673c1f6479ab36100e3fead20573fef3623e438334"
+DEPEND="toolchain/gcc toolchain/pkgconf"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  find . -type f -name "*.ttf" -exec sh -c 'command install -Dm644 "$1" "$DESTDIR/usr/share/fonts/ttf-rubik/${1##*/}"' sh {} \;
+}

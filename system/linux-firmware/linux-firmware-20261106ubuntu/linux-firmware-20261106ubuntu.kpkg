@@ -16,5 +16,6 @@ build() {
 }
 
 install() {
-  make DESTDIR="$DESTDIR" FIRMWAREDIR=/usr/lib/firmware install
+  mkdir -p "$DESTDIR/usr/lib/firmware"
+  if [ -x ./copy-firmware.sh ]; then ./copy-firmware.sh "$DESTDIR/usr/lib/firmware"; else cp -a . "$DESTDIR/usr/lib/firmware/"; rm -rf "$DESTDIR/usr/lib/firmware/debian"; fi
 }

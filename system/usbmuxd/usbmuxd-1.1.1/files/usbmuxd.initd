@@ -1,0 +1,11 @@
+#!/sbin/openrc-run
+
+description="iOS USB multiplexer"
+command=/usr/sbin/usbmuxd
+command_args="-f"
+command_background=true
+pidfile=/run/usbmuxd.pid
+
+depend() {
+  after bootmisc
+}

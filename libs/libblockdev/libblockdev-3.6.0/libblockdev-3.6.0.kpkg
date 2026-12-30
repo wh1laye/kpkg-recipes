@@ -4,7 +4,7 @@ DESCRIPTION="libblockdev for Kryonux"
 LICENSE="GPL-2.0-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libb/libblockdev/libblockdev_3.6.0.orig.tar.gz -> libblockdev_3.6.0.orig.tar.gz"
 SHA256="8a5535877dd31a8b24c2abaaeb9b374b3ee59bb649c13ce5e18bee121d7c31a1"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 toolchain/python libs/glib libs/gobject-introspection fs/cryptsetup libs/keyutils system/lvm2 libs/libyaml libs/json-glib system/eudev libs/volume_key libs/libbytesize libs/nss libs/ndctl tools/parted system/util-linux fs/e2fsprogs libs/libnvme system/kmod libs/libatasmart"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 toolchain/python libs/glib libs/gobject-introspection fs/cryptsetup libs/keyutils system/lvm2 libs/libyaml libs/json-glib system/eudev libs/volume_key libs/libbytesize libs/nss libs/ndctl tools/parted system/util-linux fs/e2fsprogs libs/libnvme system/kmod libs/libatasmart libs/glib-gir"
 RDEPEND="libs/glib libs/gobject-introspection fs/cryptsetup libs/keyutils system/lvm2 libs/libyaml libs/json-glib system/eudev libs/volume_key libs/libbytesize libs/nss libs/ndctl tools/parted system/util-linux fs/e2fsprogs libs/libnvme system/kmod libs/libatasmart system/glibc"
 
 configure() {

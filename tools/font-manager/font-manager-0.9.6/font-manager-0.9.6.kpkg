@@ -4,7 +4,7 @@ DESCRIPTION="font-manager for Kryonux"
 LICENSE="GPL-3.0-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/f/font-manager/font-manager_0.9.6.orig.tar.gz -> font-manager_0.9.6.orig.tar.gz"
 SHA256="2d887c93bba13139cb50e9f61480f37258584abbb5a7f5476ec4e475aa38e3a8"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja tools/desktop-file-utils toolchain/gettext libs/glib libs/gobject-introspection toolchain/intltool libs/libadwaita libs/libarchive libs/cairo libs/fontconfig libs/freetype libs/libgee libs/gtk4 libs/json-glib tools/nautilus libs/pango libs/libsoup libs/sqlite libs/webkit2gtk libs/libxml2 toolchain/python toolchain/vala"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja tools/desktop-file-utils toolchain/gettext libs/glib libs/gobject-introspection toolchain/intltool libs/libadwaita libs/libarchive libs/cairo libs/fontconfig libs/freetype libs/libgee libs/gtk4 libs/json-glib tools/nautilus libs/pango libs/libsoup libs/sqlite libs/webkit2gtk libs/libxml2 toolchain/python toolchain/vala libs/glib-gir"
 RDEPEND="tools/desktop-file-utils libs/glib libs/gobject-introspection libs/libadwaita libs/libarchive libs/cairo libs/fontconfig libs/freetype libs/libgee libs/gtk4 libs/json-glib tools/nautilus libs/pango libs/libsoup libs/sqlite libs/webkit2gtk libs/libxml2 system/glibc"
 
 configure() {

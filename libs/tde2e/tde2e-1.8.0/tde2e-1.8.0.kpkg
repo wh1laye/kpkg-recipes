@@ -1,0 +1,19 @@
+PACKAGE=tde2e
+VERSION=1.8.0
+DESCRIPTION="tde2e for Kryonux"
+LICENSE="BSL-1.0"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/tde2e-1.8.0-vendored.tar.gz -> tde2e-1.8.0-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/gperf system/openssl system/zlib"
+RDEPEND="system/openssl system/zlib system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DTD_E2E_ONLY=ON ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

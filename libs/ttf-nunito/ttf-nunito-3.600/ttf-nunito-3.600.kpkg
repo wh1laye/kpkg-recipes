@@ -1,0 +1,24 @@
+PACKAGE=ttf-nunito
+VERSION=3.600
+DESCRIPTION="ttf-nunito for Kryonux"
+LICENSE="OFL-1.1"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/f/fonts-nunito/fonts-nunito_0.0~git20250226.8c6a9bb-2_all.deb -> fonts-nunito_0.0.git20250226.8c6a9bb-2_all.deb"
+SHA256="1df5a3ab2b3c8b32216a4fa1735997105258a09ac476708903d97c580a436be5"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/binutils"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  mkdir -p _root
+  tar -C _root -xf data.tar.*
+  mkdir -p "$DESTDIR/usr"
+  cp -a _root/usr/. "$DESTDIR/usr/"
+  rm -rf "$DESTDIR/usr/share/doc" "$DESTDIR/usr/share/lintian"
+}

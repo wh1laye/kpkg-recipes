@@ -4,8 +4,8 @@ DESCRIPTION="gtkmm-4.0 for Kryonux"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/gtkmm4.0/gtkmm4.0_4.24.0.orig.tar.xz -> gtkmm4.0_4.24.0.orig.tar.xz"
 SHA256="95e487de545815092729a47a867ad5f08a6ace2de9069d598c88a06b09fc7b54"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gdk-pixbuf libs/gtk4 libs/pangomm libs/libxslt"
-RDEPEND="libs/gdk-pixbuf libs/gtk4 libs/pangomm libs/libxslt system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gdk-pixbuf libs/gtk4 libs/pangomm libs/libxslt libs/glibmm-2.68 libs/cairomm-1.16 libs/pangomm-2.48 libs/libsigc3"
+RDEPEND="libs/glibmm-2.68 libs/cairomm-1.16 libs/pangomm-2.48 libs/libsigc3 libs/gtk4 libs/gdk-pixbuf libs/pangomm libs/libxslt system/glibc"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}

@@ -1,0 +1,11 @@
+#!/sbin/openrc-run
+
+description="CPU frequency daemon"
+command=/usr/bin/auto-cpufreq
+command_args="--daemon"
+command_background=true
+pidfile=/run/auto-cpufreq.pid
+
+depend() {
+  after bootmisc
+}

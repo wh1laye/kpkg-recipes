@@ -1,0 +1,21 @@
+PACKAGE=help2man
+VERSION=1.49.3maysync1
+DESCRIPTION="help2man for Kryonux"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/h/help2man/help2man_1.49.3maysync1.tar.xz -> help2man_1.49.3maysync1.tar.xz"
+SHA256="e852cd55d9ad18c4c48b5d232e3bfd35c7bc45f74c0a2cb64e3e8fabf8dd486f"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 toolchain/perl"
+RDEPEND="system/glibc"
+
+configure() {
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

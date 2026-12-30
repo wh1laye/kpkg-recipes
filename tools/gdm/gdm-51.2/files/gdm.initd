@@ -1,0 +1,11 @@
+#!/sbin/openrc-run
+
+description="GNOME display manager"
+command=/usr/sbin/gdm
+command_background=true
+pidfile=/run/gdm.pid
+
+depend() {
+  need dbus elogind
+  after bootmisc
+}

@@ -6,6 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/r/rdma-core/rdma-core_65.0.
 SHA256="f6ba3d8b2c4aa334c5c883c1ad0772de339011123cff4fb1db32ae7a443fb7ca"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/libnl toolchain/python system/eudev"
 RDEPEND="libs/libnl system/eudev system/glibc"
+BUILD_FLAGS="-DNO_MAN_PAGES=1"
 
 configure() {
   cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}

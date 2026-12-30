@@ -4,7 +4,7 @@ DESCRIPTION="zbar for Kryonux"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/z/zbar/zbar_0.23.93.orig.tar.gz -> zbar_0.23.93.orig.tar.gz"
 SHA256="212dfab527894b8bcbcc7cd1d43d63f5604a07473d31a5f02889e372614ebe28"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/glib libs/gobject-introspection system/dbus libs/gtk3 libs/libjpeg-turbo libs/imagemagick libs/v4l-utils libs/libX11 toolchain/perl toolchain/python libs/qt5-base"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/glib libs/gobject-introspection system/dbus libs/gtk3 libs/libjpeg-turbo libs/imagemagick libs/v4l-utils libs/libX11 toolchain/perl toolchain/python libs/qt5-base libs/glib-gir"
 RDEPEND="libs/glib libs/gobject-introspection system/dbus libs/gtk3 libs/libjpeg-turbo libs/imagemagick libs/v4l-utils libs/libX11 libs/qt5-base system/glibc"
 
 configure() {

@@ -1,0 +1,20 @@
+PACKAGE=scx-scheds
+VERSION=1.1.5
+DESCRIPTION="scx-scheds for Kryonux"
+LICENSE="GPL-2.0-only"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/scx-scheds-1.1.5-vendored.tar.gz -> scx-scheds-1.1.5-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/rust toolchain/llvm libs/libseccomp system/zlib libs/elfutils libs/libbpf libs/libcap"
+RDEPEND="libs/libseccomp system/zlib libs/elfutils libs/libbpf libs/libcap system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  cargo build --release --offline -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  mkdir -p "$DESTDIR/usr/bin"
+  find target/release -maxdepth 1 -type f -executable -name "scx_*" -exec cp {} "$DESTDIR/usr/bin/" \;
+}

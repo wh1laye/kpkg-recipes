@@ -8,15 +8,13 @@ DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolch
 RDEPEND="system/glibc"
 
 configure() {
-  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
-  [ -x ./configure ] || autoreconf -fi
-  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+  ./configure --prefix=/usr
 }
 
 build() {
-  make -j"${JOBS:-$(nproc)}"
+  make -j"${JOBS:-$(nproc)}" MAKEINFO=true SUBDIRS="tilde getopt ." info_TEXINFOS=
 }
 
 install() {
-  make DESTDIR="$DESTDIR" install
+  command install -Dm755 which "$DESTDIR/usr/bin/which"
 }

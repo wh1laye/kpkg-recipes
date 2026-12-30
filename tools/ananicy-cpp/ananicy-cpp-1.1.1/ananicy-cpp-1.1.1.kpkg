@@ -1,0 +1,21 @@
+PACKAGE=ananicy-cpp
+VERSION=1.1.1
+DESCRIPTION="ananicy-cpp for Kryonux"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://gitlab.com/ananicy-cpp/ananicy-cpp/-/archive/v1.1.1/ananicy-cpp-v1.1.1.tar.gz -> ananicy-cpp-v1.1.1.tar.gz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/spdlog libs/fmt libs/nlohmann-json"
+RDEPEND="libs/spdlog libs/fmt libs/nlohmann-json system/glibc"
+BUILD_FLAGS="-DUSE_EXTERNAL_SPDLOG=ON -DUSE_EXTERNAL_FMTLIB=ON -DUSE_EXTERNAL_JSON=ON -DENABLE_SYSTEMD=OFF -DVERSION=1.1.1"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+  command install -Dm755 "$FILESDIR/ananicy-cpp.initd" "$DESTDIR/etc/init.d/ananicy-cpp"
+}

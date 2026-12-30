@@ -1,0 +1,16 @@
+#!/sbin/openrc-run
+
+description="Mihomo proxy"
+command=/usr/bin/mihomo
+command_args="-d /etc/mihomo"
+command_background=true
+pidfile=/run/mihomo.pid
+
+depend() {
+  need net
+  after bootmisc
+}
+
+start_pre() {
+  checkpath -d -m 0755 /etc/mihomo
+}

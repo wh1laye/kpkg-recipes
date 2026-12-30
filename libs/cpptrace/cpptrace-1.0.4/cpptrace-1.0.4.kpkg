@@ -6,6 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/c/cpptrace/cpptrace_1.0
 SHA256="5c9f5b301e903714a4d01f1057b9543fa540f7bfcc5e3f8bd1748e652e24f9ea"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/libunwind libs/zstd system/zlib"
 RDEPEND="libs/libunwind libs/zstd system/zlib system/glibc"
+BUILD_FLAGS="-DCPPTRACE_GET_SYMBOLS_WITH_ADDR2LINE=ON -DCPPTRACE_GET_SYMBOLS_WITH_LIBDWARF=OFF -DCPPTRACE_UNWIND_WITH_LIBUNWIND=OFF"
 
 configure() {
   cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
@@ -17,4 +18,8 @@ build() {
 
 install() {
   DESTDIR="$DESTDIR" cmake --install _build
+}
+
+prepare() {
+  sed -i 's/if(NOT CPPTRACE_USE_EXTERNAL_LIBDWARF)/if(FALSE)/' CMakeLists.txt
 }

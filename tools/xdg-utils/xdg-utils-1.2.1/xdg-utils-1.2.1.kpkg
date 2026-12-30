@@ -14,9 +14,10 @@ configure() {
 }
 
 build() {
-  make -j"${JOBS:-$(nproc)}"
+  make -C scripts scripts
 }
 
 install() {
-  make DESTDIR="$DESTDIR" install
+  mkdir -p "$DESTDIR/usr/bin"
+  for t in desktop-menu desktop-icon mime icon-resource open email screensaver settings terminal; do command install -m755 "scripts/xdg-$t" "$DESTDIR/usr/bin/xdg-$t"; done
 }

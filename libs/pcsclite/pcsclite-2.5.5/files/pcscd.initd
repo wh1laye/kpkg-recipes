@@ -1,0 +1,11 @@
+#!/sbin/openrc-run
+
+description="Smart card daemon"
+command=/usr/sbin/pcscd
+command_args="-f"
+command_background=true
+pidfile=/run/pcscd.pid
+
+depend() {
+  after bootmisc
+}

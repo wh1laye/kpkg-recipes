@@ -4,7 +4,7 @@ DESCRIPTION="libappindicator for Kryonux"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/liba/libappindicator/libappindicator_12.10.1+20.10.20200706.1.orig.tar.gz -> libappindicator_12.10.1+20.10.20200706.1.orig.tar.gz"
 SHA256="94e7096a49c400628ecddcafe313d63bf917d95a90ab994930909de724604e0a"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/gobject-introspection toolchain/intltool libs/libxml2 toolchain/vala libs/glib libs/gtk3 libs/dbus-glib libs/libdbusmenu"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/gobject-introspection toolchain/intltool libs/libxml2 toolchain/vala libs/glib libs/gtk3 libs/dbus-glib libs/libdbusmenu libs/glib-gir"
 RDEPEND="libs/gobject-introspection libs/libxml2 libs/glib libs/gtk3 libs/dbus-glib libs/libdbusmenu system/glibc"
 
 configure() {

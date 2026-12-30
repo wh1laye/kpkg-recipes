@@ -4,7 +4,7 @@ DESCRIPTION="ostree for Kryonux"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/o/ostree/ostree_2026.7.orig.tar.xz -> ostree_2026.7.orig.tar.xz"
 SHA256="43e0295e869927edfd41e7cb9cdf5ca8f8515a6f1460af4b381f1f701168494c"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/attr toolchain/bison system/ca-certificates tools/cpio libs/elfutils libs/fuse3 libs/gjs libs/gobject-introspection libs/libarchive libs/avahi libs/libcap system/composefs network/curl fs/e2fsprogs libs/glib libs/gpgme system/xz-utils system/util-linux libs/libsoup system/procps system/zlib"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/attr toolchain/bison system/ca-certificates tools/cpio libs/elfutils libs/fuse3 libs/gjs libs/gobject-introspection libs/libarchive libs/avahi libs/libcap system/composefs network/curl fs/e2fsprogs libs/glib libs/gpgme system/xz-utils system/util-linux libs/libsoup system/procps system/zlib libs/glib-gir"
 RDEPEND="libs/attr system/ca-certificates tools/cpio libs/elfutils libs/fuse3 libs/gjs libs/gobject-introspection libs/libarchive libs/avahi libs/libcap system/composefs network/curl fs/e2fsprogs libs/glib libs/gpgme system/xz-utils system/util-linux libs/libsoup system/procps system/zlib system/glibc"
 
 configure() {

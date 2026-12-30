@@ -6,6 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/s/snappy/snappy_1.3.1.orig.
 SHA256="893f708a0bf4b5529d555ffcee390e940e932fcf90261f682604475a76cd0247"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
 RDEPEND="system/glibc"
+BUILD_FLAGS="-DSNAPPY_BUILD_TESTS=OFF -DSNAPPY_BUILD_BENCHMARKS=OFF"
 
 configure() {
   cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}

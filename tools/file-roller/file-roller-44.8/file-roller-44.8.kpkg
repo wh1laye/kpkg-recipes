@@ -18,3 +18,7 @@ build() {
 install() {
   DESTDIR="$DESTDIR" meson install -C build --no-rebuild
 }
+
+prepare() {
+  sed -i "/subdir('help')/d" meson.build
+}

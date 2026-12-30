@@ -1,0 +1,16 @@
+#!/sbin/openrc-run
+
+description="OpenSSH server"
+command=/usr/sbin/sshd
+command_args="-D"
+command_background=true
+pidfile=/run/sshd.pid
+
+depend() {
+  need net
+  after bootmisc
+}
+
+start_pre() {
+  ssh-keygen -A
+}

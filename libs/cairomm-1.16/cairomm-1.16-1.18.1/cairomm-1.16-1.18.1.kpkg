@@ -1,0 +1,20 @@
+PACKAGE=cairomm-1.16
+VERSION=1.18.1
+DESCRIPTION="cairomm-1.16 for Kryonux"
+LICENSE="LGPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/c/cairomm1.16/cairomm1.16_1.18.1.orig.tar.xz -> cairomm1.16_1.18.1.orig.tar.xz"
+SHA256="614b401a3a93608c60d1a670be62d69c4a8a6cdef71c8d887223ec72bb591c64"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/cairo libs/libsigc3"
+RDEPEND="libs/cairo libs/libsigc3 system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

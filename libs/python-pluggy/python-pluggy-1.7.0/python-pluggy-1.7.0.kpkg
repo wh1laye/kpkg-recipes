@@ -1,0 +1,22 @@
+PACKAGE=python-pluggy
+VERSION=1.7.0
+DESCRIPTION="python-pluggy for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl -> pluggy-1.7.0-py3-none-any.zip"
+SHA256="7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"
+DEPEND="toolchain/python tools/unzip"
+RDEPEND="toolchain/python"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  s=$(python3 -c "import sysconfig;print(sysconfig.get_path('purelib'))")
+  mkdir -p "$DESTDIR$s"
+  cp -r . "$DESTDIR$s/"
+}

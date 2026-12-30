@@ -1,0 +1,20 @@
+PACKAGE=unrar
+VERSION=7.13.0
+DESCRIPTION="unrar for Kryonux"
+LICENSE="LicenseRef-unrar"
+SRC_URI="https://github.com/aawc/unrar/archive/refs/tags/v7.13.0.tar.gz -> unrar-7.13.0.tar.gz"
+SHA256="c2adbe089b645ffdc061b8e3164ea264688deab26edfbfaf217cfcb5d73280fb"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" -f makefile
+}
+
+install() {
+  command install -Dm755 unrar "$DESTDIR/usr/bin/unrar"
+}

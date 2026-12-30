@@ -4,8 +4,8 @@ DESCRIPTION="zenity for Kryonux"
 LICENSE="GPL-2.0-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/z/zenity/zenity_4.2.2.orig.tar.xz -> zenity_4.2.2.orig.tar.xz"
 SHA256="019186a996096ef4fc356e21577b5673f5baa3a29ac8e3d608b753371c18018d"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libadwaita libs/glib"
-RDEPEND="libs/libadwaita libs/glib system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libadwaita libs/glib tools/help2man"
+RDEPEND="tools/help2man libs/libadwaita libs/glib system/glibc"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
@@ -17,4 +17,8 @@ build() {
 
 install() {
   DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}
+
+prepare() {
+  :
 }

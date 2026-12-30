@@ -1,0 +1,11 @@
+#!/sbin/openrc-run
+
+description="Audit daemon"
+command=/usr/sbin/auditd
+command_args="-n"
+command_background=true
+pidfile=/run/auditd.pid
+
+depend() {
+  after bootmisc
+}

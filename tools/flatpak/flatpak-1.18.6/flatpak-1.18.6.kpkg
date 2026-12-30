@@ -4,7 +4,7 @@ DESCRIPTION="flatpak for Kryonux"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/f/flatpak/flatpak_1.18.6.orig.tar.xz -> flatpak_1.18.6.orig.tar.xz"
 SHA256="a822afacfc3a36196dbf7fa567f8d366114779564146903fceef0805b5147a14"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/bison tools/bubblewrap system/dbus libs/fuse3 libs/gobject-introspection libs/appstream libs/libarchive libs/attr libs/libcap network/curl libs/dconf libs/elfutils libs/gdk-pixbuf libs/glib libs/gpgme libs/json-glib system/ostree system/polkit libs/libseccomp libs/wayland libs/libXau libs/libxml2 libs/zstd system/procps toolchain/python libs/wayland-protocols tools/xdg-dbus-proxy"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/bison tools/bubblewrap system/dbus libs/fuse3 libs/gobject-introspection libs/appstream libs/libarchive libs/attr libs/libcap network/curl libs/dconf libs/elfutils libs/gdk-pixbuf libs/glib libs/gpgme libs/json-glib system/ostree system/polkit libs/libseccomp libs/wayland libs/libXau libs/libxml2 libs/zstd system/procps toolchain/python libs/wayland-protocols tools/xdg-dbus-proxy libs/glib-gir"
 RDEPEND="tools/bubblewrap system/dbus libs/fuse3 libs/gobject-introspection libs/appstream libs/libarchive libs/attr libs/libcap network/curl libs/dconf libs/elfutils libs/gdk-pixbuf libs/glib libs/gpgme libs/json-glib system/ostree system/polkit libs/libseccomp libs/wayland libs/libXau libs/libxml2 libs/zstd system/procps libs/wayland-protocols tools/xdg-dbus-proxy system/glibc"
 
 configure() {

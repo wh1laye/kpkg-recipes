@@ -1,0 +1,20 @@
+PACKAGE=ayatana-ido
+VERSION=0.10.4
+DESCRIPTION="ayatana-ido for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://github.com/AyatanaIndicators/ayatana-ido/archive/refs/tags/0.10.4.tar.gz -> ayatana-ido-0.10.4.tar.gz"
+SHA256="bd59abd5f1314e411d0d55ce3643e91cef633271f58126be529de5fb71c5ab38"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/gtk3 libs/glib"
+RDEPEND="libs/gtk3 libs/glib system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

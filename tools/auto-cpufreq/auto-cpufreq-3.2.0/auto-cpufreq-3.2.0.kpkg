@@ -4,8 +4,8 @@ DESCRIPTION="auto-cpufreq for Kryonux"
 LICENSE="GPL-2.0-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/a/auto-cpufreq/auto-cpufreq_3.2.0.orig.tar.xz -> auto-cpufreq_3.2.0.orig.tar.xz"
 SHA256="d0a96524d15688af4194766e6567b71d7efeea98715deaa7603ef26bb5fe01d8"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/python libs/pygobject"
-RDEPEND="libs/pygobject system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/python libs/pygobject libs/python-pip libs/python-setuptools"
+RDEPEND="libs/python-pip libs/python-setuptools libs/pygobject system/glibc"
 
 configure() {
   :
@@ -17,4 +17,5 @@ build() {
 
 install() {
   python3 -m pip install --no-deps --no-build-isolation --no-index --root="$DESTDIR" --prefix=/usr .
+  command install -Dm755 "$FILESDIR/auto-cpufreq.initd" "$DESTDIR/etc/init.d/auto-cpufreq"
 }

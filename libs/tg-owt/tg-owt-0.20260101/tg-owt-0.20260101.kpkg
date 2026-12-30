@@ -1,0 +1,19 @@
+PACKAGE=tg-owt
+VERSION=0.20260101
+DESCRIPTION="tg-owt for Kryonux"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/tg-owt-0.20260101-vendored.tar.gz -> tg-owt-0.20260101-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/python libs/abseil-cpp system/openssl libs/opus libs/ffmpeg libs/libjpeg-turbo libs/libvpx libs/openh264 libs/libyuv libs/libX11 libs/libXcomposite libs/libXdamage libs/libXext libs/libXfixes libs/libXrandr libs/libXrender libs/libXtst libs/mesa libs/libdrm system/pipewire libs/alsa-lib libs/pulseaudio libs/glib toolchain/nasm"
+RDEPEND="libs/abseil-cpp system/openssl libs/opus libs/ffmpeg libs/libjpeg-turbo libs/libvpx libs/openh264 libs/libyuv libs/libX11 libs/libXcomposite libs/libXdamage libs/libXext libs/libXfixes libs/libXrandr libs/libXrender libs/libXtst libs/mesa libs/libdrm system/pipewire libs/alsa-lib libs/pulseaudio libs/glib system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

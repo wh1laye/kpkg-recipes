@@ -1,0 +1,21 @@
+PACKAGE=kitty
+VERSION=0.51.1
+DESCRIPTION="kitty for Kryonux"
+LICENSE="GPL-3.0-only"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/kitty-0.51.1-vendored.tar.gz -> kitty-0.51.1-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/go toolchain/python libs/harfbuzz libs/fontconfig libs/freetype libs/lcms2 libs/libpng libs/libxkbcommon libs/wayland libs/wayland-protocols libs/mesa libs/libX11 libs/libXrandr libs/libXinerama libs/libXcursor libs/libXi system/dbus system/openssl system/zlib libs/xxhash"
+RDEPEND="libs/harfbuzz libs/fontconfig libs/freetype libs/lcms2 libs/libpng libs/libxkbcommon libs/wayland libs/wayland-protocols libs/mesa libs/libX11 libs/libXrandr libs/libXinerama libs/libXcursor libs/libXi system/dbus system/openssl system/zlib libs/xxhash system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  export GOFLAGS=-mod=vendor GOPROXY=off GOTOOLCHAIN=local GOCACHE="$PWD/.gocache"
+  python3 setup.py linux-package --prefix="$PWD/_pkg" --update-check-interval=0
+}
+
+install() {
+  mkdir -p "$DESTDIR/usr"
+  cp -a _pkg/. "$DESTDIR/usr/"
+}

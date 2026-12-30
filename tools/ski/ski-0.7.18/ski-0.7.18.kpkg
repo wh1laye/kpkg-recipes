@@ -1,0 +1,19 @@
+PACKAGE=ski
+VERSION=0.7.18
+DESCRIPTION="ski for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/ski-0.7.18-vendored.tar.gz -> ski-0.7.18-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/rust libs/libxkbcommon libs/wayland libs/fontconfig libs/mesa libs/libX11 system/dbus"
+RDEPEND="libs/libxkbcommon libs/wayland libs/fontconfig libs/mesa libs/libX11 system/dbus system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  cargo build --release --offline -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  sh packaging/stage.sh "$DESTDIR"
+}

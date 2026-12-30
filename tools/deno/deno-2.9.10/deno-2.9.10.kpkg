@@ -1,0 +1,20 @@
+PACKAGE=deno
+VERSION=2.9.10
+DESCRIPTION="deno for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://github.com/denoland/deno/releases/download/v2.9.10/deno-x86_64-unknown-linux-gnu.zip -> deno-2.9.10.zip"
+SHA256="8ce63c0f2940d01c56d01c24669876398f2308ace98791f0648e882e09cb2b63"
+DEPEND="toolchain/gcc toolchain/pkgconf tools/unzip"
+RDEPEND="tools/unzip system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  command install -Dm755 deno "$DESTDIR/usr/bin/deno"
+}

@@ -16,5 +16,5 @@ build() {
 }
 
 install() {
-  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+  make DESTDIR="$DESTDIR" PREFIX=/usr MANDIR=/usr/share/man install
 }

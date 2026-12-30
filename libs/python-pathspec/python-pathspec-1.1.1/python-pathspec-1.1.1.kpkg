@@ -1,0 +1,22 @@
+PACKAGE=python-pathspec
+VERSION=1.1.1
+DESCRIPTION="python-pathspec for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://files.pythonhosted.org/packages/f1/d9/7fb5aa316bc299258e68c73ba3bddbc499654a07f151cba08f6153988714/pathspec-1.1.1-py3-none-any.whl -> pathspec-1.1.1-py3-none-any.zip"
+SHA256="a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189"
+DEPEND="toolchain/python tools/unzip"
+RDEPEND="toolchain/python"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  s=$(python3 -c "import sysconfig;print(sysconfig.get_path('purelib'))")
+  mkdir -p "$DESTDIR$s"
+  cp -r . "$DESTDIR$s/"
+}

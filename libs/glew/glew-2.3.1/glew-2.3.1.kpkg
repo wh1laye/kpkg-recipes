@@ -2,10 +2,10 @@ PACKAGE=glew
 VERSION=2.3.1
 DESCRIPTION="glew for Kryonux"
 LICENSE="GPL-2.0-or-later"
-SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/g/glew/glew_2.3.1+dfsg2.orig.tar.gz -> glew_2.3.1+dfsg2.orig.tar.gz"
-SHA256="54d8aab2257284732788321391aa4f55f59196292323aaf692b22ae236b306a4"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make libs/mesa libs/libX11 libs/libXi libs/libXmu toolchain/cmake toolchain/patchelf"
-RDEPEND="libs/mesa libs/libX11 libs/libXi libs/libXmu system/glibc"
+SRC_URI="https://github.com/nigels-com/glew/releases/download/glew-2.3.1/glew-2.3.1.tgz -> glew-2.3.1.tgz"
+SHA256="b64790f94b926acd7e8f84c5d6000a86cb43967bd1e688b03089079799c9e889"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make libs/mesa libs/libX11 libs/libXi libs/libXmu toolchain/cmake toolchain/patchelf libs/libXext libs/libglu"
+RDEPEND="libs/libX11 libs/mesa libs/libXext libs/libglu libs/libXi libs/libXmu system/glibc"
 
 configure() {
   :

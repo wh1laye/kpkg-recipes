@@ -4,8 +4,8 @@ DESCRIPTION="prismlauncher for Kryonux"
 LICENSE="GPL-3.0-only"
 SRC_URI="https://github.com/PrismLauncher/PrismLauncher/releases/download/12.0.0/PrismLauncher-12.0.0.tar.gz -> PrismLauncher-12.0.0.tar.gz"
 SHA256="b6fee9f716234c5b12a328ed4bf8532263124033e5485bbab1e600beb0d78f05"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
-RDEPEND="system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/qtbase libs/qtsvg libs/qt5compat libs/tomlplusplus libs/qrencode libs/libarchive system/zlib toolchain/java-openjdk"
+RDEPEND="libs/extra-cmake-modules libs/qtbase libs/qtsvg libs/qt5compat libs/tomlplusplus libs/qrencode libs/libarchive system/zlib system/glibc"
 
 configure() {
   cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}

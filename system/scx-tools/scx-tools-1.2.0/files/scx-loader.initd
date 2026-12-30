@@ -1,0 +1,11 @@
+#!/sbin/openrc-run
+
+description="sched_ext loader"
+command=/usr/bin/scx_loader
+command_background=true
+pidfile=/run/scx-loader.pid
+
+depend() {
+  need dbus
+  after bootmisc
+}

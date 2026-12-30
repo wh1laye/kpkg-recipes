@@ -1,0 +1,22 @@
+PACKAGE=python-docutils
+VERSION=0.23.2
+DESCRIPTION="python-docutils for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://files.pythonhosted.org/packages/47/c2/147f3302953496a8cd6e4ae53f51b8d1633e684f3bf2f298507a7e9cf5eb/docutils-0.23.2-py3-none-any.whl -> docutils-0.23.2-py3-none-any.zip"
+SHA256="6a1fd7a2f948c0f79c004e7667a1e33a7bd201c3eacdcdede797bf5d5ac23d57"
+DEPEND="toolchain/python tools/unzip"
+RDEPEND="toolchain/python"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  s=$(python3 -c "import sysconfig;print(sysconfig.get_path('purelib'))")
+  mkdir -p "$DESTDIR$s"
+  cp -r . "$DESTDIR$s/"
+}

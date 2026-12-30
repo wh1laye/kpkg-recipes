@@ -1,0 +1,11 @@
+#!/sbin/openrc-run
+
+description="Modem manager"
+command=/usr/sbin/ModemManager
+command_background=true
+pidfile=/run/modemmanager.pid
+
+depend() {
+  need dbus
+  after bootmisc
+}

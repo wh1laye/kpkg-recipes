@@ -4,7 +4,7 @@ DESCRIPTION="totem-pl-parser for Kryonux"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/t/totem-pl-parser/totem-pl-parser_3.26.6.orig.tar.xz -> totem-pl-parser_3.26.6.orig.tar.xz"
 SHA256="c0df0f68d5cf9d7da43c81c7f13f11158358368f98c22d47722f3bd04bd3ac1c"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gobject-introspection libs/libarchive libs/libgcrypt libs/glib libs/libxml2"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gobject-introspection libs/libarchive libs/libgcrypt libs/glib libs/libxml2 libs/glib-gir"
 RDEPEND="libs/gobject-introspection libs/libarchive libs/libgcrypt libs/glib libs/libxml2 system/glibc"
 
 configure() {

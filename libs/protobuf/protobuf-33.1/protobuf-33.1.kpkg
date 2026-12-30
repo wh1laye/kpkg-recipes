@@ -1,0 +1,21 @@
+PACKAGE=protobuf
+VERSION=33.1
+DESCRIPTION="protobuf for Kryonux"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/protocolbuffers/protobuf/releases/download/v33.1/protobuf-33.1.tar.gz -> protobuf-33.1.tar.gz"
+SHA256="fda132cb0c86400381c0af1fe98bd0f775cb566cb247cdcc105e344e00acc30e"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/abseil-cpp system/zlib"
+RDEPEND="libs/abseil-cpp system/zlib system/glibc"
+BUILD_FLAGS="-Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_ABSL_PROVIDER=package -DBUILD_SHARED_LIBS=ON"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

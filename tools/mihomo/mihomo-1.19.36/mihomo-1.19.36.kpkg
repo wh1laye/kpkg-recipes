@@ -18,4 +18,5 @@ build() {
 
 install() {
   command install -Dm755 _out/mihomo "$DESTDIR/usr/bin/mihomo"
+  command install -Dm755 "$FILESDIR/mihomo.initd" "$DESTDIR/etc/init.d/mihomo"
 }

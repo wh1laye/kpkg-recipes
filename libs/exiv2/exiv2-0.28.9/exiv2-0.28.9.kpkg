@@ -4,8 +4,8 @@ DESCRIPTION="exiv2 for Kryonux"
 LICENSE="GPL-2.0-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/e/exiv2/exiv2_0.28.9+dfsg.orig.tar.xz -> exiv2_0.28.9+dfsg.orig.tar.xz"
 SHA256="f03f61788c2ca563f844a21f3011dbc4b7a9fe22ba5db9d6bf340462ce7e71b7"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/gettext libs/brotli libs/expat toolchain/python system/zlib"
-RDEPEND="libs/brotli libs/expat system/zlib system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/gettext libs/brotli libs/expat toolchain/python system/zlib libs/inih"
+RDEPEND="libs/inih libs/brotli libs/expat system/zlib system/glibc"
 
 configure() {
   cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}

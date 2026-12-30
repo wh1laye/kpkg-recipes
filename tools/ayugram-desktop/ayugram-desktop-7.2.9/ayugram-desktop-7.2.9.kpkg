@@ -1,0 +1,19 @@
+PACKAGE=ayugram-desktop
+VERSION=7.2.9
+DESCRIPTION="ayugram-desktop for Kryonux"
+LICENSE="GPL-3.0-only WITH OpenSSL-exception"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/ayugram-desktop-7.2.9-vendored.tar.gz -> ayugram-desktop-7.2.9-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/python toolchain/meson libs/tg-owt libs/tde2e libs/ada libs/protobuf libs/range-v3 libs/ms-gsl libs/tl-expected libs/boost libs/fmt libs/hunspell libs/ffmpeg libs/openal libs/lz4 libs/rnnoise libs/xxhash libs/abseil-cpp libs/openh264 libs/kcoreaddons libs/qtbase libs/qtsvg libs/qtwayland libs/qt6-imageformats libs/extra-cmake-modules libs/glibmm libs/gobject-introspection libs/glib-gir libs/libXtst libs/libXrandr libs/libXcomposite libs/libXdamage system/pipewire libs/pulseaudio libs/wayland-protocols libs/plasma-wayland-protocols libs/lcms2 libs/minizip"
+RDEPEND="libs/tg-owt libs/tde2e libs/ada libs/protobuf libs/range-v3 libs/ms-gsl libs/tl-expected libs/boost libs/fmt libs/hunspell libs/ffmpeg libs/openal libs/lz4 libs/rnnoise libs/xxhash libs/abseil-cpp libs/openh264 libs/kcoreaddons libs/qtbase libs/qtsvg libs/qtwayland libs/qt6-imageformats libs/extra-cmake-modules libs/glibmm libs/gobject-introspection libs/glib-gir libs/libXtst libs/libXrandr libs/libXcomposite libs/libXdamage system/pipewire libs/pulseaudio libs/wayland-protocols libs/plasma-wayland-protocols libs/lcms2 libs/minizip system/glibc"
+
+configure() {
+  cmake -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DTDESKTOP_API_TEST=ON -DDESKTOP_APP_DISABLE_AUTOUPDATE=ON -DDESKTOP_APP_USE_PACKAGED=ON ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

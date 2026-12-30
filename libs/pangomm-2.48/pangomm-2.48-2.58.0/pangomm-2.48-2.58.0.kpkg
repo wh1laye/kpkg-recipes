@@ -1,0 +1,20 @@
+PACKAGE=pangomm-2.48
+VERSION=2.58.0
+DESCRIPTION="pangomm-2.48 for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/p/pangomm2.48/pangomm2.48_2.58.0.orig.tar.xz -> pangomm2.48_2.58.0.orig.tar.xz"
+SHA256="6807308f4700226f945b5b9fbb465040cbc8d4ff5cc254e81b32d5beba63cfbb"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/pango libs/glibmm-2.68 libs/cairomm-1.16"
+RDEPEND="libs/pango libs/glibmm-2.68 libs/cairomm-1.16 system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

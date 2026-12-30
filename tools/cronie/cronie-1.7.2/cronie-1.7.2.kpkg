@@ -19,4 +19,5 @@ build() {
 
 install() {
   make DESTDIR="$DESTDIR" install
+  command install -Dm755 "$FILESDIR/cronie.initd" "$DESTDIR/etc/init.d/cronie"
 }

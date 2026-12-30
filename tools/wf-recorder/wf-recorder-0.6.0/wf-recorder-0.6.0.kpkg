@@ -4,8 +4,8 @@ DESCRIPTION="wf-recorder for Kryonux"
 LICENSE="MIT"
 SRC_URI="https://github.com/ammen99/wf-recorder/archive/refs/tags/v0.6.0.tar.gz -> wf-recorder-0.6.0.tar.gz"
 SHA256="52d2c952506d63708f9a8f1aacd4d6ca176287caf3507c8ff2882fa0390cb391"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja"
-RDEPEND="system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/wayland libs/wayland-protocols libs/ffmpeg system/pipewire libs/pulseaudio libs/libdrm"
+RDEPEND="libs/wayland libs/wayland-protocols libs/ffmpeg system/pipewire libs/pulseaudio libs/libdrm system/glibc"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}

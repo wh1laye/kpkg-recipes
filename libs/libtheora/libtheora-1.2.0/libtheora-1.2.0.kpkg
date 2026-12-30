@@ -6,6 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libt/libtheora/libtheora_1.
 SHA256="92a32e9c1d79984e6fc6abe325da05bf4ec97ee38d1a4d49d338545ed050a28f"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/cairo libs/libogg libs/libpng libs/libvorbis"
 RDEPEND="libs/cairo libs/libogg libs/libpng libs/libvorbis system/glibc"
+BUILD_FLAGS="--disable-spec --disable-examples"
 
 configure() {
   [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi

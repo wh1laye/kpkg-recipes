@@ -2,9 +2,9 @@ PACKAGE=ca-certificates
 VERSION=20261130ubuntu1
 DESCRIPTION="ca-certificates for Kryonux"
 LICENSE="MPL-2.0"
-SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20261130ubuntu1.tar.xz -> ca-certificates_20261130ubuntu1.tar.xz"
-SHA256="f849481d40175768f7bd0afc49c8e2af9850987d3617f255d06811e2abcfa7b1"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20261130ubuntu1_all.deb -> ca-certificates_20261130ubuntu1_all.deb"
+SHA256="770779bb8ffbaf0c552afcbbbca7d34a6967fda459e9972e797022fe8081df05"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/binutils"
 RDEPEND="system/glibc"
 
 configure() {
@@ -12,11 +12,13 @@ configure() {
 }
 
 build() {
-  make -C mozilla
+  :
 }
 
 install() {
-  mkdir -p "$DESTDIR/usr/share/ca-certificates/mozilla" "$DESTDIR/etc/ssl/certs"
-  cp mozilla/*.crt "$DESTDIR/usr/share/ca-certificates/mozilla/"
-  cat mozilla/*.crt > "$DESTDIR/etc/ssl/certs/ca-certificates.crt"
+  mkdir -p _root
+  tar -C _root -xf data.tar.*
+  mkdir -p "$DESTDIR/usr/share" "$DESTDIR/etc/ssl/certs"
+  cp -a _root/usr/share/ca-certificates "$DESTDIR/usr/share/"
+  find _root/usr/share/ca-certificates -name "*.crt" | sort | xargs cat > "$DESTDIR/etc/ssl/certs/ca-certificates.crt"
 }

@@ -4,8 +4,9 @@ DESCRIPTION="libxmlb for Kryonux"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libx/libxmlb/libxmlb_0.3.30.orig.tar.gz -> libxmlb_0.3.30.orig.tar.gz"
 SHA256="42bccefed2c210fd6161485bdc0c76574d1c8d24e397f21cf29ff25003e8026a"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gobject-introspection system/xz-utils libs/zstd libs/shared-mime-info"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gobject-introspection system/xz-utils libs/zstd libs/shared-mime-info libs/glib-gir"
 RDEPEND="libs/glib libs/gobject-introspection system/xz-utils libs/zstd libs/shared-mime-info system/glibc"
+BUILD_FLAGS="-Dgtkdoc=false"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}

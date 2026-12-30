@@ -7,3 +7,8 @@ SHA256="b343fbcdbff87f15b1986e6e15d6d4fc9a7d36066be6b7fb507087ba8f966c02"
 DEPEND="system/openssl system/zlib system/libxcrypt"
 RDEPEND="system/openssl system/zlib system/libxcrypt"
 BUILD_FLAGS="--sysconfdir=/etc/ssh --with-privsep-path=/var/lib/sshd --with-default-path=/usr/bin:/usr/sbin"
+
+install() {
+  make DESTDIR="$DESTDIR" install
+  command install -Dm755 "$FILESDIR/sshd.initd" "$DESTDIR/etc/init.d/sshd"
+}

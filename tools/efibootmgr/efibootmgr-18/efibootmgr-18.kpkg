@@ -2,19 +2,19 @@ PACKAGE=efibootmgr
 VERSION=18
 DESCRIPTION="efibootmgr for Kryonux"
 LICENSE="GPL-2.0-or-later"
-SRC_URI="https://github.com/rhboot/efibootmgr/archive/refs/tags/18.tar.gz -> efibootmgr-18.tar.gz"
-SHA256="442867d12f8525034a404fc8af3036dba8e1fc970998af2486c3b940dfad0874"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
-RDEPEND="system/glibc"
+SRC_URI="https://github.com/rhboot/efibootmgr/releases/download/18/efibootmgr-18.tar.bz2 -> efibootmgr-18.tar.bz2"
+SHA256="2b195f912aa353f0d11f21f207684c91460fbc37f9a4f2673e63e5e32d108b10"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make libs/efivar libs/popt"
+RDEPEND="libs/efivar libs/popt system/glibc"
 
 configure() {
   :
 }
 
 build() {
-  make -j"${JOBS:-$(nproc)}" PREFIX=/usr prefix=/usr
+  make -j"${JOBS:-$(nproc)}" EFIDIR=Kryonux libdir=/usr/lib ERRORS=
 }
 
 install() {
-  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+  make DESTDIR="$DESTDIR" EFIDIR=Kryonux libdir=/usr/lib sbindir=/usr/bin install
 }

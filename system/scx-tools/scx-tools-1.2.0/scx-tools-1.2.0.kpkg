@@ -1,0 +1,21 @@
+PACKAGE=scx-tools
+VERSION=1.2.0
+DESCRIPTION="scx-tools for Kryonux"
+LICENSE="GPL-2.0-only"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/scx-tools-1.2.0-vendored.tar.gz -> scx-tools-1.2.0-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/rust toolchain/llvm libs/libseccomp system/zlib libs/elfutils libs/libbpf libs/libcap system/dbus"
+RDEPEND="libs/libseccomp system/zlib libs/elfutils libs/libbpf libs/libcap system/dbus system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  cargo build --release --offline -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  command install -Dm755 target/release/scx_loader "$DESTDIR/usr/bin/scx_loader"
+  command install -Dm755 target/release/scxctl "$DESTDIR/usr/bin/scxctl"
+  command install -Dm755 "$FILESDIR/scx-loader.initd" "$DESTDIR/etc/init.d/scx-loader"
+}

@@ -1,0 +1,11 @@
+#!/sbin/openrc-run
+
+description="RAID monitor"
+command=/usr/sbin/mdadm
+command_args="--monitor --scan"
+command_background=true
+pidfile=/run/mdadm.pid
+
+depend() {
+  after bootmisc
+}

@@ -1,0 +1,20 @@
+PACKAGE=fast-float
+VERSION=8.1.0
+DESCRIPTION="fast-float for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://github.com/fastfloat/fast_float/archive/refs/tags/v8.1.0.tar.gz -> fast-float-8.1.0.tar.gz"
+SHA256="4bfabb5979716995090ce68dce83f88f99629bc17ae280eae79311c5340143e1"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

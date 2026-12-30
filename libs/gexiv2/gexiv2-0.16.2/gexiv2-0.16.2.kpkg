@@ -4,7 +4,7 @@ DESCRIPTION="gexiv2 for Kryonux"
 LICENSE="GPL-2.0-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/gexiv2/gexiv2_0.16.2.orig.tar.xz -> gexiv2_0.16.2.orig.tar.xz"
 SHA256="aad9e240fdffbe85e390f46ee0a567e251baea5c29c3d8690260388683dc8d0a"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gobject-introspection libs/exiv2 libs/glib libs/pygobject toolchain/vala"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gobject-introspection libs/exiv2 libs/glib libs/pygobject toolchain/vala libs/glib-gir"
 RDEPEND="libs/gobject-introspection libs/exiv2 libs/glib libs/pygobject system/glibc"
 
 configure() {

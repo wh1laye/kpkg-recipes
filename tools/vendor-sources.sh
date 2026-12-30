@@ -61,8 +61,9 @@ for f in "$repo"/libs/shared-mime-info/*/*.kpkg; do
   sed -i "s/^SHA256=.*/SHA256=\"$sum\"/" "$f"
 done
 vend() {
-  local id=$1 kind=$2 gh_repo=$3 tag=$4 name f ver asset dir
+  local id=$1 kind=$2 gh_repo=$3 tag=$4 name f ver asset dir url
   name=${id##*/}
+  case $gh_repo in https://*) url=$gh_repo ;; *) url=https://github.com/$gh_repo ;; esac
   for f in "$repo/$id"/*/*.kpkg; do
     ver=$(sed -n 's/^VERSION=//p' "$f")
     asset=$name-$ver-vendored.tar.gz
@@ -71,14 +72,14 @@ vend() {
       gh release download vendor -p "$asset" -O "$work/$asset" --clobber
     else
       if [ "$kind" = git ]; then
-        git clone -q --depth 1 --recurse-submodules --shallow-submodules --branch "$tag" "https://github.com/$gh_repo" "$dir"
+        git clone -q --depth 1 --recurse-submodules --shallow-submodules --branch "$tag" "$url" "$dir"
       else
-        git clone -q --depth 1 --branch "$tag" "https://github.com/$gh_repo" "$dir"
+        git clone -q --depth 1 --branch "$tag" "$url" "$dir"
       fi
       case $kind in
         cargo) (cd "$dir" && mkdir -p .cargo && cargo vendor vendor > .cargo/config.toml) ;;
         go) (cd "$dir" && GOTOOLCHAIN=auto go mod vendor) ;;
-        git) (cd "$dir" && { command -v meson >/dev/null || pip install --break-system-packages -q meson; } && meson subprojects download) ;;
+        git) [ ! -f "$dir/meson.build" ] || (cd "$dir" && { command -v meson >/dev/null || pip install --break-system-packages -q meson; } && meson subprojects download) ;;
       esac
       find "$dir" -name .git -prune -exec rm -rf {} +
       tar -C "$work" --sort=name --owner=0 --group=0 --mtime=@0 -cf - "$name-$ver" | gzip -n > "$work/$asset"

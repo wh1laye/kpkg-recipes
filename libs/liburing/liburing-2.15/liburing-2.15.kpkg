@@ -8,9 +8,7 @@ DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolch
 RDEPEND="system/glibc"
 
 configure() {
-  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
-  [ -x ./configure ] || autoreconf -fi
-  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+  ./configure --prefix=/usr --libdir=/usr/lib --libdevdir=/usr/lib
 }
 
 build() {

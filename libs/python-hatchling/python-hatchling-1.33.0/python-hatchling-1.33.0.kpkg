@@ -1,0 +1,22 @@
+PACKAGE=python-hatchling
+VERSION=1.33.0
+DESCRIPTION="python-hatchling for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://files.pythonhosted.org/packages/32/64/4afe5dd77b2939a93e8c9513f8082dbd049ecba9c1484a379a0f6ae29d6b/hatchling-1.33.0-py3-none-any.whl -> hatchling-1.33.0-py3-none-any.zip"
+SHA256="415290b84f464d2884303fca8974d38e7b85579069fab02a15db0828fbb1446d"
+DEPEND="toolchain/python tools/unzip libs/python-pathspec libs/python-pluggy libs/python-trove-classifiers libs/python-packaging"
+RDEPEND="toolchain/python"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  s=$(python3 -c "import sysconfig;print(sysconfig.get_path('purelib'))")
+  mkdir -p "$DESTDIR$s"
+  cp -r . "$DESTDIR$s/"
+}

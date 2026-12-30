@@ -1,0 +1,19 @@
+PACKAGE=rav1e
+VERSION=0.8.1
+DESCRIPTION="rav1e for Kryonux"
+LICENSE="BSD-2-Clause"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/rav1e-0.8.1-vendored.tar.gz -> rav1e-0.8.1-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/rust toolchain/cargo-c toolchain/nasm"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  cargo cbuild --release --offline --prefix=/usr --libdir=/usr/lib -j "${JOBS:-$(nproc)}" 
+}
+
+install() {
+  cargo cinstall --release --offline --prefix=/usr --libdir=/usr/lib --destdir="$DESTDIR" 
+}

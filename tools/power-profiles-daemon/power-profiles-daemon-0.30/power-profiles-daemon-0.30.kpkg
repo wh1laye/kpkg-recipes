@@ -6,6 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/p/power-profiles-daemon/pow
 SHA256="528ee5b8ca0a27d8d66128ebf850e23be9571dc130cf2a82dd2463dac7d3a92f"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/libgudev system/polkit system/upower system/eudev libs/libxml2 toolchain/python libs/pygobject"
 RDEPEND="libs/glib libs/libgudev system/polkit system/upower system/eudev libs/libxml2 libs/pygobject system/glibc"
+BUILD_FLAGS="-Dsystemdsystemunitdir=/usr/lib/systemd/system -Dmanpage=disabled -Dgtk_doc=false -Dtests=false -Dpylint=disabled -Dbashcomp=disabled"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
@@ -17,4 +18,9 @@ build() {
 
 install() {
   DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+  command install -Dm755 "$FILESDIR/power-profiles-daemon.initd" "$DESTDIR/etc/init.d/power-profiles-daemon"
+}
+
+prepare() {
+  sed -i "s/^systemd_dep = dependency('systemd')/systemd_dep = disabler()/" meson.build
 }

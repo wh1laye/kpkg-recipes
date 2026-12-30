@@ -4,8 +4,9 @@ DESCRIPTION="avahi for Kryonux"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/a/avahi/avahi_0.8.orig.tar.gz -> avahi_0.8.orig.tar.gz"
 SHA256="060309d7a333d38d951bc27598c677af1796934dbd98e1024e7ad8de798fedda"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/gobject-introspection toolchain/intltool libs/libcap libs/libdaemon system/dbus libs/glib libs/gtk3 libs/pygobject toolchain/python"
-RDEPEND="libs/gobject-introspection libs/libcap libs/libdaemon system/dbus libs/glib libs/gtk3 libs/pygobject system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/gobject-introspection toolchain/intltool libs/libcap libs/libdaemon system/dbus libs/glib libs/gtk3 libs/pygobject toolchain/python libs/glib-gir libs/expat"
+RDEPEND="libs/glib libs/libdaemon libs/expat system/dbus libs/gobject-introspection libs/libcap libs/gtk3 libs/pygobject system/glibc"
+BUILD_FLAGS="--with-distro=none --disable-qt5 --disable-mono --disable-python --disable-gtk3 --disable-libevent --with-systemdsystemunitdir=no --disable-manpages"
 
 configure() {
   [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
@@ -19,4 +20,5 @@ build() {
 
 install() {
   make DESTDIR="$DESTDIR" install
+  command install -Dm755 "$FILESDIR/avahi-daemon.initd" "$DESTDIR/etc/init.d/avahi-daemon"
 }

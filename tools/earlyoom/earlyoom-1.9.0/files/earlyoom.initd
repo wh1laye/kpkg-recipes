@@ -1,0 +1,10 @@
+#!/sbin/openrc-run
+
+description="Early OOM daemon"
+command=/usr/bin/earlyoom
+command_background=true
+pidfile=/run/earlyoom.pid
+
+depend() {
+  after bootmisc
+}

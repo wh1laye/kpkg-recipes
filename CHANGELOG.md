@@ -4,6 +4,10 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Removed `sddm` and added OpenRC services for the daemons
+- Fixed many of the failed binary builds, enabled X11 in `gtk3` and `mesa` and updated `go` to 1.27.5
+- Added `ayugram-desktop`, `ski`, `deno`, `opencode`, `clash-verge-rev`, `ananicy-cpp`, `gpu-screen-recorder`, `shellcheck`, `unrar`, `ttf-rubik`, `scx`, `rav1e`, `libdovi`, `virtiofsd`, `bpf` and their dependencies
+
 - Added about 340 recipes for desktop programs, fonts, multimedia and base libraries, `claude-desktop` from the official Anthropic `.deb`, and `tools/vendor.list` for Rust and Go sources
 - `fill-checksums` keeps going when one source cannot be downloaded
 

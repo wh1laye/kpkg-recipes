@@ -6,7 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/p/portaudio19/portaudio
 SHA256="aa80d40e834f40c1c35607fa9452c7258a013d17b13c9eff1bd9652d21f9d0e5"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/alsa-lib libs/pulseaudio"
 RDEPEND="libs/alsa-lib libs/pulseaudio system/glibc"
-BUILD_FLAGS="-DPA_BUILD_SHARED=ON"
+BUILD_FLAGS=""
 
 configure() {
   [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi

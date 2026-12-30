@@ -1,0 +1,20 @@
+PACKAGE=scdoc
+VERSION=1.11.5
+DESCRIPTION="scdoc for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/s/scdoc/scdoc_1.11.5.orig.tar.xz -> scdoc_1.11.5.orig.tar.xz"
+SHA256="f494b538e1d92490026a9cdd40b58e3025553e69dd524f3f12befd6fb1e3ed27"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" LDFLAGS=
+}
+
+install() {
+  make DESTDIR="$DESTDIR" PREFIX=/usr install
+}

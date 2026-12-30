@@ -4,7 +4,7 @@ DESCRIPTION="Markup compiler for GTK user interfaces"
 LICENSE="LGPL-3.0-or-later"
 SRC_URI="https://github.com/GNOME/blueprint-compiler/archive/refs/tags/v0.20.0.tar.gz -> blueprint-compiler-0.20.0.tar.gz"
 SHA256="ae33796a513ec0b939fffc8f08098b11caa79d0d7a04e2502e32e490a4f6911b"
-DEPEND="toolchain/meson toolchain/ninja toolchain/python libs/pygobject libs/gobject-introspection"
+DEPEND="toolchain/meson toolchain/ninja toolchain/python libs/pygobject libs/gobject-introspection libs/glib-gir"
 RDEPEND="toolchain/python libs/pygobject libs/gobject-introspection"
 BUILD_FLAGS=""
 

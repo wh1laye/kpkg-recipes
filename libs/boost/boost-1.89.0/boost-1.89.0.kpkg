@@ -1,0 +1,20 @@
+PACKAGE=boost
+VERSION=1.89.0
+DESCRIPTION="boost for Kryonux"
+LICENSE="BSL-1.0"
+SRC_URI="https://github.com/boostorg/boost/releases/download/boost-1.89.0/boost-1.89.0-b2-nodocs.tar.xz -> boost-1.89.0-b2-nodocs.tar.xz"
+SHA256="875cc413afa6b86922b6df3b2ad23dec4511c8a741753e57c1129e7fa753d700"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  ./bootstrap.sh --prefix=/usr --libdir=/usr/lib
+}
+
+build() {
+  ./b2 -j"${JOBS:-$(nproc)}" variant=release link=shared threading=multi
+}
+
+install() {
+  ./b2 --prefix="$DESTDIR/usr" --libdir="$DESTDIR/usr/lib" variant=release link=shared threading=multi install
+}

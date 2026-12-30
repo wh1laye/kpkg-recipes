@@ -1,0 +1,15 @@
+#!/sbin/openrc-run
+
+description="LXC autostart"
+
+start() {
+  ebegin "Starting LXC containers"
+  lxc-autostart
+  eend $?
+}
+
+stop() {
+  ebegin "Stopping LXC containers"
+  lxc-autostart -s
+  eend $?
+}

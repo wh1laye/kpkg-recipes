@@ -1,0 +1,11 @@
+#!/sbin/openrc-run
+
+description="Avahi mDNS daemon"
+command=/usr/sbin/avahi-daemon
+command_background=true
+pidfile=/run/avahi-daemon.pid
+
+depend() {
+  need dbus
+  after bootmisc
+}

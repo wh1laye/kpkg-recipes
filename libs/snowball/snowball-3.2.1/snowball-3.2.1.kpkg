@@ -16,5 +16,6 @@ build() {
 }
 
 install() {
-  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+  command install -Dm644 include/libstemmer.h "$DESTDIR/usr/include/libstemmer.h"
+  command install -Dm644 libstemmer.a "$DESTDIR/usr/lib/libstemmer.a"
 }

@@ -1,0 +1,11 @@
+#!/sbin/openrc-run
+
+description="Process priority daemon"
+command=/usr/bin/ananicy-cpp
+command_args="start"
+command_background=true
+pidfile=/run/ananicy-cpp.pid
+
+depend() {
+  after bootmisc
+}

@@ -6,8 +6,10 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/gparted/gparted_1.8.0.ori
 SHA256="f584ed4be7fd09c2cf6a784778a8540970d985f0ac8e5a7bd0628528a3ab5609"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 toolchain/intltool libs/gtkmm3 tools/parted system/util-linux system/polkit"
 RDEPEND="libs/gtkmm3 tools/parted system/util-linux system/polkit system/glibc"
+BUILD_FLAGS="--disable-doc"
 
 configure() {
+  export ITSTOOL=true
   [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
   [ -x ./configure ] || autoreconf -fi
   ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
@@ -19,4 +21,8 @@ build() {
 
 install() {
   make DESTDIR="$DESTDIR" install
+}
+
+prepare() {
+  :
 }

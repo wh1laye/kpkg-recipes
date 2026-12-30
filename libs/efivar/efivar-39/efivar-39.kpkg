@@ -1,0 +1,20 @@
+PACKAGE=efivar
+VERSION=39
+DESCRIPTION="efivar for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://github.com/rhboot/efivar/archive/refs/tags/39.tar.gz -> efivar-39.tar.gz"
+SHA256="c9edd15f2eeeea63232f3e669a48e992c7be9aff57ee22672ac31f5eca1609a6"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" libdir=/usr/lib ERRORS= ENABLE_DOCS=0
+}
+
+install() {
+  make DESTDIR="$DESTDIR" libdir=/usr/lib ENABLE_DOCS=0 install
+}

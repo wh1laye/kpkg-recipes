@@ -1,0 +1,20 @@
+PACKAGE=python-pyyaml
+VERSION=6.0.5
+DESCRIPTION="python-pyyaml for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz -> pyyaml-6.0.5.tar.gz"
+SHA256="0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
+DEPEND="toolchain/python toolchain/gcc libs/python-setuptools"
+RDEPEND="toolchain/python"
+
+configure() {
+  :
+}
+
+build() {
+  python3 setup.py build
+}
+
+install() {
+  python3 setup.py install --root="$DESTDIR" --prefix=/usr
+}

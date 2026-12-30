@@ -4,8 +4,8 @@ DESCRIPTION="webrtc-audio-processing for Kryonux"
 LICENSE="BSD-3-Clause"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/w/webrtc-audio-processing/webrtc-audio-processing_1.3.orig.tar.gz -> webrtc-audio-processing_1.3.orig.tar.gz"
 SHA256="95552fc17faa0202133707bbb3727e8c2cf64d4266fe31bfdb2298d769c1db75"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja"
-RDEPEND="system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/abseil-cpp"
+RDEPEND="libs/abseil-cpp system/glibc"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}

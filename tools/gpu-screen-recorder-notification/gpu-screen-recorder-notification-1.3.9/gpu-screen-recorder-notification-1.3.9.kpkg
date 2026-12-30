@@ -1,0 +1,19 @@
+PACKAGE=gpu-screen-recorder-notification
+VERSION=1.3.9
+DESCRIPTION="gpu-screen-recorder-notification for Kryonux"
+LICENSE="GPL-3.0-only"
+SRC_URI="https://dec05eba.com/snapshot/gpu-screen-recorder-notification.git.r122.cc79133.tar.gz -> gpu-screen-recorder-notification.git.r122.cc79133.tar.gz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libX11 libs/libXcomposite libs/libXdamage libs/libXrandr libs/libXfixes libs/libXext libs/libXi libs/libXcursor libs/libXrender libs/libdrm libs/mesa libs/wayland libs/wayland-protocols libs/libcap libs/ffmpeg system/pipewire libs/pulseaudio libs/libva system/dbus libs/vulkan-headers system/linux-headers"
+RDEPEND="libs/libX11 libs/libXcomposite libs/libXdamage libs/libXrandr libs/libXfixes libs/libXext libs/libXi libs/libXcursor libs/libXrender libs/libdrm libs/mesa libs/wayland libs/wayland-protocols libs/libcap libs/ffmpeg system/pipewire libs/pulseaudio libs/libva system/dbus libs/vulkan-headers system/linux-headers system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

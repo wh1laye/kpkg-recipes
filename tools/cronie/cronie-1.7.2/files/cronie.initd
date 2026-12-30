@@ -1,0 +1,11 @@
+#!/sbin/openrc-run
+
+description="Cron daemon"
+command=/usr/sbin/crond
+command_args="-n"
+command_background=true
+pidfile=/run/cronie.pid
+
+depend() {
+  after bootmisc
+}

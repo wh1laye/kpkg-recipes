@@ -1,0 +1,22 @@
+PACKAGE=python-pip
+VERSION=26.3.1
+DESCRIPTION="python-pip for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://files.pythonhosted.org/packages/81/58/267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/pip-26.3.1-py3-none-any.whl -> pip-26.3.1-py3-none-any.zip"
+SHA256="5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb"
+DEPEND="toolchain/python tools/unzip"
+RDEPEND="toolchain/python"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  s=$(python3 -c "import sysconfig;print(sysconfig.get_path('purelib'))")
+  mkdir -p "$DESTDIR$s"
+  cp -r . "$DESTDIR$s/"
+}

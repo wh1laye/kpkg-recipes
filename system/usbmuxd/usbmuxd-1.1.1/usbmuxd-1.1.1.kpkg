@@ -19,4 +19,9 @@ build() {
 
 install() {
   make DESTDIR="$DESTDIR" install
+  command install -Dm755 "$FILESDIR/usbmuxd.initd" "$DESTDIR/etc/init.d/usbmuxd"
+}
+
+prepare() {
+  echo 1.1.1 > .tarball-version
 }

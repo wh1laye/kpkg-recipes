@@ -6,6 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/x/xdg-desktop-portal-gtk/xd
 SHA256="47a3743d2419a8601e691db37e85bb5fac5ae4b26842177065cd5f22ada23b37"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gsettings-desktop-schemas libs/fontconfig libs/glib libs/gtk3 tools/xdg-desktop-portal"
 RDEPEND="libs/gsettings-desktop-schemas libs/fontconfig libs/glib libs/gtk3 tools/xdg-desktop-portal system/glibc"
+BUILD_FLAGS="-Dwallpaper=disabled"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}

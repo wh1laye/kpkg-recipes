@@ -8,6 +8,7 @@ DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolch
 RDEPEND="libs/libpng libs/libXcursor system/glibc"
 
 configure() {
+  export CFLAGS="-O2 -std=gnu17 -Wno-implicit-int"
   [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
   [ -x ./configure ] || autoreconf -fi
   ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
@@ -19,4 +20,8 @@ build() {
 
 install() {
   make DESTDIR="$DESTDIR" install
+}
+
+prepare() {
+  sed -i "s/^CFLAGS = .*/& -std=gnu17 -Wno-implicit-int/" Makefile.am Makefile.in 2>/dev/null || true
 }

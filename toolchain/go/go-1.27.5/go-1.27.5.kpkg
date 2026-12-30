@@ -1,0 +1,21 @@
+PACKAGE=go
+VERSION=1.27.5
+DESCRIPTION="go for Kryonux"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://go.dev/dl/go1.27.5.src.tar.gz -> go1.27.5.src.tar.gz https://go.dev/dl/go1.24.6.linux-amd64.tar.gz -> go1.24.6.linux-amd64.tar.gz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+build() {
+  cd "$(find "$PWD" -maxdepth 3 -name make.bash -path "*/src/*" ! -path "*/bootstrap/*" | head -n 1 | xargs dirname)"
+  GOROOT_BOOTSTRAP="$B" GOROOT_FINAL=/usr/lib/go ./make.bash
+}
+install() {
+  mkdir -p "$DESTDIR/usr/lib/go" "$DESTDIR/usr/bin"
+  cp -a bin pkg src lib misc go.env VERSION "$DESTDIR/usr/lib/go/"
+  ln -s ../lib/go/bin/go "$DESTDIR/usr/bin/go"
+  ln -s ../lib/go/bin/gofmt "$DESTDIR/usr/bin/gofmt"
+}

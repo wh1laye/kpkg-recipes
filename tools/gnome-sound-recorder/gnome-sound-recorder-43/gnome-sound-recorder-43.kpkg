@@ -2,9 +2,9 @@ PACKAGE=gnome-sound-recorder
 VERSION=43
 DESCRIPTION="gnome-sound-recorder for Kryonux"
 LICENSE="GPL-2.0-or-later"
-SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/g/gnome-sound-recorder/gnome-sound-recorder_43~beta.orig.tar.xz -> gnome-sound-recorder_43~beta.orig.tar.xz"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/g/gnome-sound-recorder/gnome-sound-recorder_43~beta.orig.tar.xz -> gnome-sound-recorder_43.beta.orig.tar.xz"
 SHA256="6db6db9a3b1b52fd0ab54f9a5bf4f299cb71e52a13ac5fdfc3e74eb46985a4e6"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gobject-introspection libs/gst-plugins-base libs/gst-plugins-good libs/gstreamer libs/libadwaita libs/gdk-pixbuf libs/gjs libs/glib libs/gst-plugins-bad libs/gtk4 libs/libxml2"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gobject-introspection libs/gst-plugins-base libs/gst-plugins-good libs/gstreamer libs/libadwaita libs/gdk-pixbuf libs/gjs libs/glib libs/gst-plugins-bad libs/gtk4 libs/libxml2 libs/glib-gir"
 RDEPEND="libs/gobject-introspection libs/gst-plugins-base libs/gst-plugins-good libs/gstreamer libs/libadwaita libs/gdk-pixbuf libs/gjs libs/glib libs/gst-plugins-bad libs/gtk4 libs/libxml2 system/glibc"
 
 configure() {

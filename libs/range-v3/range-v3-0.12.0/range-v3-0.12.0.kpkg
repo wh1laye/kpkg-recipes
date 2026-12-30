@@ -1,0 +1,21 @@
+PACKAGE=range-v3
+VERSION=0.12.0
+DESCRIPTION="range-v3 for Kryonux"
+LICENSE="BSL-1.0"
+SRC_URI="https://github.com/ericniebler/range-v3/archive/refs/tags/0.12.0.tar.gz -> range-v3-0.12.0.tar.gz"
+SHA256="015adb2300a98edfceaf0725beec3337f542af4915cec4d0b89fa0886f4ba9cb"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
+RDEPEND="system/glibc"
+BUILD_FLAGS="-DRANGE_V3_DOCS=OFF -DRANGE_V3_TESTS=OFF -DRANGE_V3_EXAMPLES=OFF"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

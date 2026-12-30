@@ -1,0 +1,20 @@
+PACKAGE=libsigc3
+VERSION=3.6.0
+DESCRIPTION="libsigc3 for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libs/libsigc++-3.0/libsigc++-3.0_3.6.0.orig.tar.xz -> libsigc++-3.0_3.6.0.orig.tar.xz"
+SHA256="103be20f0d4d0bfc3067f22e53824f6276543dfa824f6ba0e4946eb8044a4ed8"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

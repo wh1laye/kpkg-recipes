@@ -6,6 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/f/flac/flac_1.5.0+ds.orig.t
 SHA256="51d6a5bf5a37b67f9af847daa07c07091f6bf1583d5abb7fbb064bc68428b0f1"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/libogg"
 RDEPEND="libs/libogg system/glibc"
+BUILD_FLAGS="-DINSTALL_MANPAGES=OFF -DBUILD_DOCS=OFF"
 
 configure() {
   cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}

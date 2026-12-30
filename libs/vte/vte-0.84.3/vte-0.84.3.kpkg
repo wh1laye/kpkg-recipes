@@ -4,8 +4,8 @@ DESCRIPTION="vte for Kryonux"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/v/vte2.91/vte2.91_0.84.3.orig.tar.xz -> vte2.91_0.84.3.orig.tar.xz"
 SHA256="c28978ef423db094660590054d76dbcfc5ff68837d5390ec9436f7194d1ffa97"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/gettext libs/gobject-introspection libs/fmt libs/glib libs/gnutls libs/gtk3 libs/gtk4 libs/lz4 libs/pango libs/pcre2 libs/libxml2 toolchain/vala"
-RDEPEND="libs/gobject-introspection libs/fmt libs/glib libs/gnutls libs/gtk3 libs/gtk4 libs/lz4 libs/pango libs/pcre2 libs/libxml2 system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/gettext libs/gobject-introspection libs/fmt libs/glib libs/gnutls libs/gtk3 libs/gtk4 libs/lz4 libs/pango libs/pcre2 libs/libxml2 toolchain/vala libs/glib-gir libs/simdutf libs/fast-float libs/icu"
+RDEPEND="libs/simdutf libs/fast-float libs/gtk3 libs/gtk4 libs/pcre2 libs/icu libs/lz4 libs/gobject-introspection libs/fmt libs/glib libs/gnutls libs/pango libs/libxml2 system/glibc"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}

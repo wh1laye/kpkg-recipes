@@ -8,6 +8,7 @@ DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolch
 RDEPEND="libs/freetype system/zlib libs/libX11 libs/expat libs/libjpeg-turbo libs/libpng libs/gdk-pixbuf system/glibc"
 
 configure() {
+  export CFLAGS="-O2 -include stdint.h"
   [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
   [ -x ./configure ] || autoreconf -fi
   ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}

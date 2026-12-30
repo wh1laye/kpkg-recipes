@@ -1,0 +1,21 @@
+PACKAGE=7zip
+VERSION=26.00
+DESCRIPTION="7zip for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://github.com/ip7z/7zip/archive/refs/tags/26.00.tar.gz -> 7zip-26.00.tar.gz"
+SHA256="07eafed75d661282d402dc2a3edf17e1dbb36fb813f4fbf5a2bad4f6b722aed5"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -C CPP/7zip/Bundles/Alone2 -j"${JOBS:-$(nproc)}" -f ../../cmpl_gcc.mak
+}
+
+install() {
+  command install -Dm755 CPP/7zip/Bundles/Alone2/b/g/7zz "$DESTDIR/usr/bin/7zz"
+  ln -s 7zz "$DESTDIR/usr/bin/7z"
+}

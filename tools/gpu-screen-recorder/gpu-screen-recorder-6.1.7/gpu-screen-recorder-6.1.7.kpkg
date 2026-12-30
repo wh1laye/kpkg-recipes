@@ -1,0 +1,19 @@
+PACKAGE=gpu-screen-recorder
+VERSION=6.1.7
+DESCRIPTION="gpu-screen-recorder for Kryonux"
+LICENSE="GPL-3.0-only"
+SRC_URI="https://dec05eba.com/snapshot/gpu-screen-recorder.git.r1581.b54d244.tar.gz -> gpu-screen-recorder.git.r1581.b54d244.tar.gz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libX11 libs/libXcomposite libs/libXdamage libs/libXrandr libs/libXfixes libs/libXext libs/libXi libs/libXcursor libs/libXrender libs/libdrm libs/mesa libs/wayland libs/wayland-protocols libs/libcap libs/ffmpeg system/pipewire libs/pulseaudio libs/libva system/dbus libs/vulkan-headers system/linux-headers"
+RDEPEND="libs/libX11 libs/libXcomposite libs/libXdamage libs/libXrandr libs/libXfixes libs/libXext libs/libXi libs/libXcursor libs/libXrender libs/libdrm libs/mesa libs/wayland libs/wayland-protocols libs/libcap libs/ffmpeg system/pipewire libs/pulseaudio libs/libva system/dbus libs/vulkan-headers system/linux-headers system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

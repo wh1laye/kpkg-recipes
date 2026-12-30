@@ -4,7 +4,7 @@ DESCRIPTION="Vala compiler"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://download.gnome.org/sources/vala/0.56/vala-0.56.18.tar.xz"
 SHA256="f2affe7d40ab63db8e7b9ecc3f6bdc9c2fc7e3134c84ff2d795f482fe926a382"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/flex toolchain/bison libs/glib libs/gobject-introspection"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/flex toolchain/bison libs/glib libs/gobject-introspection libs/glib-gir"
 RDEPEND="libs/glib system/glibc"
 BUILD_FLAGS="--disable-valadoc"
 

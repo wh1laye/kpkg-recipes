@@ -2,8 +2,8 @@ PACKAGE=libldac
 VERSION=2.0.2.3
 DESCRIPTION="libldac for Kryonux"
 LICENSE="GPL-2.0-or-later"
-SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libl/libldac/libldac_2.0.2.3+git20200429+ed310a0.orig.tar.xz -> libldac_2.0.2.3+git20200429+ed310a0.orig.tar.xz"
-SHA256="c74b49b80878beee77bfc6a7e24d718e7bee6a6ce68dbf863566ebd969fdc2d0"
+SRC_URI="https://github.com/EHfive/ldacBT/releases/download/v2.0.2.3/ldacBT-2.0.2.3.tar.gz -> ldacBT-2.0.2.3.tar.gz"
+SHA256="4bd8eece78bb5c1361fab95743e7100506e2408a25c4a592a0f8d349746dc5b4"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
 RDEPEND="system/glibc"
 

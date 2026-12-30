@@ -1,0 +1,24 @@
+PACKAGE=gnu-free-fonts
+VERSION=20211204
+DESCRIPTION="gnu-free-fonts for Kryonux"
+LICENSE="GPL-3.0-or-later WITH Font-exception-2.0"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/f/fonts-freefont/fonts-freefont-ttf_20211204+svn4273-2_all.deb -> fonts-freefont-ttf_20211204+svn4273-2_all.deb"
+SHA256="c8283ec9ca390e6ad8d2114cb0942182db62bb97f5142c2f955218fc5f2027b4"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/binutils"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  mkdir -p _root
+  tar -C _root -xf data.tar.*
+  mkdir -p "$DESTDIR/usr"
+  cp -a _root/usr/. "$DESTDIR/usr/"
+  rm -rf "$DESTDIR/usr/share/doc" "$DESTDIR/usr/share/lintian"
+}

@@ -1,0 +1,21 @@
+PACKAGE=ada
+VERSION=3.4.1
+DESCRIPTION="ada for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://github.com/ada-url/ada/archive/refs/tags/v3.4.1.tar.gz -> ada-3.4.1.tar.gz"
+SHA256="befb20175cd05fd10f345bbfd4202af31ad6bb25732beaacac69793eeefa8d4f"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/python"
+RDEPEND="system/glibc"
+BUILD_FLAGS="-DBUILD_SHARED_LIBS=ON"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

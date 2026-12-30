@@ -20,3 +20,7 @@ build() {
 install() {
   make DESTDIR="$DESTDIR" install
 }
+
+prepare() {
+  echo 1.3.3 > .tarball-version
+}

@@ -1,0 +1,19 @@
+PACKAGE=virtiofsd
+VERSION=1.13.3
+DESCRIPTION="virtiofsd for Kryonux"
+LICENSE="Apache-2.0 OR BSD-3-Clause"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/virtiofsd-1.13.3-vendored.tar.gz -> virtiofsd-1.13.3-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/rust libs/libseccomp libs/libcap-ng"
+RDEPEND="libs/libseccomp libs/libcap-ng system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  cargo build --release --offline -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  command install -Dm755 target/release/virtiofsd "$DESTDIR/usr/bin/virtiofsd"
+}

@@ -6,6 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/s/shaderc/shaderc_2026.
 SHA256="29e461819418a4a2456532ab312658cc00b084e9a1c14c9af2dd545f49342382"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/spirv-headers libs/spirv-tools libs/glslang toolchain/python"
 RDEPEND="libs/spirv-headers libs/spirv-tools libs/glslang system/glibc"
+BUILD_FLAGS="-DSHADERC_SKIP_TESTS=ON -DSHADERC_SKIP_EXAMPLES=ON"
 
 configure() {
   cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}

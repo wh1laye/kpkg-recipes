@@ -2,9 +2,9 @@ PACKAGE=ttf-ubuntu-font-family
 VERSION=0.869
 DESCRIPTION="ttf-ubuntu-font-family for Kryonux"
 LICENSE="Ubuntu-font-1.0"
-SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/f/fonts-ubuntu/fonts-ubuntu_0.869+git20240321.orig.tar.gz -> fonts-ubuntu_0.869+git20240321.orig.tar.gz"
-SHA256="a3583a3d112b3a19957189474507ec13431187a582f484d600a46a34150233e8"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/f/fonts-ubuntu/fonts-ubuntu_0.869+git20240321-0ubuntu2_all.deb -> fonts-ubuntu_0.869+git20240321-0ubuntu2_all.deb"
+SHA256="f406a58d53ba6f1b7d0c8b9641ee599181cfaaf433c4fd1276a7fe2f10ae9e38"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/binutils"
 RDEPEND="system/glibc"
 
 configure() {
@@ -16,5 +16,9 @@ build() {
 }
 
 install() {
-  find . -type f -name "*.[ot]tf" -exec sh -c 'command install -Dm644 "$1" "$DESTDIR/usr/share/fonts/ttf-ubuntu-font-family/${1##*/}"' sh {} \;
+  mkdir -p _root
+  tar -C _root -xf data.tar.*
+  mkdir -p "$DESTDIR/usr"
+  cp -a _root/usr/. "$DESTDIR/usr/"
+  rm -rf "$DESTDIR/usr/share/doc" "$DESTDIR/usr/share/lintian"
 }

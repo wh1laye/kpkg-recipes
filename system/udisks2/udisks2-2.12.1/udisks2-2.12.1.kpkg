@@ -4,7 +4,7 @@ DESCRIPTION="udisks2 for Kryonux"
 LICENSE="GPL-2.0-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/u/udisks2/udisks2_2.12.1.orig.tar.bz2 -> udisks2_2.12.1.orig.tar.bz2"
 SHA256="8ce6fec464c309d6413869b19bc7bc6e80491c36c9a7cb0bd03332712d5d2381"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/docbook-xml libs/docbook-xsl toolchain/gettext libs/gobject-introspection libs/acl libs/libatasmart libs/libblockdev libs/glib libs/libgudev system/util-linux system/polkit system/eudev libs/libxslt"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/docbook-xml libs/docbook-xsl toolchain/gettext libs/gobject-introspection libs/acl libs/libatasmart libs/libblockdev libs/glib libs/libgudev system/util-linux system/polkit system/eudev libs/libxslt libs/glib-gir"
 RDEPEND="libs/docbook-xml libs/docbook-xsl libs/gobject-introspection libs/acl libs/libatasmart libs/libblockdev libs/glib libs/libgudev system/util-linux system/polkit system/eudev libs/libxslt system/glibc"
 
 configure() {
