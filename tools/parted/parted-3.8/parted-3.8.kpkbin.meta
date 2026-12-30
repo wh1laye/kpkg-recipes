@@ -1,0 +1,6 @@
+key=9e35461d170b48f6b5197f20b5117ce33c5e916d4db0820fec3c7103ed8a4cad
+sha256=d683c6d5c362dae5c62857b5458d150dcf3e438023d4923de58b3404639f599c
+package=tools/parted-3.8
+arch=x86_64
+parts=1
+file=tools-parted-3.8-9e35461d170b48f6.kpkbin
