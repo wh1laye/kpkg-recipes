@@ -1,0 +1,6 @@
+key=6c4af73f61640fff4c0df65c04b32d162a0f838b99b6f49c9f46b24c29da8cc9
+sha256=686ef5164c56574ed00e2bb94dcee0ad3d616f56475495418015e007d7abe5fc
+package=libs/gnutls-3.8.12
+arch=x86_64
+parts=1
+file=libs-gnutls-3.8.12-6c4af73f61640fff.kpkbin
