@@ -1,0 +1,6 @@
+key=2f2806c965d61e0df26b4f048a3295ebea010e3c0b06b9130cc7ec27d8fb49f0
+sha256=92218146df5eb6df55a76d9614deac772f4494c392810cd1b38d63e405cd733b
+package=libs/libnvme-1.17.1
+arch=x86_64
+parts=1
+file=libs-libnvme-1.17.1-2f2806c965d61e0d.kpkbin
