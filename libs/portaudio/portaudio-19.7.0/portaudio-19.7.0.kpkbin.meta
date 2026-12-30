@@ -1,0 +1,6 @@
+key=326b6e69f7755d8f8c6a79bc93a2014ef78d99a2140c0d29d188d6ecbd80adf7
+sha256=3c79d3c4961835d16ca3c1897da5ad28d971a3649ce63ce08dd5b09bd3a52f4e
+package=libs/portaudio-19.7.0
+arch=x86_64
+parts=1
+file=libs-portaudio-19.7.0-326b6e69f7755d8f.kpkbin
