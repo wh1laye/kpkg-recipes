@@ -3,6 +3,7 @@ VERSION=2.41.3
 DESCRIPTION="System monitoring library"
 LICENSE="GPL-2.0-or-later"
 SRC_URI="https://download.gnome.org/sources/libgtop/2.41/libgtop-2.41.3.tar.xz"
+SHA256="775676df958e2ea2452f7568f28b2ea581063d312773dd5c0b7624c1b9b2da8c"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf toolchain/gettext libs/glib"
 RDEPEND="libs/glib system/glibc"
 BUILD_FLAGS="--disable-static --disable-introspection --without-x"

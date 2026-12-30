@@ -3,6 +3,7 @@ VERSION=3.10.2
 DESCRIPTION="Low-level cryptographic library"
 LICENSE="LGPL-3.0-or-later OR GPL-2.0-or-later"
 SRC_URI="https://ftp.gnu.org/gnu/nettle/nettle-3.10.2.tar.gz"
+SHA256="fe9ff51cb1f2abb5e65a6b8c10a92da0ab5ab6eaf26e7fc2b675c45f1fb519b5"
 DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf toolchain/m4 libs/gmp"
 RDEPEND="libs/gmp system/glibc"
 BUILD_FLAGS="--disable-static --disable-documentation"
