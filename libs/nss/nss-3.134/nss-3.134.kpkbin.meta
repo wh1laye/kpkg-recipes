@@ -1,0 +1,6 @@
+key=69c41dbb2de96caf32aae19b93be15b40ac36a5078b74fd91b6be8546de04094
+sha256=da4e5e9e8842144c6b4fc6e714b987824cd0201c5ae21a216606721138d11d40
+package=libs/nss-3.134
+arch=x86_64
+parts=1
+file=libs-nss-3.134-69c41dbb2de96caf.kpkbin
