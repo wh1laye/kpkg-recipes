@@ -1,0 +1,6 @@
+key=bc4361a52ccb95dd212e69075dda6314f8af2236d126606f2c9ef9acc5a0d9a5
+sha256=386562652d8027b59e6c837a4528e0321a952b9c616f6f2ea8e6dfd93f45274a
+package=tools/gitleaks-8.30.1
+arch=x86_64
+parts=1
+file=tools-gitleaks-8.30.1-bc4361a52ccb95dd.kpkbin
