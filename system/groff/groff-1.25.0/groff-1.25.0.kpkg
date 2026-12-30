@@ -1,0 +1,22 @@
+PACKAGE=groff
+VERSION=1.25.0
+DESCRIPTION="groff for Kryonux"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/groff/groff_1.25.0.orig.tar.gz -> groff_1.25.0.orig.tar.gz"
+SHA256="24d103a07eb79e418963bce206c8771b649871f83bda2fd4c2e65529c1c56921"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 toolchain/bison libs/gsfonts libs/ghostscript libs/uchardet libs/libX11 libs/libXaw libs/libXmu libs/libXt toolchain/texinfo libs/xorgproto"
+RDEPEND="libs/gsfonts libs/ghostscript libs/uchardet libs/libX11 libs/libXaw libs/libXmu libs/libXt libs/xorgproto system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

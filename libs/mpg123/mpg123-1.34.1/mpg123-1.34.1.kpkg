@@ -1,0 +1,22 @@
+PACKAGE=mpg123
+VERSION=1.34.1
+DESCRIPTION="mpg123 for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/m/mpg123/mpg123_1.34.1.orig.tar.bz2 -> mpg123_1.34.1.orig.tar.bz2"
+SHA256="e96ff1978a60511fa2e23c06bcd056d81f57e2a11de7d3dcbbaca71975fcb0ad"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/alsa-lib libs/openal libs/pulseaudio libs/portaudio"
+RDEPEND="libs/alsa-lib libs/openal libs/pulseaudio libs/portaudio system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

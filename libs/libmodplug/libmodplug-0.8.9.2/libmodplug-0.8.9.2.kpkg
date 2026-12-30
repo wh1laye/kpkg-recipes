@@ -1,0 +1,22 @@
+PACKAGE=libmodplug
+VERSION=0.8.9.2
+DESCRIPTION="libmodplug for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/libm/libmodplug/libmodplug_0.8.9.2.orig.tar.gz -> libmodplug_0.8.9.2.orig.tar.gz"
+SHA256="e0a1ee650693222ee2dde735fe72dc464619685ae8b2c43fb576fe15cc65028c"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4"
+RDEPEND="system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

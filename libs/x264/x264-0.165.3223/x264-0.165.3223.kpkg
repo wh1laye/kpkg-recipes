@@ -1,0 +1,23 @@
+PACKAGE=x264
+VERSION=0.165.3223
+DESCRIPTION="x264 for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/x/x264/x264_0.165.3223+git20250910.0480cb0.orig.tar.xz -> x264_0.165.3223+git20250910.0480cb0.orig.tar.xz"
+SHA256="de68ca43d0c6e09baeb86a38ed5cde86b0a84a21d6babcc569804201dc9df133"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/ffmpeg toolchain/nasm"
+RDEPEND="libs/ffmpeg system/glibc"
+BUILD_FLAGS="--enable-shared --enable-pic"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

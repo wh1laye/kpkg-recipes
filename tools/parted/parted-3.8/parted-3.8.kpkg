@@ -1,0 +1,22 @@
+PACKAGE=parted
+VERSION=3.8
+DESCRIPTION="parted for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/p/parted/parted_3.8.orig.tar.xz -> parted_3.8.orig.tar.xz"
+SHA256="9b5713ad52559e62cabc62a3c5f9ba12ab9d4c0aaa27fcabf56778901bdce1a3"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 toolchain/gettext toolchain/gperf system/util-linux system/lvm2 system/ncurses system/readline toolchain/texinfo"
+RDEPEND="system/util-linux system/lvm2 system/ncurses system/readline system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

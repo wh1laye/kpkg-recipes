@@ -1,0 +1,25 @@
+PACKAGE=setxkbmap
+VERSION=7.7+9build1
+DESCRIPTION="setxkbmap for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/x/x11-xkb-utils/x11-xkb-utils_7.7+9build1.tar.xz -> x11-xkb-utils_7.7+9build1.tar.xz"
+SHA256="2f7fee7b72120f32dcad6bf8f49d00994d064cdbe5aaffc93920356a3c84cdd8"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make libs/libX11 libs/libXaw libs/libxkbfile libs/libXrandr toolchain/bison libs/xorgproto"
+RDEPEND="libs/libX11 libs/libXaw libs/libxkbfile libs/libXrandr libs/xorgproto system/glibc"
+
+configure() {
+  cd setxkbmap
+  :
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc ${BUILD_FLAGS}
+}
+
+build() {
+  cd setxkbmap
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  cd setxkbmap
+  make DESTDIR="$DESTDIR" install
+}

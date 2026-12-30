@@ -1,0 +1,20 @@
+PACKAGE=mdadm
+VERSION=4.6
+DESCRIPTION="mdadm for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/m/mdadm/mdadm_4.6.orig.tar.xz -> mdadm_4.6.orig.tar.xz"
+SHA256="42d089a9a27f5ce8fb3a0ecf8f48b489ceae70c374e6ea79bc279a78ced72525"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make system/eudev"
+RDEPEND="system/eudev system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" PREFIX=/usr prefix=/usr
+}
+
+install() {
+  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+}

@@ -1,0 +1,20 @@
+PACKAGE=libcbor
+VERSION=0.10.2
+DESCRIPTION="libcbor for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libc/libcbor/libcbor_0.10.2.orig.tar.gz -> libcbor_0.10.2.orig.tar.gz"
+SHA256="e75f712215d7b7e5c89ef322a09b701f7159f028b8b48978865725f00f79875b"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

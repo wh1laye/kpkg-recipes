@@ -1,0 +1,20 @@
+PACKAGE=clang
+VERSION=21.1.8
+DESCRIPTION="clang for Kryonux"
+LICENSE="Apache-2.0 WITH LLVM-exception"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/l/llvm-toolchain-21/llvm-toolchain-21_21.1.8.orig.tar.xz -> llvm-toolchain-21_21.1.8.orig.tar.xz"
+SHA256="d983d6b6ffce1d413a1910a9fd00f794bb99a5ae4c4e7d23d18a99254640f4eb"
+DEPEND="toolchain/gcc toolchain/cmake toolchain/ninja toolchain/python toolchain/llvm"
+RDEPEND="system/glibc"
+
+configure() {
+  cmake -S clang -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DLLVM_DIR=/usr/lib/cmake/llvm -DLLVM_INCLUDE_TESTS=OFF 
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

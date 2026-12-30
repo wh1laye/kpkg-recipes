@@ -1,0 +1,22 @@
+PACKAGE=speexdsp
+VERSION=1.2.1
+DESCRIPTION="speexdsp for Kryonux"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/s/speexdsp/speexdsp_1.2.1.orig.tar.gz -> speexdsp_1.2.1.orig.tar.gz"
+SHA256="8c777343e4a6399569c72abc38a95b24db56882c83dbdb6c6424a5f4aeb54d3d"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4"
+RDEPEND="system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

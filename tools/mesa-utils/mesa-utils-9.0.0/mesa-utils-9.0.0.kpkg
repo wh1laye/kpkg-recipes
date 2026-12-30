@@ -1,0 +1,20 @@
+PACKAGE=mesa-utils
+VERSION=9.0.0
+DESCRIPTION="mesa-utils for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/m/mesa-demos/mesa-demos_9.0.0.orig.tar.gz -> mesa-demos_9.0.0.orig.tar.gz"
+SHA256="8db8ad62ac351dcb6c920a8d21c1d59cd4b06311b4ea6330ecb690d79b0645cd"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glslang libs/libdecor libs/mesa libs/glew libs/libglu libs/vulkan-loader libs/wayland libs/libxcb libs/libX11 libs/libXext libs/libxkbcommon libs/wayland-protocols"
+RDEPEND="libs/glslang libs/libdecor libs/mesa libs/glew libs/libglu libs/vulkan-loader libs/wayland libs/libxcb libs/libX11 libs/libXext libs/libxkbcommon libs/wayland-protocols system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

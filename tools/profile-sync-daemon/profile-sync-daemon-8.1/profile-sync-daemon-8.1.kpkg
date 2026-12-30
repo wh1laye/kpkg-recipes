@@ -1,0 +1,20 @@
+PACKAGE=profile-sync-daemon
+VERSION=8.1
+DESCRIPTION="profile-sync-daemon for Kryonux"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://github.com/graysky2/profile-sync-daemon/archive/refs/tags/v8.1.tar.gz -> profile-sync-daemon-8.1.tar.gz"
+SHA256="e34421891c0d029bfcf1fd8f9604d671b3bcdaf34396f1d42566189a7af01294"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" PREFIX=/usr prefix=/usr
+}
+
+install() {
+  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+}

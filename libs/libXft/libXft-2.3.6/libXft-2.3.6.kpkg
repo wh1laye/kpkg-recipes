@@ -1,0 +1,22 @@
+PACKAGE=libXft
+VERSION=2.3.6
+DESCRIPTION="libXft for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/x/xft/xft_2.3.6.orig.tar.gz -> xft_2.3.6.orig.tar.gz"
+SHA256="b7e59f69e0bbabe9438088775f7e5a7c16a572e58b11f9722519385d38192df5"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/fontconfig libs/libX11 libs/libXrender system/zlib"
+RDEPEND="libs/fontconfig libs/libX11 libs/libXrender system/zlib system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

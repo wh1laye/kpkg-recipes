@@ -1,0 +1,20 @@
+PACKAGE=libdeflate
+VERSION=1.25
+DESCRIPTION="libdeflate for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libd/libdeflate/libdeflate_1.25.orig.tar.xz -> libdeflate_1.25.orig.tar.xz"
+SHA256="aff01dcf6ccfd2b4615bcfcf02ef34f52a7965018c0202110fb005eb6007fc33"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

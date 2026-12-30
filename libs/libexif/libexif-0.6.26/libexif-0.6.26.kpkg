@@ -1,0 +1,22 @@
+PACKAGE=libexif
+VERSION=0.6.26
+DESCRIPTION="libexif for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libe/libexif/libexif_0.6.26.orig.tar.gz -> libexif_0.6.26.orig.tar.gz"
+SHA256="c759d7f2a3977dc1ab693b410745fd525ff1d9c4efdaa24b4ab4b013e4c9b84a"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4"
+RDEPEND="system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

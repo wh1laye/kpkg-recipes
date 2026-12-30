@@ -1,0 +1,23 @@
+PACKAGE=iana-etc
+VERSION=6.6
+DESCRIPTION="iana-etc for Kryonux"
+LICENSE="GPL-2.0-only"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/n/netbase/netbase_6.6.tar.xz -> netbase_6.6.tar.xz"
+SHA256="31f7e8a37f3f07010e484f74bcbee503923b38d1a36c6a11326b804acc07224e"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  mkdir -p "$DESTDIR/etc"
+  cp etc/services "$DESTDIR/etc/services"
+  cp etc/protocols "$DESTDIR/etc/protocols"
+  cp etc/rpc "$DESTDIR/etc/rpc"
+}

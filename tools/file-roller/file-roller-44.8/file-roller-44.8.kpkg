@@ -1,0 +1,20 @@
+PACKAGE=file-roller
+VERSION=44.8
+DESCRIPTION="file-roller for Kryonux"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/f/file-roller/file-roller_44.8.orig.tar.xz -> file-roller_44.8.orig.tar.xz"
+SHA256="40a560efe9fff957376fd92358580839acc79e2065addbf8491f7a14438c5755"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja tools/desktop-file-utils libs/libadwaita libs/libarchive libs/glib libs/gtk4 libs/json-glib tools/nautilus"
+RDEPEND="tools/desktop-file-utils libs/libadwaita libs/libarchive libs/glib libs/gtk4 libs/json-glib tools/nautilus system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

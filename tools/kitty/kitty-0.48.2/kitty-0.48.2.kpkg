@@ -1,0 +1,20 @@
+PACKAGE=kitty
+VERSION=0.48.2
+DESCRIPTION="kitty for Kryonux"
+LICENSE="GPL-3.0-only"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/k/kitty/kitty_0.48.2.orig.tar.gz -> kitty_0.48.2.orig.tar.gz"
+SHA256="c45d39fb54949a93b83ae5430022f02df6d93d3bd31fcc63ffb80b6b5babd073"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/python libs/python-setuptools libs/cairo system/dbus libs/fontconfig libs/freetype libs/mesa libs/harfbuzz libs/lcms2 libs/libpng system/openssl libs/libX11 libs/libXcursor libs/libXi libs/libXinerama libs/libxkbcommon libs/libXrandr libs/xxhash libs/wayland libs/wayland-protocols system/zlib"
+RDEPEND="libs/python-setuptools libs/cairo system/dbus libs/fontconfig libs/freetype libs/mesa libs/harfbuzz libs/lcms2 libs/libpng system/openssl libs/libX11 libs/libXcursor libs/libXi libs/libXinerama libs/libxkbcommon libs/libXrandr libs/xxhash libs/wayland libs/wayland-protocols system/zlib system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  python3 -m pip install --no-deps --no-build-isolation --no-index --root="$DESTDIR" --prefix=/usr .
+}

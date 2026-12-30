@@ -1,0 +1,20 @@
+PACKAGE=usque
+VERSION=5.0.0
+DESCRIPTION="usque for Kryonux"
+HOMEPAGE="https://github.com/Diniboy1123/usque"
+LICENSE="MIT"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/usque-5.0.0-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/go toolchain/pkgconf"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  GOFLAGS=-mod=vendor GOPROXY=off GOCACHE="$PWD/.gocache" go build -trimpath -o _out/usque .
+}
+
+install() {
+  command install -Dm755 _out/usque "$DESTDIR/usr/bin/usque"
+}

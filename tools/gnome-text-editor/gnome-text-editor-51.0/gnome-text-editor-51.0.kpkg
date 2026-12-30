@@ -1,0 +1,20 @@
+PACKAGE=gnome-text-editor
+VERSION=51.0
+DESCRIPTION="gnome-text-editor for Kryonux"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/gnome-text-editor/gnome-text-editor_51.0.orig.tar.xz -> gnome-text-editor_51.0.orig.tar.xz"
+SHA256="2b76e6da1506346c54b36ba1a3aeedcd28f4cb7d6a8793d217f209456c92dd4c"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja tools/desktop-file-utils libs/libadwaita libs/glib libs/gtk4 libs/gtksourceview5 libs/icu"
+RDEPEND="tools/desktop-file-utils libs/libadwaita libs/glib libs/gtk4 libs/gtksourceview5 libs/icu system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

@@ -1,0 +1,22 @@
+PACKAGE=leptonica
+VERSION=1.86.0
+DESCRIPTION="leptonica for Kryonux"
+LICENSE="BSD-2-Clause"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/l/leptonlib/leptonlib_1.86.0.orig.tar.gz -> leptonlib_1.86.0.orig.tar.gz"
+SHA256="b4447faf61a8786a9b211d58d4103d85d47fd3a5dd418d5a6bc525d41db54ccc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libtiff libs/libpng libs/giflib libs/libwebp libs/openjpeg2"
+RDEPEND="libs/libtiff libs/libpng libs/giflib libs/libwebp libs/openjpeg2 system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

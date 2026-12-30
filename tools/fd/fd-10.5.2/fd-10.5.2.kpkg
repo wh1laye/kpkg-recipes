@@ -1,0 +1,20 @@
+PACKAGE=fd
+VERSION=10.5.2
+DESCRIPTION="fd for Kryonux"
+HOMEPAGE="https://github.com/sharkdp/fd"
+LICENSE="MIT OR Apache-2.0"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/fd-10.5.2-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/rust toolchain/pkgconf toolchain/cmake"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  cargo build --release --offline -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  command install -Dm755 target/release/fd "$DESTDIR/usr/bin/fd"
+}

@@ -1,0 +1,22 @@
+PACKAGE=gnupg
+VERSION=2.4.9
+DESCRIPTION="gnupg for Kryonux"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.9.orig.tar.bz2 -> gnupg2_2.4.9.orig.tar.bz2"
+SHA256="dd17ab2e9a04fd79d39d853f599cbc852062ddb9ab52a4ddeb4176fd8b302964"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 system/file toolchain/gettext libs/libgpg-error libs/libassuan system/bzip2 system/glibc libs/libgcrypt libs/gnutls libs/libksba libs/npth system/readline libs/sqlite libs/tpm2-tss libs/libusb network/openssh system/zlib"
+RDEPEND="system/file libs/libgpg-error libs/libassuan system/bzip2 system/glibc libs/libgcrypt libs/gnutls libs/libksba libs/npth system/readline libs/sqlite libs/tpm2-tss libs/libusb network/openssh system/zlib"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

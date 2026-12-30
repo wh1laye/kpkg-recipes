@@ -1,0 +1,20 @@
+PACKAGE=cliphist
+VERSION=0.7.0
+DESCRIPTION="cliphist for Kryonux"
+HOMEPAGE="https://github.com/sentriz/cliphist"
+LICENSE="GPL-3.0-only"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/cliphist-0.7.0-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/go toolchain/pkgconf"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  GOFLAGS=-mod=vendor GOPROXY=off GOCACHE="$PWD/.gocache" go build -trimpath -o _out/cliphist .
+}
+
+install() {
+  command install -Dm755 _out/cliphist "$DESTDIR/usr/bin/cliphist"
+}

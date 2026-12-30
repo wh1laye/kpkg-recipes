@@ -1,0 +1,20 @@
+PACKAGE=pcsclite
+VERSION=2.5.5
+DESCRIPTION="pcsclite for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/p/pcsc-lite/pcsc-lite_2.5.5.orig.tar.xz -> pcsc-lite_2.5.5.orig.tar.xz"
+SHA256="388142b5908763afacbe8fff25f50f025c30a45697e1314e0a113f2e7e6eee4d"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/flex system/polkit system/eudev"
+RDEPEND="system/polkit system/eudev system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

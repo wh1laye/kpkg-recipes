@@ -1,0 +1,20 @@
+PACKAGE=adwaita-cursors
+VERSION=51.0
+DESCRIPTION="adwaita-cursors for Kryonux"
+LICENSE="CC-BY-SA-3.0"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/a/adwaita-icon-theme/adwaita-icon-theme_51.0.orig.tar.xz -> adwaita-icon-theme_51.0.orig.tar.xz"
+SHA256="ba561cf3c96305a47179fa5605856ad695c9238ea07f7093aebd9ba80c4e323b"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

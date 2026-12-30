@@ -1,0 +1,22 @@
+PACKAGE=libidn2
+VERSION=2.3.8
+DESCRIPTION="libidn2 for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libi/libidn2/libidn2_2.3.8.orig.tar.gz -> libidn2_2.3.8.orig.tar.gz"
+SHA256="bbad1678d35d28e2c62e6a2577083829461402d9e47b908791c55314a5cb5e04"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 tools/git toolchain/gperf libs/libunistring toolchain/texinfo"
+RDEPEND="tools/git libs/libunistring system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

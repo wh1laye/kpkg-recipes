@@ -1,0 +1,20 @@
+PACKAGE=libuv
+VERSION=1.53.0
+DESCRIPTION="libuv for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libu/libuv1/libuv1_1.53.0.orig.tar.gz -> libuv1_1.53.0.orig.tar.gz"
+SHA256="a2a0499f9aabba0ebf9b56b8d47fee67ad206aa0151a374901120fe180f9109e"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

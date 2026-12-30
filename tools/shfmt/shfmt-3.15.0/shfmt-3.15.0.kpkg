@@ -1,0 +1,20 @@
+PACKAGE=shfmt
+VERSION=3.15.0
+DESCRIPTION="shfmt for Kryonux"
+HOMEPAGE="https://github.com/mvdan/sh"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/shfmt-3.15.0-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/go toolchain/pkgconf"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  GOFLAGS=-mod=vendor GOPROXY=off GOCACHE="$PWD/.gocache" go build -trimpath -o _out/shfmt ./cmd/shfmt
+}
+
+install() {
+  command install -Dm755 _out/shfmt "$DESTDIR/usr/bin/shfmt"
+}

@@ -1,0 +1,20 @@
+PACKAGE=loupe
+VERSION=50.0
+DESCRIPTION="loupe for Kryonux"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/l/loupe/loupe_50.0.orig.tar.xz -> loupe_50.0.orig.tar.xz"
+SHA256="7ae4fbae5e19316aa640c56f80dc5a791448a62dd8f0ff06e29a58bad813a994"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja tools/desktop-file-utils libs/libadwaita libs/lcms2 libs/gtk4 libs/libgweather libs/libseccomp"
+RDEPEND="tools/desktop-file-utils libs/libadwaita libs/lcms2 libs/gtk4 libs/libgweather libs/libseccomp system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

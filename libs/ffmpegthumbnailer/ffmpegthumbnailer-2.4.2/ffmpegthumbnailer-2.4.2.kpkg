@@ -1,0 +1,21 @@
+PACKAGE=ffmpegthumbnailer
+VERSION=2.4.2
+DESCRIPTION="ffmpegthumbnailer for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/f/ffmpegthumbnailer/ffmpegthumbnailer_2.4.2+dfsg.orig.tar.gz -> ffmpegthumbnailer_2.4.2+dfsg.orig.tar.gz"
+SHA256="9115197d317638b1b212aa87d167421febaf4c4e793ae4c2f6070a6965f166f2"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/ffmpeg libs/libjpeg-turbo libs/libpng"
+RDEPEND="libs/ffmpeg libs/libjpeg-turbo libs/libpng system/glibc"
+BUILD_FLAGS="-DENABLE_GIO=ON"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

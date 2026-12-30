@@ -1,0 +1,20 @@
+PACKAGE=sratom
+VERSION=0.6.22
+DESCRIPTION="sratom for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/s/sratom/sratom_0.6.22.orig.tar.xz -> sratom_0.6.22.orig.tar.xz"
+SHA256="0209b7d0f22c96abb416722ed735b0933be47931ecff4aa4b26ded7760b4f252"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/serd libs/sord libs/lv2 toolchain/python"
+RDEPEND="libs/serd libs/sord libs/lv2 system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

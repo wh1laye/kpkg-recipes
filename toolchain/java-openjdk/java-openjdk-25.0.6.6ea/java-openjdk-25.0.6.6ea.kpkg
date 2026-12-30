@@ -1,0 +1,25 @@
+PACKAGE=java-openjdk
+VERSION=25.0.6.6ea
+DESCRIPTION="java-openjdk for Kryonux"
+LICENSE="GPL-2.0-only WITH Classpath-exception-2.0"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/o/openjdk-25/openjdk-25_25.0.6~6ea.orig.tar.xz -> openjdk-25_25.0.6~6ea.orig.tar.xz https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25%2B36/OpenJDK25U-jdk_x64_linux_hotspot_25_36.tar.gz -> OpenJDK25U-jdk_x64_linux_hotspot_25_36.tar.gz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 tools/zip tools/unzip system/gawk tools/cpio system/procps libs/libXtst libs/libXi libs/libXt libs/libXaw libs/libXrender admin/cups libs/alsa-lib libs/lcms2 libs/libXinerama libs/krb5 libs/libxslt libs/pcsclite libs/libXrandr libs/elfutils libs/fontconfig libs/freetype libs/harfbuzz libs/libffi system/zlib libs/attr libs/libpng libs/libjpeg-turbo libs/giflib libs/nss system/bash"
+RDEPEND="tools/zip tools/unzip system/gawk tools/cpio system/procps libs/libXtst libs/libXi libs/libXt libs/libXaw libs/libXrender admin/cups libs/alsa-lib libs/lcms2 libs/libXinerama libs/krb5 libs/libxslt libs/pcsclite libs/libXrandr libs/elfutils libs/fontconfig libs/freetype libs/harfbuzz libs/libffi system/zlib libs/attr libs/libpng libs/libjpeg-turbo libs/giflib libs/nss system/bash system/glibc"
+
+configure() {
+  b=$(echo "$PWD"/jdk-25*)
+  cd "$(dirname "$(find "$PWD" -maxdepth 2 -name configure -type f | head -n 1)")"
+  bash configure --prefix=/usr --with-boot-jdk="$b" --with-debug-level=release --disable-warnings-as-errors --with-native-debug-symbols=none --with-zlib=system
+}
+
+build() {
+  cd "$(dirname "$(find "$PWD" -maxdepth 2 -name configure -type f | head -n 1)")"
+  make images
+}
+
+install() {
+  cd "$(dirname "$(find "$PWD" -maxdepth 2 -name configure -type f | head -n 1)")"
+  mkdir -p "$DESTDIR/usr/lib/jvm/openjdk" "$DESTDIR/usr/bin"
+  cp -a build/*/images/jdk/. "$DESTDIR/usr/lib/jvm/openjdk/"
+  for t in java javac jar; do ln -s "../lib/jvm/openjdk/bin/$t" "$DESTDIR/usr/bin/$t"; done
+}

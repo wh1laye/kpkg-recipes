@@ -1,0 +1,21 @@
+PACKAGE=bibata-cursor-theme
+VERSION=2.0.7
+DESCRIPTION="bibata-cursor-theme for Kryonux"
+LICENSE="GPL-3.0-only"
+SRC_URI="https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Classic.tar.xz -> Bibata-Modern-Classic.tar.xz"
+SHA256="7d3495864e5bbef02f5e77de760b2905903b63c71495a78ef6306d19a3b556d8"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  mkdir -p "$DESTDIR/usr/share/icons/Bibata-Modern-Classic"
+  cp -r . "$DESTDIR/usr/share/icons/Bibata-Modern-Classic/"
+}

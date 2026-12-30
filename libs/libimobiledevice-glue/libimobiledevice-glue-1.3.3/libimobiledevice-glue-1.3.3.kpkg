@@ -1,0 +1,22 @@
+PACKAGE=libimobiledevice-glue
+VERSION=1.3.3
+DESCRIPTION="libimobiledevice-glue for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libi/libimobiledevice-glue/libimobiledevice-glue_1.3.3.orig.tar.bz2 -> libimobiledevice-glue_1.3.3.orig.tar.bz2"
+SHA256="920ce01382a32695f49b23292b4979a03f0afd16c58e8755d8b7f41804acc1a9"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libplist"
+RDEPEND="libs/libplist system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

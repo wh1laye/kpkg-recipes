@@ -1,0 +1,22 @@
+PACKAGE=xcb-util-cursor
+VERSION=0.1.6
+DESCRIPTION="xcb-util-cursor for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/x/xcb-util-cursor/xcb-util-cursor_0.1.6.orig.tar.gz -> xcb-util-cursor_0.1.6.orig.tar.gz"
+SHA256="eae38b2dfc5c529a886e507ef576b12d2a20aa1f149608e4853af760f31be60b"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/xcb-util-image libs/xcb-util-renderutil libs/libxcb"
+RDEPEND="libs/xcb-util-image libs/xcb-util-renderutil libs/libxcb system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

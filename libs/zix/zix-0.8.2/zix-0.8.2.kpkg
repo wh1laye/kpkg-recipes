@@ -1,0 +1,20 @@
+PACKAGE=zix
+VERSION=0.8.2
+DESCRIPTION="zix for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/z/zix/zix_0.8.2.orig.tar.xz -> zix_0.8.2.orig.tar.xz"
+SHA256="4c73aab0f8cbbfe56b00c8c6d648316021e699c5ae6cbf254391ef309047e67b"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

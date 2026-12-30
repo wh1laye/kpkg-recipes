@@ -1,0 +1,20 @@
+PACKAGE=lxc
+VERSION=7.0.0
+DESCRIPTION="lxc for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/l/lxc/lxc_7.0.0.orig.tar.gz -> lxc_7.0.0.orig.tar.gz"
+SHA256="ba0c860626efbac6683f351dd718edb062065e919716d787b89e3d547c5d9493"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libcap system/dbus libs/gnutls system/linux-pam libs/libseccomp system/eudev"
+RDEPEND="libs/libcap system/dbus libs/gnutls system/linux-pam libs/libseccomp system/eudev system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

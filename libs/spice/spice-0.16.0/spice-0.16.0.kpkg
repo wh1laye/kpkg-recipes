@@ -1,0 +1,20 @@
+PACKAGE=spice
+VERSION=0.16.0
+DESCRIPTION="spice for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/s/spice/spice_0.16.0.orig.tar.bz2 -> spice_0.16.0.orig.tar.bz2"
+SHA256="0a6ec9528f05371261bbb2d46ff35e7b5c45ff89bb975a99af95a5f20ff4717d"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libcacard libs/glib libs/gst-plugins-base libs/gstreamer libs/libjpeg-turbo libs/lz4 libs/opus libs/pixman libs/spice-protocol system/openssl toolchain/python libs/orc"
+RDEPEND="libs/libcacard libs/glib libs/gst-plugins-base libs/gstreamer libs/libjpeg-turbo libs/lz4 libs/opus libs/pixman libs/spice-protocol system/openssl libs/orc system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

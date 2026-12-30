@@ -1,0 +1,20 @@
+PACKAGE=openjpeg2
+VERSION=2.5.4
+DESCRIPTION="openjpeg2 for Kryonux"
+LICENSE="BSD-2-Clause"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/o/openjpeg2/openjpeg2_2.5.4.orig.tar.xz -> openjpeg2_2.5.4.orig.tar.xz"
+SHA256="6f6cf917e9587bc2df83aee5b51aa22dd56111640b3bad290b93443b6a4682b7"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/lcms2 libs/libpng libs/libtiff system/zlib"
+RDEPEND="libs/lcms2 libs/libpng libs/libtiff system/zlib system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

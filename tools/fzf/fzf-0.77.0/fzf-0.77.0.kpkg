@@ -1,0 +1,20 @@
+PACKAGE=fzf
+VERSION=0.77.0
+DESCRIPTION="fzf for Kryonux"
+HOMEPAGE="https://github.com/junegunn/fzf"
+LICENSE="MIT"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/fzf-0.77.0-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/go toolchain/pkgconf"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  GOFLAGS=-mod=vendor GOPROXY=off GOCACHE="$PWD/.gocache" go build -trimpath -o _out/fzf .
+}
+
+install() {
+  command install -Dm755 _out/fzf "$DESTDIR/usr/bin/fzf"
+}

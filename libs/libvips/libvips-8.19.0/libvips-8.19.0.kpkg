@@ -1,0 +1,20 @@
+PACKAGE=libvips
+VERSION=8.19.0
+DESCRIPTION="libvips for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/v/vips/vips_8.19.0.orig.tar.gz -> vips_8.19.0.orig.tar.gz"
+SHA256="d2709ccbd714869f4a3a2843a80ff2dbf14eef69a0812137ee14bd0ac142fab5"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libjpeg-turbo libs/libtiff libs/librsvg libs/libjxl libs/poppler libs/gobject-introspection system/zlib libs/fftw libs/lcms2 libs/imagemagick libs/freetype libs/pango libs/fontconfig libs/glib libs/libICE libs/highway libs/libheif libs/expat libs/libwebp libs/libarchive libs/openexr"
+RDEPEND="libs/libjpeg-turbo libs/libtiff libs/librsvg libs/libjxl libs/poppler libs/gobject-introspection system/zlib libs/fftw libs/lcms2 libs/imagemagick libs/freetype libs/pango libs/fontconfig libs/glib libs/libICE libs/highway libs/libheif libs/expat libs/libwebp libs/libarchive libs/openexr system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

@@ -1,0 +1,20 @@
+PACKAGE=tree-sitter
+VERSION=0.26.13
+DESCRIPTION="tree-sitter for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/t/tree-sitter/tree-sitter_0.26.13.orig.tar.xz -> tree-sitter_0.26.13.orig.tar.xz"
+SHA256="5b2f321e1eb505b6e2237d4fa3aea0a7063bf35ea799fdd7de6621cc9bdb00f1"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

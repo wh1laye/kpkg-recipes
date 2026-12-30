@@ -1,0 +1,22 @@
+PACKAGE=libXtst
+VERSION=1.2.6
+DESCRIPTION="libXtst for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libx/libxtst/libxtst_1.2.6.orig.tar.gz -> libxtst_1.2.6.orig.tar.gz"
+SHA256="f30f2d4f8370077de9f35220a539bf34c042ca02a55669a4d8f345c661ce7839"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libX11 libs/libXext libs/libXi libs/xorgproto"
+RDEPEND="libs/libX11 libs/libXext libs/libXi libs/xorgproto system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

@@ -1,0 +1,22 @@
+PACKAGE=libbytesize
+VERSION=2.12
+DESCRIPTION="libbytesize for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libb/libbytesize/libbytesize_2.12.orig.tar.gz -> libbytesize_2.12.orig.tar.gz"
+SHA256="e8b39afc6580f5777c9b1c8488e21fcbb60a3effdac7399eef0236185639bc41"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 toolchain/python libs/pcre2 libs/gmp toolchain/gettext libs/glib"
+RDEPEND="libs/pcre2 libs/gmp libs/glib system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

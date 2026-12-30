@@ -1,0 +1,20 @@
+PACKAGE=udiskie
+VERSION=2.8.2
+DESCRIPTION="udiskie for Kryonux"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/u/udiskie/udiskie_2.8.2.orig.tar.gz -> udiskie_2.8.2.orig.tar.gz"
+SHA256="5ad56a003bed7400b4ff84b66646b3116ff6076260f081871c00c20a870bc208"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make libs/docbook-xsl toolchain/python libs/pygobject libs/libxslt"
+RDEPEND="libs/docbook-xsl libs/pygobject libs/libxslt system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  python3 -m pip install --no-deps --no-build-isolation --no-index --root="$DESTDIR" --prefix=/usr .
+}

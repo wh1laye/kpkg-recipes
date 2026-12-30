@@ -1,0 +1,20 @@
+PACKAGE=eza
+VERSION=0.23.5
+DESCRIPTION="eza for Kryonux"
+HOMEPAGE="https://github.com/eza-community/eza"
+LICENSE="EUPL-1.2"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/eza-0.23.5-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/rust toolchain/pkgconf toolchain/cmake"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  cargo build --release --offline -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  command install -Dm755 target/release/eza "$DESTDIR/usr/bin/eza"
+}

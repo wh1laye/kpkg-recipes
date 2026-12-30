@@ -1,0 +1,22 @@
+PACKAGE=xauth
+VERSION=1.1.2
+DESCRIPTION="xauth for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/x/xauth/xauth_1.1.2.orig.tar.gz -> xauth_1.1.2.orig.tar.gz"
+SHA256="84d27a1023d8da524c134f424b312e53cb96e08871f96868aa20316bfcbbc054"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libX11 libs/libXext libs/libXmu"
+RDEPEND="libs/libX11 libs/libXext libs/libXmu system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

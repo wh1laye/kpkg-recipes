@@ -1,0 +1,22 @@
+PACKAGE=libXaw
+VERSION=1.0.16
+DESCRIPTION="libXaw for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libx/libxaw/libxaw_1.0.16.orig.tar.gz -> libxaw_1.0.16.orig.tar.gz"
+SHA256="012f90adf8739f2f023d63a5fee1528949cf2aba92ef7ac1abcfc2ae9cf28798"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libX11 libs/xorgproto libs/libXt libs/libXmu libs/libXpm"
+RDEPEND="libs/libX11 libs/xorgproto libs/libXt libs/libXmu libs/libXpm system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

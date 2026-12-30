@@ -1,0 +1,22 @@
+PACKAGE=sound-theme-freedesktop
+VERSION=0.8
+DESCRIPTION="sound-theme-freedesktop for Kryonux"
+LICENSE="CC-BY-SA-3.0"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/s/sound-theme-freedesktop/sound-theme-freedesktop_0.8.orig.tar.bz2 -> sound-theme-freedesktop_0.8.orig.tar.bz2"
+SHA256="cb518b20eef05ec2e82dda1fa89a292c1760dc023aba91b8aa69bafac85e8a14"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/glib toolchain/intltool"
+RDEPEND="libs/glib system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

@@ -1,0 +1,20 @@
+PACKAGE=libpciaccess
+VERSION=0.19
+DESCRIPTION="libpciaccess for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libp/libpciaccess/libpciaccess_0.19.orig.tar.xz -> libpciaccess_0.19.orig.tar.xz"
+SHA256="3c55aa86c82e54a4e3109786f0463530d53b36b6d1cfd14616454f985dd2aa43"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja system/zlib"
+RDEPEND="system/zlib system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

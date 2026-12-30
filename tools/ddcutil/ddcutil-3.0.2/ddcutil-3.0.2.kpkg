@@ -1,0 +1,22 @@
+PACKAGE=ddcutil
+VERSION=3.0.2
+DESCRIPTION="ddcutil for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/d/ddcutil/ddcutil_3.0.2.orig.tar.gz -> ddcutil_3.0.2.orig.tar.gz"
+SHA256="90901a87fbd22cf5177183a573586e3700d7a570a85ef5bcdb59a34b9c436aae"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/acl system/dbus libs/libdrm libs/glib tools/i2c-tools libs/jansson system/eudev libs/libusb libs/libXrandr"
+RDEPEND="libs/acl system/dbus libs/libdrm libs/glib tools/i2c-tools libs/jansson system/eudev libs/libusb libs/libXrandr system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

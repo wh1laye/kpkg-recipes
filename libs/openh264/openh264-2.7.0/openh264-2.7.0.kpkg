@@ -1,0 +1,20 @@
+PACKAGE=openh264
+VERSION=2.7.0
+DESCRIPTION="openh264 for Kryonux"
+LICENSE="BSD-2-Clause"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/o/openh264/openh264_2.7.0+dfsg.orig.tar.xz -> openh264_2.7.0+dfsg.orig.tar.xz"
+SHA256="ba2b53e5b6d7b7980ee6329d4d7a6badf88f4e7242af2eb146103ba9be5b361e"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/nasm"
+RDEPEND="system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

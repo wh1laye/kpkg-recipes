@@ -1,0 +1,20 @@
+PACKAGE=ttf-nunito
+VERSION=0.0
+DESCRIPTION="ttf-nunito for Kryonux"
+LICENSE="OFL-1.1"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/f/fonts-nunito/fonts-nunito_0.0~git20250226.8c6a9bb.orig.tar.xz -> fonts-nunito_0.0~git20250226.8c6a9bb.orig.tar.xz"
+SHA256="04d8925b4a447e5fd4b78db223410e6897aa14164f1d5f72afae92e6eec1f0c8"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  find . -type f -name "*.[ot]tf" -exec sh -c 'command install -Dm644 "$1" "$DESTDIR/usr/share/fonts/ttf-nunito/${1##*/}"' sh {} \;
+}

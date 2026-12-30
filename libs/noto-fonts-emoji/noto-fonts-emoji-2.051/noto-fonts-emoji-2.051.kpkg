@@ -1,0 +1,20 @@
+PACKAGE=noto-fonts-emoji
+VERSION=2.051
+DESCRIPTION="noto-fonts-emoji for Kryonux"
+LICENSE="OFL-1.1"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/f/fonts-noto-color-emoji/fonts-noto-color-emoji_2.051.orig.tar.xz -> fonts-noto-color-emoji_2.051.orig.tar.xz"
+SHA256="ca084e447d6154ad807a3765c51cfb02a8e9ad870505fe9a5cb396116f2d39ed"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make libs/imagemagick libs/cairo libs/libpng"
+RDEPEND="libs/imagemagick libs/cairo libs/libpng system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  find . -type f -name "*.[ot]tf" -exec sh -c 'command install -Dm644 "$1" "$DESTDIR/usr/share/fonts/noto-fonts-emoji/${1##*/}"' sh {} \;
+}

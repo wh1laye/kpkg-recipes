@@ -60,3 +60,45 @@ for f in "$repo"/libs/shared-mime-info/*/*.kpkg; do
   sum=$(sha256sum < "$work/$asset" | cut -d' ' -f1)
   sed -i "s/^SHA256=.*/SHA256=\"$sum\"/" "$f"
 done
+vend() {
+  local id=$1 kind=$2 gh_repo=$3 tag=$4 name f ver asset dir
+  name=${id##*/}
+  for f in "$repo/$id"/*/*.kpkg; do
+    ver=$(sed -n 's/^VERSION=//p' "$f")
+    asset=$name-$ver-vendored.tar.gz
+    dir=$work/$name-$ver
+    if gh release view vendor --json assets -q '.assets[].name' 2>/dev/null | grep -qx "$asset"; then
+      gh release download vendor -p "$asset" -O "$work/$asset" --clobber
+    else
+      if [ "$kind" = git ]; then
+        git clone -q --depth 1 --recurse-submodules --shallow-submodules --branch "$tag" "https://github.com/$gh_repo" "$dir"
+      else
+        git clone -q --depth 1 --branch "$tag" "https://github.com/$gh_repo" "$dir"
+      fi
+      case $kind in
+        cargo) (cd "$dir" && mkdir -p .cargo && cargo vendor vendor > .cargo/config.toml) ;;
+        go) (cd "$dir" && GOTOOLCHAIN=auto go mod vendor) ;;
+        git) (cd "$dir" && { command -v meson >/dev/null || pip install --break-system-packages -q meson; } && meson subprojects download) ;;
+      esac
+      find "$dir" -name .git -prune -exec rm -rf {} +
+      tar -C "$work" --sort=name --owner=0 --group=0 --mtime=@0 -cf - "$name-$ver" | gzip -n > "$work/$asset"
+      gh release view vendor >/dev/null 2>&1 || gh release create vendor --title vendor --notes "Vendored source archives"
+      gh release upload vendor "$work/$asset"
+      rm -rf "$dir"
+    fi
+    sum=$(sha256sum < "$work/$asset" | cut -d' ' -f1)
+    if grep -q '^SHA256=' "$f"; then
+      sed -i "s/^SHA256=.*/SHA256=\"$sum\"/" "$f"
+    else
+      sed -i "/^SRC_URI=/a SHA256=\"$sum\"" "$f"
+    fi
+    rm -f "$work/$asset"
+  done
+}
+while read -r id kind gh_repo tag; do
+  set +e
+  (set -e; vend "$id" "$kind" "$gh_repo" "$tag")
+  rc=$?
+  set -e
+  [ "$rc" = 0 ] || echo "::warning::could not vendor $id"
+done < "$repo/tools/vendor.list"

@@ -1,0 +1,20 @@
+PACKAGE=yt-dlp
+VERSION=2026.12.12
+DESCRIPTION="yt-dlp for Kryonux"
+LICENSE="Unlicense"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/y/yt-dlp/yt-dlp_2026.12.12.orig.tar.gz -> yt-dlp_2026.12.12.orig.tar.gz"
+SHA256="ad1250a7c73522251db3396cb92f243120e0f66fbee983b8e445147ce1cb9909"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make tools/zip"
+RDEPEND="tools/zip system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  python3 -m pip install --no-deps --no-build-isolation --no-index --root="$DESTDIR" --prefix=/usr .
+}

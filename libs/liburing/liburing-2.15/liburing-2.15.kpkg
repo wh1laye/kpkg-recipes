@@ -1,0 +1,22 @@
+PACKAGE=liburing
+VERSION=2.15
+DESCRIPTION="liburing for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libu/liburing/liburing_2.15.orig.tar.gz -> liburing_2.15.orig.tar.gz"
+SHA256="efd299ff27cde40a45efc7dbb97ebe40a0c461921cb462f1d62611642bb4ee86"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4"
+RDEPEND="system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

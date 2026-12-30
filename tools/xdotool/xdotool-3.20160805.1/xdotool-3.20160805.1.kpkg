@@ -1,0 +1,20 @@
+PACKAGE=xdotool
+VERSION=3.20160805.1
+DESCRIPTION="xdotool for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/x/xdotool/xdotool_3.20160805.1.orig.tar.gz -> xdotool_3.20160805.1.orig.tar.gz"
+SHA256="1723c48b9b437a9637a2ddf3011c19df96dd0f9eba44478e40a5f5419f6d5a56"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make libs/libX11 libs/libXinerama libs/libxkbcommon libs/libXtst toolchain/perl"
+RDEPEND="libs/libX11 libs/libXinerama libs/libxkbcommon libs/libXtst system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" PREFIX=/usr prefix=/usr
+}
+
+install() {
+  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+}

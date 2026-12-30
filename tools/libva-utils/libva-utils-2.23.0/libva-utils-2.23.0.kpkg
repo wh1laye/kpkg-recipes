@@ -1,0 +1,20 @@
+PACKAGE=libva-utils
+VERSION=2.23.0
+DESCRIPTION="libva-utils for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/libv/libva-utils/libva-utils_2.23.0.orig.tar.xz -> libva-utils_2.23.0.orig.tar.xz"
+SHA256="68a837d1ed446b4302943bcc2e8c5cca58058aefabe668b467536da48dce9fc2"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libdrm libs/libva libs/wayland libs/libX11"
+RDEPEND="libs/libdrm libs/libva libs/wayland libs/libX11 system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

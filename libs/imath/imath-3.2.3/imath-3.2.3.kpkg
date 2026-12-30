@@ -1,0 +1,20 @@
+PACKAGE=imath
+VERSION=3.2.3
+DESCRIPTION="imath for Kryonux"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/i/imath/imath_3.2.3.orig.tar.gz -> imath_3.2.3.orig.tar.gz"
+SHA256="e10c12b3f21f45bf08e09d4215d9c7691368d747beebd840de0b6fefed2df9f8"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/boost toolchain/python"
+RDEPEND="libs/boost system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

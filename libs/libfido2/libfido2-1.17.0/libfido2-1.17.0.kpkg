@@ -1,0 +1,20 @@
+PACKAGE=libfido2
+VERSION=1.17.0
+DESCRIPTION="libfido2 for Kryonux"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libf/libfido2/libfido2_1.17.0.orig.tar.gz -> libfido2_1.17.0.orig.tar.gz"
+SHA256="c1012c8871d71b65872fd5ff1a9d6b0838a55683a03e85ba97479ce57129c736"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/libcbor system/openssl system/eudev system/zlib"
+RDEPEND="libs/libcbor system/openssl system/eudev system/zlib system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

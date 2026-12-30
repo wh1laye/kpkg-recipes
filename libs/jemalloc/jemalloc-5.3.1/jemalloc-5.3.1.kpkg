@@ -1,0 +1,22 @@
+PACKAGE=jemalloc
+VERSION=5.3.1
+DESCRIPTION="jemalloc for Kryonux"
+LICENSE="BSD-2-Clause"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/j/jemalloc/jemalloc_5.3.1.orig.tar.gz -> jemalloc_5.3.1.orig.tar.gz"
+SHA256="aac0e7afdbfb8abcbe7cab63597b63abacf22e8b701116a10a45b5ff50ac0c29"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4"
+RDEPEND="system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

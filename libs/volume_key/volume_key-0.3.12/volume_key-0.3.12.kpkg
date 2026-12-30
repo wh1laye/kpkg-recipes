@@ -1,0 +1,22 @@
+PACKAGE=volume_key
+VERSION=0.3.12
+DESCRIPTION="volume_key for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/v/volume-key/volume-key_0.3.12.orig.tar.xz -> volume-key_0.3.12.orig.tar.xz"
+SHA256="6ca3748fc1dad22c450bbf6601d4e706cb11c5e662d11bb4aeb473a9cd77309b"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/glib fs/cryptsetup libs/nss system/util-linux toolchain/python"
+RDEPEND="libs/glib fs/cryptsetup libs/nss system/util-linux system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

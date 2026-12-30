@@ -1,0 +1,25 @@
+PACKAGE=xprop
+VERSION=7.7+7build1
+DESCRIPTION="xprop for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/x/x11-utils/x11-utils_7.7+7build1.tar.xz -> x11-utils_7.7+7build1.tar.xz"
+SHA256="93b3d3de9e9095cc31d40a4828faaf391acc21afe94d63003a88abd845cdf41e"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make libs/libX11 libs/libXaw libs/libXext libs/libXft libs/libXi libs/libxkbfile libs/libXmu libs/libXrender libs/libXt libs/libXtst libs/libXxf86dga libs/libXv libs/libXxf86vm libs/libXcomposite libs/mesa libs/libXinerama libs/libxcb libs/libXrandr toolchain/gettext libs/xorgproto"
+RDEPEND="libs/libX11 libs/libXaw libs/libXext libs/libXft libs/libXi libs/libxkbfile libs/libXmu libs/libXrender libs/libXt libs/libXtst libs/libXxf86dga libs/libXv libs/libXxf86vm libs/libXcomposite libs/mesa libs/libXinerama libs/libxcb libs/libXrandr libs/xorgproto system/glibc"
+
+configure() {
+  cd xprop
+  :
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc ${BUILD_FLAGS}
+}
+
+build() {
+  cd xprop
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  cd xprop
+  make DESTDIR="$DESTDIR" install
+}

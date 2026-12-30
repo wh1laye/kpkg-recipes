@@ -1,0 +1,20 @@
+PACKAGE=svt-av1
+VERSION=4.3.0
+DESCRIPTION="svt-av1 for Kryonux"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/s/svt-av1/svt-av1_4.3.0+dfsg.orig.tar.xz -> svt-av1_4.3.0+dfsg.orig.tar.xz"
+SHA256="6169e88df356c6c0ffaa913787a90fda49dff607f17048ea9d83a4094590efa8"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/nasm"
+RDEPEND="system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

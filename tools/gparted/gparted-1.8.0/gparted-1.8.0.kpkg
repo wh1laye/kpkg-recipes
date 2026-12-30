@@ -1,0 +1,22 @@
+PACKAGE=gparted
+VERSION=1.8.0
+DESCRIPTION="gparted for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/gparted/gparted_1.8.0.orig.tar.gz -> gparted_1.8.0.orig.tar.gz"
+SHA256="f584ed4be7fd09c2cf6a784778a8540970d985f0ac8e5a7bd0628528a3ab5609"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 toolchain/intltool libs/gtkmm3 tools/parted system/util-linux system/polkit"
+RDEPEND="libs/gtkmm3 tools/parted system/util-linux system/polkit system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

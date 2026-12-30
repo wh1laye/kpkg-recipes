@@ -1,0 +1,22 @@
+PACKAGE=inotify-tools
+VERSION=4.25.9.0
+DESCRIPTION="inotify-tools for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/i/inotify-tools/inotify-tools_4.25.9.0.orig.tar.gz -> inotify-tools_4.25.9.0.orig.tar.gz"
+SHA256="d33a4fd24c72c2d08893f129d724adf725b93dae96c359e4f4e9f32573cc853b"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4"
+RDEPEND="system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

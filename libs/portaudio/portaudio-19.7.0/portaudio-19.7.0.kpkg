@@ -1,0 +1,23 @@
+PACKAGE=portaudio
+VERSION=19.7.0
+DESCRIPTION="portaudio for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/p/portaudio19/portaudio19_19.7.0+git20260206.e1b70d33.orig.tar.xz -> portaudio19_19.7.0+git20260206.e1b70d33.orig.tar.xz"
+SHA256="aa80d40e834f40c1c35607fa9452c7258a013d17b13c9eff1bd9652d21f9d0e5"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/alsa-lib libs/pulseaudio"
+RDEPEND="libs/alsa-lib libs/pulseaudio system/glibc"
+BUILD_FLAGS="-DPA_BUILD_SHARED=ON"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

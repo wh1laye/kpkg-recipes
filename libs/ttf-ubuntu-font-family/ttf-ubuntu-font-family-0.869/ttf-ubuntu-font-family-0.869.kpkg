@@ -1,0 +1,20 @@
+PACKAGE=ttf-ubuntu-font-family
+VERSION=0.869
+DESCRIPTION="ttf-ubuntu-font-family for Kryonux"
+LICENSE="Ubuntu-font-1.0"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/f/fonts-ubuntu/fonts-ubuntu_0.869+git20240321.orig.tar.gz -> fonts-ubuntu_0.869+git20240321.orig.tar.gz"
+SHA256="a3583a3d112b3a19957189474507ec13431187a582f484d600a46a34150233e8"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  find . -type f -name "*.[ot]tf" -exec sh -c 'command install -Dm644 "$1" "$DESTDIR/usr/share/fonts/ttf-ubuntu-font-family/${1##*/}"' sh {} \;
+}

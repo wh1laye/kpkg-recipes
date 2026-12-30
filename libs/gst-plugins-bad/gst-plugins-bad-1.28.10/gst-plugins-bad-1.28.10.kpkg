@@ -1,0 +1,20 @@
+PACKAGE=gst-plugins-bad
+VERSION=1.28.10
+DESCRIPTION="gst-plugins-bad for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-bad1.0/gst-plugins-bad1.0_1.28.10.orig.tar.xz -> gst-plugins-bad1.0_1.28.10.orig.tar.xz"
+SHA256="d1f977b31a955f2e4056bf76e4140aedb6514dd4ac6cf827677053b6778b37ae"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/shaderc libs/gobject-introspection libs/gst-plugins-base libs/gstreamer libs/aom libs/alsa-lib libs/libass network/bluez libs/libbs2b system/bzip2 libs/cairo network/curl libs/libde265 libs/libdrm libs/libdvdnav libs/exempi libs/libexif libs/libfreeaptx libs/glib libs/gnutls libs/gtk3 libs/libgudev libs/json-glib libs/liblc3 libs/lcms2 libs/libldac libs/lilv libs/libmodplug libs/libnice libs/openal libs/openexr libs/openh264 libs/openjpeg2 libs/libopenmpt libs/opus libs/orc libs/pango libs/libpng libs/qrencode libs/librsvg libs/sbc libs/libsndfile libs/soundtouch libs/libsrtp2 libs/libssh2 system/openssl libs/svt-av1 libs/libusb libs/libvpl libs/libva libs/vulkan-loader libs/wayland libs/libwebp libs/webrtc-audio-processing libs/libX11 libs/x265 libs/libxkbcommon libs/libxml2 libs/xvidcore libs/zbar libs/nettle libs/wayland-protocols"
+RDEPEND="libs/shaderc libs/gobject-introspection libs/gst-plugins-base libs/gstreamer libs/aom libs/alsa-lib libs/libass network/bluez libs/libbs2b system/bzip2 libs/cairo network/curl libs/libde265 libs/libdrm libs/libdvdnav libs/exempi libs/libexif libs/libfreeaptx libs/glib libs/gnutls libs/gtk3 libs/libgudev libs/json-glib libs/liblc3 libs/lcms2 libs/libldac libs/lilv libs/libmodplug libs/libnice libs/openal libs/openexr libs/openh264 libs/openjpeg2 libs/libopenmpt libs/opus libs/orc libs/pango libs/libpng libs/qrencode libs/librsvg libs/sbc libs/libsndfile libs/soundtouch libs/libsrtp2 libs/libssh2 system/openssl libs/svt-av1 libs/libusb libs/libvpl libs/libva libs/vulkan-loader libs/wayland libs/libwebp libs/webrtc-audio-processing libs/libX11 libs/x265 libs/libxkbcommon libs/libxml2 libs/xvidcore libs/zbar libs/nettle libs/wayland-protocols system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

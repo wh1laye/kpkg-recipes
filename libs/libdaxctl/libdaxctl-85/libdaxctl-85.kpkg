@@ -1,0 +1,20 @@
+PACKAGE=libdaxctl
+VERSION=85
+DESCRIPTION="libdaxctl for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/n/ndctl/ndctl_85.orig.tar.gz -> ndctl_85.orig.tar.gz"
+SHA256="2829307c96aef0dada91addadc6c47f3f128fc6f333edb76fcad84aba8e351ef"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja system/kmod system/eudev system/util-linux libs/json-c libs/keyutils libs/iniparser libs/libtraceevent libs/libtracefs toolchain/cmake tools/jq"
+RDEPEND="system/kmod system/eudev system/util-linux libs/json-c libs/keyutils libs/iniparser libs/libtraceevent libs/libtracefs tools/jq system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

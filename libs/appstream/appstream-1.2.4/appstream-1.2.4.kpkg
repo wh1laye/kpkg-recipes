@@ -1,0 +1,20 @@
+PACKAGE=appstream
+VERSION=1.2.4
+DESCRIPTION="appstream for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/a/appstream/appstream_1.2.4.orig.tar.xz -> appstream_1.2.4.orig.tar.xz"
+SHA256="2c47e781e9c51962bb4b37e5f016aa975f39be016d880878c5778215a737e551"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/docbook-xsl toolchain/gettext libs/gobject-introspection toolchain/gperf libs/cairo network/curl libs/fontconfig libs/libfyaml libs/glib libs/pango libs/snowball libs/libvips libs/wayland libs/libxml2 libs/libxmlb libs/qtbase toolchain/vala libs/libxslt"
+RDEPEND="libs/docbook-xsl libs/gobject-introspection libs/cairo network/curl libs/fontconfig libs/libfyaml libs/glib libs/pango libs/snowball libs/libvips libs/wayland libs/libxml2 libs/libxmlb libs/qtbase libs/libxslt system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

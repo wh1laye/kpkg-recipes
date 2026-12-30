@@ -1,0 +1,20 @@
+PACKAGE=liblc3
+VERSION=1.1.3
+DESCRIPTION="liblc3 for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libl/liblc3/liblc3_1.1.3+dfsg.orig.tar.xz -> liblc3_1.1.3+dfsg.orig.tar.xz"
+SHA256="3b8b36c405bf08e5756bf416b01547dab92e6f57ebf51d7580e18a1cadba6c96"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

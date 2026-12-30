@@ -1,0 +1,22 @@
+PACKAGE=which
+VERSION=2.21
+DESCRIPTION="which for Kryonux"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/g/gnu-which/gnu-which_2.21+dfsg.orig.tar.gz -> gnu-which_2.21+dfsg.orig.tar.gz"
+SHA256="0d3cfbda99a560b024006d785c9c4cc5605736948ce63b446776a278d58cbdab"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4"
+RDEPEND="system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

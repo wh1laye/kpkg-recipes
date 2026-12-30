@@ -1,0 +1,26 @@
+PACKAGE=go
+VERSION=1.26.10
+DESCRIPTION="go for Kryonux"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/g/golang-1.26/golang-1.26_1.26.10.orig.tar.xz -> golang-1.26_1.26.10.orig.tar.xz https://go.dev/dl/go1.24.6.linux-amd64.tar.gz -> go1.24.6.linux-amd64.tar.gz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  d=$(dirname "$(find "$PWD" -maxdepth 3 -name make.bash -path "*/src/*" | grep -v "^$PWD/go/src" | head -n 1)")
+  cd "$d"
+  GOROOT_BOOTSTRAP="$(dirname "$d")" true
+  GOROOT_BOOTSTRAP="${d%/*/src}/go" GOROOT_FINAL=/usr/lib/go ./make.bash
+}
+
+install() {
+  g=$(dirname "$(dirname "$(find "$PWD" -maxdepth 3 -name make.bash -path "*/src/*" | grep -v "^$PWD/go/src" | head -n 1)")")
+  mkdir -p "$DESTDIR/usr/lib/go" "$DESTDIR/usr/bin"
+  cp -a "$g/bin" "$g/pkg" "$g/src" "$g/lib" "$g/misc" "$g/go.env" "$g/VERSION" "$DESTDIR/usr/lib/go/"
+  ln -s ../lib/go/bin/go "$DESTDIR/usr/bin/go"
+  ln -s ../lib/go/bin/gofmt "$DESTDIR/usr/bin/gofmt"
+}

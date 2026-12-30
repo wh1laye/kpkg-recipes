@@ -1,0 +1,20 @@
+PACKAGE=libheif
+VERSION=1.23.7
+DESCRIPTION="libheif for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libh/libheif/libheif_1.23.7.orig.tar.gz -> libheif_1.23.7.orig.tar.gz"
+SHA256="f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/aom libs/ffmpeg libs/dav1d libs/brotli libs/libde265 libs/gdk-pixbuf libs/libjpeg-turbo libs/openjpeg2 libs/libpng libs/sdl2 libs/libwebp libs/svt-av1 libs/libtiff libs/x265 libs/libyuv"
+RDEPEND="libs/aom libs/ffmpeg libs/dav1d libs/brotli libs/libde265 libs/gdk-pixbuf libs/libjpeg-turbo libs/openjpeg2 libs/libpng libs/sdl2 libs/libwebp libs/svt-av1 libs/libtiff libs/x265 libs/libyuv system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

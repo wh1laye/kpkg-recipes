@@ -1,0 +1,20 @@
+PACKAGE=hblock
+VERSION=3.5.2
+DESCRIPTION="hblock for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://github.com/hectorm/hblock/archive/refs/tags/v3.5.2.tar.gz -> hblock-3.5.2.tar.gz"
+SHA256="dc59353e24edaf46ea0a9c746c8a6bbd4a468c354d6f64d4fafb70a32f990259"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" PREFIX=/usr prefix=/usr
+}
+
+install() {
+  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+}

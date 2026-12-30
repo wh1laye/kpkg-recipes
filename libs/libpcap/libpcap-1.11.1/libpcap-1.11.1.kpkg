@@ -1,0 +1,22 @@
+PACKAGE=libpcap
+VERSION=1.11.1
+DESCRIPTION="libpcap for Kryonux"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libp/libpcap/libpcap_1.11.1.orig.tar.xz -> libpcap_1.11.1.orig.tar.xz"
+SHA256="ac3b1ee6c6b3a52f77d530b4b54d08f8adcb9929c2c47ac5bfd3db70e73df6da"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 toolchain/bison toolchain/flex network/bluez system/dbus libs/rdma-core"
+RDEPEND="network/bluez system/dbus libs/rdma-core system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

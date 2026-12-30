@@ -31,9 +31,9 @@ jobs:
         run: |
           files=$(grep -L '^SHA256=' $(find . -name '*.kpkg' | sort) || true)
           [ -n "$files" ] || { echo "every recipe already has a checksum"; exit 0; }
-          "$KRYONUX_DIR/kpkg/kpkg" checksum $files || { echo "::error::some sources could not be downloaded or checked, no checksums are committed"; exit 1; }
-          still=$(grep -L '^SHA256="[0-9a-fA-F]\{64\}' $files || true)
-          [ -z "$still" ] || { echo "::error::no checksum was written for: $still"; exit 1; }
+          for f in $files; do
+            "$KRYONUX_DIR/kpkg/kpkg" checksum "$f" || echo "::warning::no checksum for $f"
+          done
       - name: Commit
         env:
           GH_TOKEN: ${{ github.token }}

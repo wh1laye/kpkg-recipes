@@ -1,0 +1,20 @@
+PACKAGE=adwaita-fonts
+VERSION=51.0
+DESCRIPTION="adwaita-fonts for Kryonux"
+LICENSE="OFL-1.1"
+SRC_URI="https://github.com/GNOME/adwaita-fonts/archive/refs/tags/51.0.tar.gz -> adwaita-fonts-51.0.tar.gz"
+SHA256="d9d23a83ed9a6b3a28aad520c681effaf22522fbe4a8768482b8bf6dd664bd19"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

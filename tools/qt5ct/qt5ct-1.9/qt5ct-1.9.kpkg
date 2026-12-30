@@ -1,0 +1,20 @@
+PACKAGE=qt5ct
+VERSION=1.9
+DESCRIPTION="qt5ct for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/q/qt5ct/qt5ct_1.9.orig.tar.bz2 -> qt5ct_1.9.orig.tar.bz2"
+SHA256="dc10e6939d423b925981ce67febb1a015b6f61c022a9cc7e6c8b5efea4588bff"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/mesa libs/fontconfig libs/freetype libs/glib libs/mtdev libs/libXrender libs/qt5-base"
+RDEPEND="libs/mesa libs/fontconfig libs/freetype libs/glib libs/mtdev libs/libXrender libs/qt5-base system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

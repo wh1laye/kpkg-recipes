@@ -1,0 +1,20 @@
+PACKAGE=libva
+VERSION=2.24.1
+DESCRIPTION="libva for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libv/libva/libva_2.24.1.orig.tar.gz -> libva_2.24.1.orig.tar.gz"
+SHA256="ed24e260a46bb669660b7b5ee993fe17dd436f7874f17de5620305dd69ced8b1"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libdrm libs/mesa libs/wayland libs/libX11 libs/libxcb libs/libXext libs/libXfixes toolchain/perl"
+RDEPEND="libs/libdrm libs/mesa libs/wayland libs/libX11 libs/libxcb libs/libXext libs/libXfixes system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

@@ -1,0 +1,21 @@
+PACKAGE=amd-ucode
+VERSION=3.20251202.1ubuntu2
+DESCRIPTION="amd-ucode for Kryonux"
+LICENSE="LicenseRef-AMD-ucode"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/a/amd64-microcode/amd64-microcode_3.20251202.1ubuntu2.tar.xz -> amd64-microcode_3.20251202.1ubuntu2.tar.xz"
+SHA256="bc9d78d47d93bc8b93bf1d8a6082726894f374320c84e21a3989cbc851ac5f9a"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  mkdir -p "$DESTDIR/usr/lib/firmware/amd-ucode"
+  find . -name "microcode_amd*.bin*" -exec cp {} "$DESTDIR/usr/lib/firmware/amd-ucode/" \;
+}

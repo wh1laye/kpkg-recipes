@@ -1,0 +1,22 @@
+PACKAGE=imagemagick
+VERSION=7.1.2.38
+DESCRIPTION="imagemagick for Kryonux"
+LICENSE="ImageMagick"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/i/imagemagick/imagemagick_7.1.2.38+dfsg1.orig.tar.xz -> imagemagick_7.1.2.38+dfsg1.orig.tar.xz"
+SHA256="880181525e3f374c1a49920d40bf0fd991c5ad885cfbcb3713233ba79af41c35"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/fftw libs/lcms2 libs/freetype libs/fontconfig libs/gsfonts system/zlib system/xz-utils system/bzip2 libs/libX11 libs/libXext libs/libXt libs/ghostscript libs/libexif libs/libjpeg-turbo libs/openjpeg2 libs/openexr toolchain/perl libs/libpng libs/libtiff libs/libwmf libs/libheif libs/libwebp libs/pango libs/librsvg libs/libxml2 libs/libraw"
+RDEPEND="libs/fftw libs/lcms2 libs/freetype libs/fontconfig libs/gsfonts system/zlib system/xz-utils system/bzip2 libs/libX11 libs/libXext libs/libXt libs/ghostscript libs/libexif libs/libjpeg-turbo libs/openjpeg2 libs/openexr libs/libpng libs/libtiff libs/libwmf libs/libheif libs/libwebp libs/pango libs/librsvg libs/libxml2 libs/libraw system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

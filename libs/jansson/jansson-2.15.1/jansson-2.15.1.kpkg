@@ -1,0 +1,22 @@
+PACKAGE=jansson
+VERSION=2.15.1
+DESCRIPTION="jansson for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/j/jansson/jansson_2.15.1.orig.tar.gz -> jansson_2.15.1.orig.tar.gz"
+SHA256="12ee844d80157043c099e6ec41e2f5f40516b2043ab8d2b3eca6594920714f49"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4"
+RDEPEND="system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

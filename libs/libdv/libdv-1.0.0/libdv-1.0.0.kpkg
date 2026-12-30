@@ -1,0 +1,22 @@
+PACKAGE=libdv
+VERSION=1.0.0
+DESCRIPTION="libdv for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libd/libdv/libdv_1.0.0.orig.tar.gz -> libdv_1.0.0.orig.tar.gz"
+SHA256="a305734033a9c25541a59e8dd1c254409953269ea7c710c39e540bd8853389ba"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 system/file libs/glib libs/popt libs/libX11 libs/libXext libs/libXt libs/libXv libs/xorgproto"
+RDEPEND="system/file libs/glib libs/popt libs/libX11 libs/libXext libs/libXt libs/libXv libs/xorgproto system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

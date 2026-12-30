@@ -1,0 +1,20 @@
+PACKAGE=libbpf
+VERSION=1.8.0
+DESCRIPTION="libbpf for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libb/libbpf/libbpf_1.8.0.orig.tar.gz -> libbpf_1.8.0.orig.tar.gz"
+SHA256="b7a1e685f90f6a63ead0dd85d053694b222975da8d09c1a966041cff6f0055ff"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make libs/elfutils system/zlib"
+RDEPEND="libs/elfutils system/zlib system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -C src -j4
+}
+
+install() {
+  make -C src DESTDIR="$DESTDIR" PREFIX=/usr LIBDIR=/usr/lib install
+}

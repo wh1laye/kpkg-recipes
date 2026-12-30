@@ -1,0 +1,22 @@
+PACKAGE=ca-certificates
+VERSION=20261130ubuntu1
+DESCRIPTION="ca-certificates for Kryonux"
+LICENSE="MPL-2.0"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20261130ubuntu1.tar.xz -> ca-certificates_20261130ubuntu1.tar.xz"
+SHA256="f849481d40175768f7bd0afc49c8e2af9850987d3617f255d06811e2abcfa7b1"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -C mozilla
+}
+
+install() {
+  mkdir -p "$DESTDIR/usr/share/ca-certificates/mozilla" "$DESTDIR/etc/ssl/certs"
+  cp mozilla/*.crt "$DESTDIR/usr/share/ca-certificates/mozilla/"
+  cat mozilla/*.crt > "$DESTDIR/etc/ssl/certs/ca-certificates.crt"
+}

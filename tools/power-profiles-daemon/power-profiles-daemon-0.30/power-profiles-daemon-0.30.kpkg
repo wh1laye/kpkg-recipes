@@ -1,0 +1,20 @@
+PACKAGE=power-profiles-daemon
+VERSION=0.30
+DESCRIPTION="power-profiles-daemon for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/p/power-profiles-daemon/power-profiles-daemon_0.30.orig.tar.bz2 -> power-profiles-daemon_0.30.orig.tar.bz2"
+SHA256="528ee5b8ca0a27d8d66128ebf850e23be9571dc130cf2a82dd2463dac7d3a92f"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/libgudev system/polkit system/upower system/eudev libs/libxml2 toolchain/python libs/pygobject"
+RDEPEND="libs/glib libs/libgudev system/polkit system/upower system/eudev libs/libxml2 libs/pygobject system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

@@ -1,0 +1,20 @@
+PACKAGE=ttf-comfortaa
+VERSION=3.001
+DESCRIPTION="ttf-comfortaa for Kryonux"
+LICENSE="OFL-1.1"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/f/fonts-comfortaa/fonts-comfortaa_3.001+ds.orig.tar.xz -> fonts-comfortaa_3.001+ds.orig.tar.xz"
+SHA256="cdfb1b6d157c864c84b5f95cf6af2eaee0dd573dc61ae5eb7181ce3e8110e08f"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  find . -type f -name "*.[ot]tf" -exec sh -c 'command install -Dm644 "$1" "$DESTDIR/usr/share/fonts/ttf-comfortaa/${1##*/}"' sh {} \;
+}

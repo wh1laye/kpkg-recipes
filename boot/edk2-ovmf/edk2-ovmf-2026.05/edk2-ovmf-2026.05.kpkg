@@ -1,0 +1,24 @@
+PACKAGE=edk2-ovmf
+VERSION=2026.05
+DESCRIPTION="edk2-ovmf for Kryonux"
+LICENSE="BSD-2-Clause-Patent"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/e/edk2/edk2_2026.05.orig.tar.xz -> edk2_2026.05.orig.tar.xz"
+SHA256="b2495b2473d620240b2c8ece10f2c8b75771a8f9cab58573b74de8d4d01c6851"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/nasm toolchain/python tools/rsync system/util-linux"
+RDEPEND="tools/rsync system/util-linux system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -C BaseTools -j"${JOBS:-$(nproc)}"
+  export WORKSPACE="$PWD" PYTHON_COMMAND=python3
+  . ./edksetup.sh
+  build -a X64 -t GCC -b RELEASE -p OvmfPkg/OvmfPkgX64.dsc
+}
+
+install() {
+  command install -Dm644 Build/OvmfX64/RELEASE_GCC/FV/OVMF_CODE.fd "$DESTDIR/usr/share/edk2/x64/OVMF_CODE.fd"
+  command install -Dm644 Build/OvmfX64/RELEASE_GCC/FV/OVMF_VARS.fd "$DESTDIR/usr/share/edk2/x64/OVMF_VARS.fd"
+}

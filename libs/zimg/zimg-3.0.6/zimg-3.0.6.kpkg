@@ -1,0 +1,22 @@
+PACKAGE=zimg
+VERSION=3.0.6
+DESCRIPTION="zimg for Kryonux"
+LICENSE="WTFPL"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/z/zimg/zimg_3.0.6+ds1.orig.tar.xz -> zimg_3.0.6+ds1.orig.tar.xz"
+SHA256="d8f8c4903c72f2b87a3a9e4a1a14070a047afb6d82c60ffc20ad215f859cd5a0"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4"
+RDEPEND="system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

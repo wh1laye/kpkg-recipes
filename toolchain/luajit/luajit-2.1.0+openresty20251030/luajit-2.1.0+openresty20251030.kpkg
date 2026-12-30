@@ -1,0 +1,20 @@
+PACKAGE=luajit
+VERSION=2.1.0+openresty20251030
+DESCRIPTION="luajit for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/l/luajit/luajit_2.1.0+openresty20251030.orig.tar.xz -> luajit_2.1.0+openresty20251030.orig.tar.xz"
+SHA256="04106b57bb3b089ce21ae606163c6fbd260f245580cfeb45484201fd86835190"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" PREFIX=/usr prefix=/usr
+}
+
+install() {
+  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+}

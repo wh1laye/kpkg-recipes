@@ -1,0 +1,20 @@
+PACKAGE=ripgrep
+VERSION=16.0.0
+DESCRIPTION="ripgrep for Kryonux"
+HOMEPAGE="https://github.com/BurntSushi/ripgrep"
+LICENSE="MIT OR Unlicense"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/ripgrep-16.0.0-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/rust toolchain/pkgconf toolchain/cmake"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  cargo build --release --offline -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  command install -Dm755 target/release/rg "$DESTDIR/usr/bin/rg"
+}

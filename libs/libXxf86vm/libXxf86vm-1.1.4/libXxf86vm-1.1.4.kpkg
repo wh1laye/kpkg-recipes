@@ -1,0 +1,22 @@
+PACKAGE=libXxf86vm
+VERSION=1.1.4
+DESCRIPTION="libXxf86vm for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libx/libxxf86vm/libxxf86vm_1.1.4.orig.tar.gz -> libxxf86vm_1.1.4.orig.tar.gz"
+SHA256="5108553c378a25688dcb57dca383664c36e293d60b1505815f67980ba9318a99"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libX11 libs/xorgproto libs/libXext"
+RDEPEND="libs/libX11 libs/xorgproto libs/libXext system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

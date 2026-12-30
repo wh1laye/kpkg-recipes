@@ -1,0 +1,23 @@
+PACKAGE=nss
+VERSION=3.134
+DESCRIPTION="nss for Kryonux"
+LICENSE="MPL-2.0"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/n/nss/nss_3.134.orig.tar.gz -> nss_3.134.orig.tar.gz"
+SHA256="bb3b300b457f44da9a9486917c3b33bbc5935ae3cdf60aa759a6880889439c50"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make libs/nspr system/zlib libs/sqlite"
+RDEPEND="libs/nspr system/zlib libs/sqlite system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -C nss -j1 BUILD_OPT=1 USE_64=1 NSPR_INCLUDE_DIR=/usr/include/nspr USE_SYSTEM_ZLIB=1 NSS_USE_SYSTEM_SQLITE=1 NSS_ENABLE_WERROR=0 NSS_DISABLE_GTESTS=1
+}
+
+install() {
+  mkdir -p "$DESTDIR/usr/lib" "$DESTDIR/usr/include/nss" "$DESTDIR/usr/bin"
+  cp -L dist/*.OBJ/lib/*.so dist/*.OBJ/lib/*.chk "$DESTDIR/usr/lib/"
+  cp -L dist/public/nss/*.h "$DESTDIR/usr/include/nss/"
+  for t in certutil modutil pk12util; do cp -L dist/*.OBJ/bin/$t "$DESTDIR/usr/bin/"; done
+}

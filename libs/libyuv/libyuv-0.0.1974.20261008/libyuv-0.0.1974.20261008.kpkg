@@ -1,0 +1,21 @@
+PACKAGE=libyuv
+VERSION=0.0.1974.20261008
+DESCRIPTION="libyuv for Kryonux"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/liby/libyuv/libyuv_0.0.1974.20261008.orig.tar.xz -> libyuv_0.0.1974.20261008.orig.tar.xz"
+SHA256="9a2e5c3e450ee5fec02276c38bf2190a93b09d3cf977e2913e1430c84ad66ad8"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/libjpeg-turbo"
+RDEPEND="libs/libjpeg-turbo system/glibc"
+BUILD_FLAGS="-DUNIT_TEST=OFF"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

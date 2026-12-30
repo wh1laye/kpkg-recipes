@@ -1,0 +1,20 @@
+PACKAGE=gst-plugins-good
+VERSION=1.28.10
+DESCRIPTION="gst-plugins-good for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-good1.0/gst-plugins-good1.0_1.28.10.orig.tar.xz -> gst-plugins-good1.0_1.28.10.orig.tar.xz"
+SHA256="1d5b4eadb355abebc73007431040802697331f50800b301369dcdbe1435ecd80"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gstreamer libs/gst-plugins-base libs/orc libs/cairo libs/speex libs/libpng libs/libjpeg-turbo libs/flac libs/libdv libs/libXdamage libs/libXext libs/libXfixes libs/libxml2 libs/libXv libs/libX11 libs/gtk3 libs/wavpack libs/pulseaudio system/bzip2 libs/jack2 libs/libvpx libs/lame libs/mpg123 libs/twolame libs/opencore-amr libs/qt5-base libs/qtbase libs/qtdeclarative libs/qtshadertools libs/qttools libs/qtwayland libs/v4l-utils libs/libgudev toolchain/nasm"
+RDEPEND="libs/glib libs/gstreamer libs/gst-plugins-base libs/orc libs/cairo libs/speex libs/libpng libs/libjpeg-turbo libs/flac libs/libdv libs/libXdamage libs/libXext libs/libXfixes libs/libxml2 libs/libXv libs/libX11 libs/gtk3 libs/wavpack libs/pulseaudio system/bzip2 libs/jack2 libs/libvpx libs/lame libs/mpg123 libs/twolame libs/opencore-amr libs/qt5-base libs/qtbase libs/qtdeclarative libs/qtshadertools libs/qttools libs/qtwayland libs/v4l-utils libs/libgudev system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

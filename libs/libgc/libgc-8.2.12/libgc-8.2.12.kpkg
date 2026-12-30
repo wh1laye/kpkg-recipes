@@ -1,0 +1,22 @@
+PACKAGE=libgc
+VERSION=8.2.12
+DESCRIPTION="libgc for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libg/libgc/libgc_8.2.12.orig.tar.gz -> libgc_8.2.12.orig.tar.gz"
+SHA256="bfa1a5c5b778ed652031becf1fc1a0bd56309b0da20c9ecdeb4c51bc36169df7"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4"
+RDEPEND="system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

@@ -1,0 +1,22 @@
+PACKAGE=libXres
+VERSION=1.2.1
+DESCRIPTION="libXres for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libx/libxres/libxres_1.2.1.orig.tar.gz -> libxres_1.2.1.orig.tar.gz"
+SHA256="918fb33c3897b389a1fbb51571c5c04c6b297058df286d8b48faa5af85e88bcc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libX11 libs/libXext libs/xorgproto"
+RDEPEND="libs/libX11 libs/libXext libs/xorgproto system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

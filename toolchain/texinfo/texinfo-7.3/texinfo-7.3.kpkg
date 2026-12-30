@@ -1,0 +1,22 @@
+PACKAGE=texinfo
+VERSION=7.3
+DESCRIPTION="texinfo for Kryonux"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/t/texinfo/texinfo_7.3.orig.tar.xz -> texinfo_7.3.orig.tar.xz"
+SHA256="51f74eb0f51cfa9873b85264dfdd5d46e8957ec95b88f0fb762f63d9e164c72e"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 tools/desktop-file-utils toolchain/gettext system/ncurses toolchain/perl system/libxcrypt"
+RDEPEND="tools/desktop-file-utils system/ncurses system/libxcrypt system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

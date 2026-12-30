@@ -1,0 +1,21 @@
+PACKAGE=zsh-syntax-highlighting
+VERSION=0.8.0
+DESCRIPTION="zsh-syntax-highlighting for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/z/zsh-syntax-highlighting/zsh-syntax-highlighting_0.8.0.orig.tar.xz -> zsh-syntax-highlighting_0.8.0.orig.tar.xz"
+SHA256="98f56382d21b3d1457938452d69d83a022f25546d51c60eddb29d3885a4cfba3"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  mkdir -p "$DESTDIR/usr/share/zsh/plugins/zsh-syntax-highlighting"
+  cp -r . "$DESTDIR/usr/share/zsh/plugins/zsh-syntax-highlighting/"
+}

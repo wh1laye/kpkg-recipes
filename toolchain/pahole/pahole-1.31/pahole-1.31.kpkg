@@ -1,0 +1,20 @@
+PACKAGE=pahole
+VERSION=1.31
+DESCRIPTION="pahole for Kryonux"
+LICENSE="GPL-2.0-only"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/d/dwarves/dwarves_1.31.orig.tar.xz -> dwarves_1.31.orig.tar.xz"
+SHA256="0a7f255ccacf8cc7f8cd119099eb327179b4b3c67cb015af646af6d0cb03054d"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/cmake libs/libbpf libs/elfutils system/zlib"
+RDEPEND="libs/libbpf libs/elfutils system/zlib system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

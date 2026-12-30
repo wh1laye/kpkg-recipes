@@ -1,0 +1,20 @@
+PACKAGE=libusbredir
+VERSION=0.15.0
+DESCRIPTION="libusbredir for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/u/usbredir/usbredir_0.15.0.orig.tar.xz -> usbredir_0.15.0.orig.tar.xz"
+SHA256="33117294505602e2709a1351bc86e130fe34ffe95281a3d522d3c9729193ff48"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libusb libs/glib"
+RDEPEND="libs/libusb libs/glib system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

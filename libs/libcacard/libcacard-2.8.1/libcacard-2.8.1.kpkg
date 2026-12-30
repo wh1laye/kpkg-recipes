@@ -1,0 +1,20 @@
+PACKAGE=libcacard
+VERSION=2.8.1
+DESCRIPTION="libcacard for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libc/libcacard/libcacard_2.8.1.orig.tar.xz -> libcacard_2.8.1.orig.tar.xz"
+SHA256="fbbf4de8cb7db5bdff5ecb672ff0dbe6939fb9f344b900d51ba6295329a332e7"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/nss libs/glib libs/pcsclite"
+RDEPEND="libs/nss libs/glib libs/pcsclite system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

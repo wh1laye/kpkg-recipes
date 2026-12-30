@@ -1,0 +1,21 @@
+PACKAGE=qemu
+VERSION=11.0.3
+DESCRIPTION="qemu for Kryonux"
+LICENSE="GPL-2.0-only"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/q/qemu/qemu_11.0.3+ds.orig.tar.xz -> qemu_11.0.3+ds.orig.tar.xz"
+SHA256="62e174790c8f9b44388ef16550ef4820dba87c619cfe2a5596869ef6bef660dd"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/python toolchain/flex toolchain/bison libs/glib system/zlib libs/pulseaudio libs/alsa-lib system/pipewire libs/libbpf libs/libcap-ng network/curl libs/fuse3 libs/gtk3 libs/vte system/ncurses libs/virglrenderer libs/libepoxy libs/libdrm libs/mesa libs/numactl libs/libcacard libs/pixman libs/sdl2 libs/libseccomp libs/libslirp libs/spice libs/rdma-core libs/liburing libs/libusb libs/libusbredir libs/libssh libs/zstd libs/nettle system/eudev libs/libjpeg-turbo libs/libpng"
+RDEPEND="libs/glib system/zlib libs/pulseaudio libs/alsa-lib system/pipewire libs/libbpf libs/libcap-ng network/curl libs/fuse3 libs/gtk3 libs/vte system/ncurses libs/virglrenderer libs/libepoxy libs/libdrm libs/mesa libs/numactl libs/libcacard libs/pixman libs/sdl2 libs/libseccomp libs/libslirp libs/spice libs/rdma-core libs/liburing libs/libusb libs/libusbredir libs/libssh libs/zstd libs/nettle system/eudev libs/libjpeg-turbo libs/libpng system/glibc"
+BUILD_FLAGS="--target-list=x86_64-softmmu,x86_64-linux-user --disable-docs"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

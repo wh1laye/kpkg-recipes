@@ -1,0 +1,20 @@
+PACKAGE=starship
+VERSION=1.28.1
+DESCRIPTION="starship for Kryonux"
+HOMEPAGE="https://github.com/starship/starship"
+LICENSE="ISC"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/starship-1.28.1-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/rust toolchain/pkgconf toolchain/cmake system/openssl"
+RDEPEND="system/openssl system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  cargo build --release --offline -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  command install -Dm755 target/release/starship "$DESTDIR/usr/bin/starship"
+}

@@ -1,0 +1,20 @@
+PACKAGE=webkitgtk
+VERSION=2.54.3
+DESCRIPTION="webkitgtk for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/w/webkit2gtk/webkit2gtk_2.54.3.orig.tar.xz -> webkit2gtk_2.54.3.orig.tar.xz"
+SHA256="2779c1b46f88762e8400650271ba14452dc4e30b37059981552d8b562b7d0862"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja tools/bubblewrap tools/xdg-dbus-proxy libs/libseccomp toolchain/llvm libs/glib libs/harfbuzz libs/cairo libs/libdrm libs/fontconfig libs/freetype libs/icu libs/libgcrypt libs/gtk3 libs/gtk4 libs/libjxl libs/lcms2 libs/libsoup libs/libxslt libs/libxml2 libs/sqlite libs/libgudev toolchain/gperf toolchain/bison toolchain/flex toolchain/ruby libs/libavif libs/libjpeg-turbo libs/openjpeg2 libs/libpng libs/libtasn1 libs/libwebp libs/libXt libs/gstreamer libs/gst-plugins-base libs/gst-plugins-bad libs/libsecret libs/gobject-introspection libs/mesa"
+RDEPEND="tools/bubblewrap tools/xdg-dbus-proxy libs/libseccomp libs/glib libs/harfbuzz libs/cairo libs/libdrm libs/fontconfig libs/freetype libs/icu libs/libgcrypt libs/gtk3 libs/gtk4 libs/libjxl libs/lcms2 libs/libsoup libs/libxslt libs/libxml2 libs/sqlite libs/libgudev libs/libavif libs/libjpeg-turbo libs/openjpeg2 libs/libpng libs/libtasn1 libs/libwebp libs/libXt libs/gstreamer libs/gst-plugins-base libs/gst-plugins-bad libs/libsecret libs/gobject-introspection libs/mesa system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

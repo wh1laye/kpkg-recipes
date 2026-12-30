@@ -1,0 +1,22 @@
+PACKAGE=libfdk-aac
+VERSION=2.0.3
+DESCRIPTION="libfdk-aac for Kryonux"
+LICENSE="FDK-AAC"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/f/fdk-aac-free/fdk-aac-free_2.0.3.orig.tar.gz -> fdk-aac-free_2.0.3.orig.tar.gz"
+SHA256="2dc6952b70283888994ae6e551a79039781f0a64c67fb637bffd5a8f483c34c5"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4"
+RDEPEND="system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

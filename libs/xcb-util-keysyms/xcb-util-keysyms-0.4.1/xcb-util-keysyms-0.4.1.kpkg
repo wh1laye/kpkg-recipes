@@ -1,0 +1,22 @@
+PACKAGE=xcb-util-keysyms
+VERSION=0.4.1
+DESCRIPTION="xcb-util-keysyms for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/x/xcb-util-keysyms/xcb-util-keysyms_0.4.1.orig.tar.xz -> xcb-util-keysyms_0.4.1.orig.tar.xz"
+SHA256="7c260a5294412aed429df1da2f8afd3bd07b7cba3fec772fba15a613a6d5c638"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libxcb libs/xorgproto"
+RDEPEND="libs/libxcb libs/xorgproto system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

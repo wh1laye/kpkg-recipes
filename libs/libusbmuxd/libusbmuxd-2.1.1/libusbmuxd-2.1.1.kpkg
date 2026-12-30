@@ -1,0 +1,22 @@
+PACKAGE=libusbmuxd
+VERSION=2.1.1
+DESCRIPTION="libusbmuxd for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libu/libusbmuxd/libusbmuxd_2.1.1.orig.tar.bz2 -> libusbmuxd_2.1.1.orig.tar.bz2"
+SHA256="5546f1aba1c3d1812c2b47d976312d00547d1044b84b6a461323c621f396efce"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libplist libs/libimobiledevice-glue"
+RDEPEND="libs/libplist libs/libimobiledevice-glue system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

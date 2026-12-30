@@ -1,0 +1,22 @@
+PACKAGE=cava
+VERSION=0.6.0
+DESCRIPTION="cava for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/c/cava/cava_0.6.0.orig.tar.gz -> cava_0.6.0.orig.tar.gz"
+SHA256="25093b75072a6860760e8c0969cb80839bd692f0c3dbbbb99d025932d7bed9a1"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

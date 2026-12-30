@@ -1,0 +1,20 @@
+PACKAGE=libglu
+VERSION=9.0.2
+DESCRIPTION="libglu for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/libg/libglu/libglu_9.0.2.orig.tar.gz -> libglu_9.0.2.orig.tar.gz"
+SHA256="24effdfb952453cc00e275e1c82ca9787506aba0282145fff054498e60e19a65"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/mesa"
+RDEPEND="libs/mesa system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

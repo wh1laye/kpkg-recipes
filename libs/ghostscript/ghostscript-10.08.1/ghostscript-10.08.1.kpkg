@@ -1,0 +1,22 @@
+PACKAGE=ghostscript
+VERSION=10.08.1
+DESCRIPTION="ghostscript for Kryonux"
+LICENSE="AGPL-3.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/ghostscript/ghostscript_10.08.1~dfsg.orig.tar.xz -> ghostscript_10.08.1~dfsg.orig.tar.xz"
+SHA256="533b7bfefcad39d042e035cfe60a489d334fb2b93af78664819eaaa73e5ba1e5"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/gsfonts admin/cups libs/fontconfig libs/freetype libs/libICE libs/libjpeg-turbo libs/lcms2 libs/openjpeg2 libs/libpng libs/libSM libs/libtiff libs/libX11 libs/libXext libs/libXt system/zlib"
+RDEPEND="libs/gsfonts admin/cups libs/fontconfig libs/freetype libs/libICE libs/libjpeg-turbo libs/lcms2 libs/openjpeg2 libs/libpng libs/libSM libs/libtiff libs/libX11 libs/libXext libs/libXt system/zlib system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

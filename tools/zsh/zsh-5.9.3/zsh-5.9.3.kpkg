@@ -1,0 +1,23 @@
+PACKAGE=zsh
+VERSION=5.9.3
+DESCRIPTION="zsh for Kryonux"
+LICENSE="MIT-Modern-Variant"
+SRC_URI="https://github.com/zsh-users/zsh/archive/refs/tags/zsh-5.9.3.tar.gz -> zsh-5.9.3.tar.gz"
+SHA256="1d9e08950c2c4c9142764a1e6e3d8ba6ea504dd23016124f9be7928f03ef56db"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4"
+RDEPEND="system/glibc"
+BUILD_FLAGS="--enable-multibyte --enable-pcre"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

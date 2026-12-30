@@ -1,0 +1,20 @@
+PACKAGE=xdg-dbus-proxy
+VERSION=0.1.9
+DESCRIPTION="xdg-dbus-proxy for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/x/xdg-dbus-proxy/xdg-dbus-proxy_0.1.9.orig.tar.xz -> xdg-dbus-proxy_0.1.9.orig.tar.xz"
+SHA256="5450dda586ec3bb3ca709d311e845487883faa3b09cf562608d7e84f4311dced"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/docbook-xml libs/docbook-xsl libs/glib libs/libxslt"
+RDEPEND="libs/docbook-xml libs/docbook-xsl libs/glib libs/libxslt system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

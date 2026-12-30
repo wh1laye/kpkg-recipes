@@ -1,0 +1,20 @@
+PACKAGE=libldac
+VERSION=2.0.2.3
+DESCRIPTION="libldac for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libl/libldac/libldac_2.0.2.3+git20200429+ed310a0.orig.tar.xz -> libldac_2.0.2.3+git20200429+ed310a0.orig.tar.xz"
+SHA256="c74b49b80878beee77bfc6a7e24d718e7bee6a6ce68dbf863566ebd969fdc2d0"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

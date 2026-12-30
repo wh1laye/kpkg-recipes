@@ -1,0 +1,20 @@
+PACKAGE=gtksourceview5
+VERSION=5.22.1
+DESCRIPTION="gtksourceview5 for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/gtksourceview5/gtksourceview5_5.22.1.orig.tar.xz -> gtksourceview5_5.22.1.orig.tar.xz"
+SHA256="b06b636c44e6bd6381ba7f9f737953492b1ef493ab2b18985426192001bcc2b3"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gobject-introspection libs/at-spi2-core libs/fribidi libs/glib libs/gtk4 libs/libxml2 toolchain/vala"
+RDEPEND="libs/gobject-introspection libs/at-spi2-core libs/fribidi libs/glib libs/gtk4 libs/libxml2 system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

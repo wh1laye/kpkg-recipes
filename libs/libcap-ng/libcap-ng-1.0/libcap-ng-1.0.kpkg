@@ -1,0 +1,22 @@
+PACKAGE=libcap-ng
+VERSION=1.0
+DESCRIPTION="libcap-ng for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libc/libcap-ng/libcap-ng_1.0.orig.tar.gz -> libcap-ng_1.0.orig.tar.gz"
+SHA256="d295178b108f6d31bb3362036743fcc6c3c82e37accd6167dd29d831d045380a"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/llvm network/bluez libs/libbpf toolchain/python"
+RDEPEND="network/bluez libs/libbpf system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

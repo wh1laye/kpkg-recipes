@@ -1,0 +1,20 @@
+PACKAGE=ttf-liberation
+VERSION=2.1.5
+DESCRIPTION="ttf-liberation for Kryonux"
+LICENSE="OFL-1.1"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/f/fonts-liberation/fonts-liberation_2.1.5.orig.tar.gz -> fonts-liberation_2.1.5.orig.tar.gz"
+SHA256="9a823ccb33c8a8a865e84b982bcdc44d03ba4914adb91e6000df035dc0e55936"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  find . -type f -name "*.[ot]tf" -exec sh -c 'command install -Dm644 "$1" "$DESTDIR/usr/share/fonts/ttf-liberation/${1##*/}"' sh {} \;
+}

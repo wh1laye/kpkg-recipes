@@ -1,0 +1,20 @@
+PACKAGE=libfreeaptx
+VERSION=0.2.2
+DESCRIPTION="libfreeaptx for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libf/libfreeaptx/libfreeaptx_0.2.2.orig.tar.gz -> libfreeaptx_0.2.2.orig.tar.gz"
+SHA256="272860781cd055583ddfc520c66a765e676c74c5018c98f8293ea86011aeaad6"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" PREFIX=/usr prefix=/usr
+}
+
+install() {
+  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+}

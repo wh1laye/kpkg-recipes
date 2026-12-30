@@ -1,0 +1,20 @@
+PACKAGE=sord
+VERSION=0.16.22
+DESCRIPTION="sord for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/s/sord/sord_0.16.22.orig.tar.xz -> sord_0.16.22.orig.tar.xz"
+SHA256="bb23b34b216579136795d518cffa73d91cf205594ce9accebfd408afb839173f"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/pcre2 libs/serd libs/zix toolchain/python"
+RDEPEND="libs/pcre2 libs/serd libs/zix system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

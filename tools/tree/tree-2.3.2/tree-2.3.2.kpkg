@@ -1,0 +1,20 @@
+PACKAGE=tree
+VERSION=2.3.2
+DESCRIPTION="tree for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/t/tree/tree_2.3.2.orig.tar.gz -> tree_2.3.2.orig.tar.gz"
+SHA256="6b941dd6cbecfb4d3250700e4d08d8e0c251488981dd4868b90d744234300e21"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" PREFIX=/usr prefix=/usr
+}
+
+install() {
+  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+}

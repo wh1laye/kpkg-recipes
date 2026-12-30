@@ -1,0 +1,20 @@
+PACKAGE=libdecor
+VERSION=0.2.5
+DESCRIPTION="libdecor for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libd/libdecor-0/libdecor-0_0.2.5.orig.tar.xz -> libdecor-0_0.2.5.orig.tar.xz"
+SHA256="5aa8cb05ed8e2bfea0791342072108aa41965700d7b848d4cc2f866c6a2b8734"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/cairo system/dbus libs/mesa libs/gtk3 libs/pango libs/wayland libs/libxkbcommon libs/wayland-protocols"
+RDEPEND="libs/cairo system/dbus libs/mesa libs/gtk3 libs/pango libs/wayland libs/libxkbcommon libs/wayland-protocols system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

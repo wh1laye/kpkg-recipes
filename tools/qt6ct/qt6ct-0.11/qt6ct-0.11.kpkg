@@ -1,0 +1,20 @@
+PACKAGE=qt6ct
+VERSION=0.11
+DESCRIPTION="qt6ct for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/q/qt6ct/qt6ct_0.11.orig.tar.gz -> qt6ct_0.11.orig.tar.gz"
+SHA256="a1ad513ed02756bd7c4123362c6b652f5afdb4906152de1c96aa06bc07a6c8b3"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/qttools libs/qtbase"
+RDEPEND="libs/qttools libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

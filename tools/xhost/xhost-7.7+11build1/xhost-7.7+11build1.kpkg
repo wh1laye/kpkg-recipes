@@ -1,0 +1,25 @@
+PACKAGE=xhost
+VERSION=7.7+11build1
+DESCRIPTION="xhost for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/x/x11-xserver-utils/x11-xserver-utils_7.7+11build1.tar.xz -> x11-xserver-utils_7.7+11build1.tar.xz"
+SHA256="acbaca55bc0d5a0cd371f1019fb1e5ff8457e87f79e72a67c90f609f865d72d2"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make libs/libX11 libs/libXaw libs/libXext libs/libXi libs/libXmu libs/libXrandr libs/libXt libs/libXxf86vm libs/xorgproto libs/libXcursor"
+RDEPEND="libs/libX11 libs/libXaw libs/libXext libs/libXi libs/libXmu libs/libXrandr libs/libXt libs/libXxf86vm libs/xorgproto libs/libXcursor system/glibc"
+
+configure() {
+  cd xhost
+  :
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc ${BUILD_FLAGS}
+}
+
+build() {
+  cd xhost
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  cd xhost
+  make DESTDIR="$DESTDIR" install
+}

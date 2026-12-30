@@ -1,0 +1,22 @@
+PACKAGE=yad
+VERSION=7.2
+DESCRIPTION="yad for Kryonux"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/y/yad/yad_7.2.orig.tar.xz -> yad_7.2.orig.tar.xz"
+SHA256="cbca0f38c773693a559acbaf4458da95681494ec6bb3389ee7adb28171485a9a"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/gtk3 toolchain/intltool"
+RDEPEND="libs/gtk3 system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

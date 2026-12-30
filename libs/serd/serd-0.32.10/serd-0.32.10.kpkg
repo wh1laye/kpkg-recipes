@@ -1,0 +1,20 @@
+PACKAGE=serd
+VERSION=0.32.10
+DESCRIPTION="serd for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/s/serd/serd_0.32.10.orig.tar.xz -> serd_0.32.10.orig.tar.xz"
+SHA256="b0e93b49e52f01a049475b7886ef140407115a32d3b1e5dc5f95141c88275d1c"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/python"
+RDEPEND="system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

@@ -1,0 +1,22 @@
+PACKAGE=libsrtp2
+VERSION=2.8.0
+DESCRIPTION="libsrtp2 for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/libs/libsrtp2/libsrtp2_2.8.0+ds.orig.tar.xz -> libsrtp2_2.8.0+ds.orig.tar.xz"
+SHA256="24f536cd886dead37d425e638cc96a8700fe986328f240d218520316f6e04372"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/nss system/procps system/psmisc"
+RDEPEND="libs/nss system/procps system/psmisc system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

@@ -1,0 +1,20 @@
+PACKAGE=kdialog
+VERSION=26.08.3
+DESCRIPTION="kdialog for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/k/kdialog/kdialog_26.08.3.orig.tar.xz -> kdialog_26.08.3.orig.tar.xz"
+SHA256="64cbdf30d29f26c0535d66494a3032860e700922deb44b3839e2ab171e639a66"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/extra-cmake-modules libs/kdbusaddons libs/kguiaddons libs/kiconthemes libs/kio libs/knotifications libs/ktextwidgets libs/kwindowsystem libs/libX11 libs/qtbase"
+RDEPEND="libs/extra-cmake-modules libs/kdbusaddons libs/kguiaddons libs/kiconthemes libs/kio libs/knotifications libs/ktextwidgets libs/kwindowsystem libs/libX11 libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

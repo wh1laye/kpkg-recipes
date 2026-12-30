@@ -1,0 +1,21 @@
+PACKAGE=adw-gtk-theme
+VERSION=6.5
+DESCRIPTION="adw-gtk-theme for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://github.com/lassekongo83/adw-gtk3/releases/download/v6.5/adw-gtk3v6.5.tar.xz -> adw-gtk3v6.5.tar.xz"
+SHA256="a81780fadfc432be0fc3d89c4ebb41aa28e4f032d42c36f9789c57dd10cfa41c"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  mkdir -p "$DESTDIR/usr/share/themes"
+  cp -r . "$DESTDIR/usr/share/themes/"
+}

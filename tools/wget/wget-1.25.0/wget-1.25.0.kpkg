@@ -1,0 +1,22 @@
+PACKAGE=wget
+VERSION=1.25.0
+DESCRIPTION="wget for Kryonux"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/w/wget/wget_1.25.0.orig.tar.gz -> wget_1.25.0.orig.tar.gz"
+SHA256="766e48423e79359ea31e41db9e5c289675947a7fcf2efdcedb726ac9d0da3784"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 toolchain/gettext toolchain/texinfo libs/libidn2 system/util-linux libs/libpsl libs/pcre2 libs/gnutls system/openssl system/zlib"
+RDEPEND="libs/libidn2 system/util-linux libs/libpsl libs/pcre2 libs/gnutls system/openssl system/zlib system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

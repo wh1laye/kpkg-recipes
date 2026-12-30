@@ -1,0 +1,22 @@
+PACKAGE=xcur2png
+VERSION=0.7.1
+DESCRIPTION="xcur2png for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/x/xcur2png/xcur2png_0.7.1.orig.tar.gz -> xcur2png_0.7.1.orig.tar.gz"
+SHA256="3874e8bd4f287dbd8b6d4a16ee1f450970965fd773288d85bb53143e2e631add"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libpng libs/libXcursor"
+RDEPEND="libs/libpng libs/libXcursor system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

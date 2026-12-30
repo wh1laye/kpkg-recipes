@@ -1,0 +1,20 @@
+PACKAGE=hyprsunset
+VERSION=0.4.0
+DESCRIPTION="hyprsunset for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/h/hyprsunset/hyprsunset_0.4.0.orig.tar.gz -> hyprsunset_0.4.0.orig.tar.gz"
+SHA256="039a2465369e6ccff79a69bb5c6f51303233daffe32220671e8d7a671f9ac070"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/hyprland-protocols libs/hyprwayland-scanner libs/hyprlang libs/hyprutils libs/wayland libs/wayland-protocols"
+RDEPEND="libs/hyprland-protocols libs/hyprwayland-scanner libs/hyprlang libs/hyprutils libs/wayland libs/wayland-protocols system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

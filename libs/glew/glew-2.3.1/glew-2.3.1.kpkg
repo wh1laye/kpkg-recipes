@@ -1,0 +1,20 @@
+PACKAGE=glew
+VERSION=2.3.1
+DESCRIPTION="glew for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/g/glew/glew_2.3.1+dfsg2.orig.tar.gz -> glew_2.3.1+dfsg2.orig.tar.gz"
+SHA256="54d8aab2257284732788321391aa4f55f59196292323aaf692b22ae236b306a4"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make libs/mesa libs/libX11 libs/libXi libs/libXmu toolchain/cmake toolchain/patchelf"
+RDEPEND="libs/mesa libs/libX11 libs/libXi libs/libXmu system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" PREFIX=/usr prefix=/usr
+}
+
+install() {
+  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+}

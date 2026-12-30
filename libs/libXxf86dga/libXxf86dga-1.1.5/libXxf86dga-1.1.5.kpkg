@@ -1,0 +1,22 @@
+PACKAGE=libXxf86dga
+VERSION=1.1.5
+DESCRIPTION="libXxf86dga for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libx/libxxf86dga/libxxf86dga_1.1.5.orig.tar.gz -> libxxf86dga_1.1.5.orig.tar.gz"
+SHA256="715e2bf5caf6276f0858eb4b11a1aef1a26beeb40dce2942387339da395bef69"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libX11 libs/xorgproto libs/libXext"
+RDEPEND="libs/libX11 libs/xorgproto libs/libXext system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

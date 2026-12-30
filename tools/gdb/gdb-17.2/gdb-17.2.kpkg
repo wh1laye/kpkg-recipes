@@ -1,0 +1,22 @@
+PACKAGE=gdb
+VERSION=17.2
+DESCRIPTION="gdb for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/gdb/gdb_17.2.orig.tar.xz -> gdb_17.2.orig.tar.xz"
+SHA256="1c036c0d72e4b3d1fb5c94c88632add6f9d76f4d7c4d2ea793c12a9f19a3228c"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 system/xz-utils toolchain/gettext toolchain/bison toolchain/flex system/procps toolchain/texinfo libs/expat system/ncurses system/readline system/zlib libs/zstd libs/xxhash toolchain/python libs/elfutils"
+RDEPEND="system/xz-utils system/procps libs/expat system/ncurses system/readline system/zlib libs/zstd libs/xxhash libs/elfutils system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

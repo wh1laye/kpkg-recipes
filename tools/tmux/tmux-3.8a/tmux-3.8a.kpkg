@@ -1,0 +1,22 @@
+PACKAGE=tmux
+VERSION=3.8a
+DESCRIPTION="tmux for Kryonux"
+LICENSE="ISC"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/t/tmux/tmux_3.8a.orig.tar.gz -> tmux_3.8a.orig.tar.gz"
+SHA256="136bff1e1dd260507e2aaee21985c285965659d70ec4cb286114e2194e0dc251"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 toolchain/bison libs/libevent libs/jemalloc system/ncurses"
+RDEPEND="libs/libevent libs/jemalloc system/ncurses system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

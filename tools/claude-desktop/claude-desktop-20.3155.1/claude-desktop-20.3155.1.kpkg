@@ -1,0 +1,22 @@
+PACKAGE=claude-desktop
+VERSION=20.3155.1
+DESCRIPTION="claude-desktop for Kryonux"
+HOMEPAGE="https://claude.com/download"
+LICENSE="LicenseRef-proprietary"
+SRC_URI="https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_20.3155.1_amd64.deb -> claude-desktop_20.3155.1_amd64.deb"
+DEPEND="toolchain/binutils libs/gtk3 libs/nss libs/nspr libs/alsa-lib libs/libnotify libs/libsecret libs/at-spi2-core libs/mesa libs/libXtst tools/xdg-utils system/dbus"
+RDEPEND="libs/gtk3 libs/nss libs/nspr libs/alsa-lib libs/libnotify libs/libsecret libs/at-spi2-core libs/mesa libs/libXtst tools/xdg-utils system/dbus system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  mkdir -p "$DESTDIR"
+  tar -C "$DESTDIR" -xf data.tar.*
+  [ ! -f "$DESTDIR/usr/lib/claude-desktop/chrome-sandbox" ] || chmod 4755 "$DESTDIR/usr/lib/claude-desktop/chrome-sandbox"
+}

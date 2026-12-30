@@ -1,0 +1,20 @@
+PACKAGE=gsfonts
+VERSION=20200910
+DESCRIPTION="gsfonts for Kryonux"
+LICENSE="AGPL-3.0-only"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/f/fonts-urw-base35/fonts-urw-base35_20200910.orig.tar.gz -> fonts-urw-base35_20200910.orig.tar.gz"
+SHA256="e0d9b7f11885fdfdc4987f06b2aa0565ad2a4af52b22e5ebf79e1a98abd0ae2f"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make tools/t1utils"
+RDEPEND="tools/t1utils system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  find . -type f -name "*.otf" -exec sh -c 'command install -Dm644 "$1" "$DESTDIR/usr/share/fonts/gsfonts/${1##*/}"' sh {} \;
+}

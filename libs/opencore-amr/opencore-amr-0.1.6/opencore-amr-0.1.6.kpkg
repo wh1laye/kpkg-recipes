@@ -1,0 +1,22 @@
+PACKAGE=opencore-amr
+VERSION=0.1.6
+DESCRIPTION="opencore-amr for Kryonux"
+LICENSE="Apache-2.0"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/o/opencore-amr/opencore-amr_0.1.6.orig.tar.gz -> opencore-amr_0.1.6.orig.tar.gz"
+SHA256="483eb4061088e2b34b358e47540b5d495a96cd468e361050fae615b1809dc4a1"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4"
+RDEPEND="system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

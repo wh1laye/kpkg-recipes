@@ -1,0 +1,21 @@
+PACKAGE=libvpl
+VERSION=2.17.0
+DESCRIPTION="libvpl for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/libv/libvpl/libvpl_2.17.0.orig.tar.xz -> libvpl_2.17.0.orig.tar.xz"
+SHA256="f8ae41f05e2b36b4cd75d9984e3c604fc2005cc94affd2bad3f4da566d63b950"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/cmake libs/libva"
+RDEPEND="libs/libva system/glibc"
+BUILD_FLAGS="-DBUILD_EXAMPLES=OFF"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

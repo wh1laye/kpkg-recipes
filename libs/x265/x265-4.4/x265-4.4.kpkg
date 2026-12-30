@@ -1,0 +1,20 @@
+PACKAGE=x265
+VERSION=4.4
+DESCRIPTION="x265 for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/x/x265/x265_4.4.orig.tar.gz -> x265_4.4.orig.tar.gz"
+SHA256="61ddf92cdffea334c2d58bc3c1b2645a8fd468a55b55c08950cc40e183ceeb5b"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/cmake tools/git libs/numactl toolchain/nasm toolchain/ninja"
+RDEPEND="tools/git libs/numactl system/glibc"
+
+configure() {
+  cmake -S source -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

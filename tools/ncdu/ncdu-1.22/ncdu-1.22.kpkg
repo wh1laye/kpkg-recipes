@@ -1,0 +1,22 @@
+PACKAGE=ncdu
+VERSION=1.22
+DESCRIPTION="ncdu for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/n/ncdu/ncdu_1.22.orig.tar.gz -> ncdu_1.22.orig.tar.gz"
+SHA256="8af3431c09769f2a6e75f2260707d51792f9043db49ca6c3f940adfdc12fe063"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 system/ncurses"
+RDEPEND="system/ncurses system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

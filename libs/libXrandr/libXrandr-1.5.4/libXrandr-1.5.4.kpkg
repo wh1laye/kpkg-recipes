@@ -1,0 +1,22 @@
+PACKAGE=libXrandr
+VERSION=1.5.4
+DESCRIPTION="libXrandr for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libx/libxrandr/libxrandr_1.5.4.orig.tar.gz -> libxrandr_1.5.4.orig.tar.gz"
+SHA256="c72c94dc3373512ceb67f578952c5d10915b38cc9ebb0fd176a49857b8048e22"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libX11 libs/libXext libs/xorgproto libs/libXrender"
+RDEPEND="libs/libX11 libs/libXext libs/xorgproto libs/libXrender system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

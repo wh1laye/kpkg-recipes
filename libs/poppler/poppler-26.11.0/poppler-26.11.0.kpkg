@@ -1,0 +1,20 @@
+PACKAGE=poppler
+VERSION=26.11.0
+DESCRIPTION="poppler for Kryonux"
+LICENSE="GPL-2.0-only"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/p/poppler/poppler_26.11.0.orig.tar.xz -> poppler_26.11.0.orig.tar.xz"
+SHA256="41c32680160addf5a8dd7a830e4869c01e9f6bee1abb91e44fabd1ba9d7828fb"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/boost libs/brotli libs/cairo network/curl libs/fontconfig libs/freetype libs/gdk-pixbuf libs/glib libs/gtk3 libs/harfbuzz libs/libjpeg-turbo libs/lcms2 libs/nss libs/openjpeg2 libs/libpng libs/libtiff toolchain/python libs/qtbase libs/qt5-base system/zlib"
+RDEPEND="libs/boost libs/brotli libs/cairo network/curl libs/fontconfig libs/freetype libs/gdk-pixbuf libs/glib libs/gtk3 libs/harfbuzz libs/libjpeg-turbo libs/lcms2 libs/nss libs/openjpeg2 libs/libpng libs/libtiff libs/qtbase libs/qt5-base system/zlib system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

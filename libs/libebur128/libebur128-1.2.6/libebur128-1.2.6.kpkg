@@ -1,0 +1,20 @@
+PACKAGE=libebur128
+VERSION=1.2.6
+DESCRIPTION="libebur128 for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/libe/libebur128/libebur128_1.2.6.orig.tar.gz -> libebur128_1.2.6.orig.tar.gz"
+SHA256="baa7fc293a3d4651e244d8022ad03ab797ca3c2ad8442c43199afe8059faa613"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

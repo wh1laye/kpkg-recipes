@@ -1,0 +1,22 @@
+PACKAGE=libXpm
+VERSION=3.5.20
+DESCRIPTION="libXpm for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libx/libxpm/libxpm_3.5.20.orig.tar.gz -> libxpm_3.5.20.orig.tar.gz"
+SHA256="736704d843459abbf769560ff8e443a5de4e6023082e7086c9d195253ada17ff"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libX11 libs/libXt libs/xorgproto libs/libXext"
+RDEPEND="libs/libX11 libs/libXt libs/xorgproto libs/libXext system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

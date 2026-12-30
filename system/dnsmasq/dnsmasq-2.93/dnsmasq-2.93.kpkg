@@ -1,0 +1,20 @@
+PACKAGE=dnsmasq
+VERSION=2.93
+DESCRIPTION="dnsmasq for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/d/dnsmasq/dnsmasq_2.93.orig.tar.gz -> dnsmasq_2.93.orig.tar.gz"
+SHA256="cc967771abdafeb43d10db18932d6b59fd4bed2c69c22acf8cb96aff6920d55f"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/gettext system/dbus libs/gmp libs/libidn2 libs/lua network/nftables libs/nettle"
+RDEPEND="system/dbus libs/gmp libs/libidn2 libs/lua network/nftables libs/nettle system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" PREFIX=/usr prefix=/usr
+}
+
+install() {
+  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+}

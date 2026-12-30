@@ -1,0 +1,20 @@
+PACKAGE=qt6-imageformats
+VERSION=6.11.2
+DESCRIPTION="qt6-imageformats for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/q/qt6-imageformats/qt6-imageformats_6.11.2.orig.tar.xz -> qt6-imageformats_6.11.2.orig.tar.xz"
+SHA256="cecd8900f34b6550076309bc94f62f828008b633a4239e0a08c86788f41001f8"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/mesa libs/libtiff libs/libwebp libs/qtbase"
+RDEPEND="libs/mesa libs/libtiff libs/libwebp libs/qtbase system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

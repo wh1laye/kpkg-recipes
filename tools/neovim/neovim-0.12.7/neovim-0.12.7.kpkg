@@ -1,0 +1,20 @@
+PACKAGE=neovim
+VERSION=0.12.7
+DESCRIPTION="neovim for Kryonux"
+LICENSE="Apache-2.0"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/n/neovim/neovim_0.12.7.orig.tar.xz -> neovim_0.12.7.orig.tar.xz"
+SHA256="66eeeb674a492fb6d550c634499daea05a24436bcc6c8aa6d4726638fa206997"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/gettext libs/acl toolchain/luajit libs/tree-sitter libs/unibilium libs/utf8proc libs/libuv libs/lua51-lpeg libs/lua-luv"
+RDEPEND="libs/acl libs/tree-sitter libs/unibilium libs/utf8proc libs/libuv libs/lua51-lpeg libs/lua-luv system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

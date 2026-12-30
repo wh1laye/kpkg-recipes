@@ -1,0 +1,20 @@
+PACKAGE=i2c-tools
+VERSION=4.4
+DESCRIPTION="i2c-tools for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/i/i2c-tools/i2c-tools_4.4.orig.tar.xz -> i2c-tools_4.4.orig.tar.xz"
+SHA256="8b15f0a880ab87280c40cfd7235cfff28134bf14d5646c07518b1ff6642a2473"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/python"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" PREFIX=/usr prefix=/usr
+}
+
+install() {
+  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+}

@@ -1,0 +1,20 @@
+PACKAGE=ttf-nerd-fonts-symbols
+VERSION=3.5.1
+DESCRIPTION="ttf-nerd-fonts-symbols for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/NerdFontsSymbolsOnly.tar.xz -> NerdFontsSymbolsOnly.tar.xz"
+SHA256="01172f37db8543edb102e5cb5c64101c9f4686630804d49b419aa07b23a69996"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  find . -type f -name "*.[ot]tf" -exec sh -c 'command install -Dm644 "$1" "$DESTDIR/usr/share/fonts/ttf-nerd-fonts-symbols/${1##*/}"' sh {} \;
+}

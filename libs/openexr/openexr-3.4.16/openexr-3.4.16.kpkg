@@ -1,0 +1,20 @@
+PACKAGE=openexr
+VERSION=3.4.16
+DESCRIPTION="openexr for Kryonux"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/o/openexr/openexr_3.4.16+ds.orig.tar.xz -> openexr_3.4.16+ds.orig.tar.xz"
+SHA256="1ed724eb5bd0ea90fd4083ca2c4440e06d524a3af477dd295e54614ea0e63949"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/libdeflate libs/imath libs/openjph system/zlib"
+RDEPEND="libs/libdeflate libs/imath libs/openjph system/zlib system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

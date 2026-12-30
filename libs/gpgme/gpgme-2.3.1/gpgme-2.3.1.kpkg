@@ -1,0 +1,22 @@
+PACKAGE=gpgme
+VERSION=2.3.1
+DESCRIPTION="gpgme for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/gpgme1.0/gpgme1.0_2.3.1.orig.tar.bz2 -> gpgme1.0_2.3.1.orig.tar.bz2"
+SHA256="2bf94e0e677e5a8fc31f79dd323f91c5416b36fb851058bc1e8bce39f2642434"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 system/gnupg libs/libgpg-error libs/libassuan toolchain/texinfo"
+RDEPEND="system/gnupg libs/libgpg-error libs/libassuan system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

@@ -1,0 +1,22 @@
+PACKAGE=libraw
+VERSION=0.22.3
+DESCRIPTION="libraw for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libr/libraw/libraw_0.22.3.orig.tar.gz -> libraw_0.22.3.orig.tar.gz"
+SHA256="fc6b94387df269bdfe4dff4a38740fe703fd8df0c3bae41e294f037cdb3ecd75"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/lcms2 libs/libjpeg-turbo"
+RDEPEND="libs/lcms2 libs/libjpeg-turbo system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

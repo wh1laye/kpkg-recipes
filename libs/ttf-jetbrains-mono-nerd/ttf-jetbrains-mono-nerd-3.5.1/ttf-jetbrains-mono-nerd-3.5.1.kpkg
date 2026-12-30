@@ -1,0 +1,20 @@
+PACKAGE=ttf-jetbrains-mono-nerd
+VERSION=3.5.1
+DESCRIPTION="ttf-jetbrains-mono-nerd for Kryonux"
+LICENSE="OFL-1.1"
+SRC_URI="https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/JetBrainsMono.tar.xz -> JetBrainsMono.tar.xz"
+SHA256="04d5e8f903693f9dd13e16f867e994834e681eb3c72c0d337a770dcda09010cf"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  find . -type f -name "*.[ot]tf" -exec sh -c 'command install -Dm644 "$1" "$DESTDIR/usr/share/fonts/ttf-jetbrains-mono-nerd/${1##*/}"' sh {} \;
+}

@@ -1,0 +1,20 @@
+PACKAGE=libnvme
+VERSION=1.17.1
+DESCRIPTION="libnvme for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libn/libnvme/libnvme_1.17.1.orig.tar.xz -> libnvme_1.17.1.orig.tar.xz"
+SHA256="5e0b16c2e79924a25bccbc71edac8da4f954a0e18d2681ee5acaef2a0be700dc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/cmake system/dbus libs/json-c libs/keyutils toolchain/python system/openssl"
+RDEPEND="system/dbus libs/json-c libs/keyutils system/openssl system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

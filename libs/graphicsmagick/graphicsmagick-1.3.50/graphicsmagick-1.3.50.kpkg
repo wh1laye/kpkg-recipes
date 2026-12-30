@@ -1,0 +1,22 @@
+PACKAGE=graphicsmagick
+VERSION=1.3.50
+DESCRIPTION="graphicsmagick for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/g/graphicsmagick/graphicsmagick_1.4+really1.3.50.orig.tar.xz -> graphicsmagick_1.4+really1.3.50.orig.tar.xz"
+SHA256="86d0e17c428ca8fbd7a313879831a2d3cd8f62ff436ab906fdec0b9b83a13d8f"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libjpeg-turbo libs/lcms2 libs/libwmf libs/libX11 libs/libSM libs/libICE libs/libXext libs/xorgproto libs/libxml2 libs/freetype system/bzip2 libs/libtiff libs/libpng libs/libwebp libs/libheif system/zlib system/libxcrypt libs/zstd toolchain/perl libs/ghostscript libs/libjxl"
+RDEPEND="libs/libjpeg-turbo libs/lcms2 libs/libwmf libs/libX11 libs/libSM libs/libICE libs/libXext libs/xorgproto libs/libxml2 libs/freetype system/bzip2 libs/libtiff libs/libpng libs/libwebp libs/libheif system/zlib system/libxcrypt libs/zstd libs/ghostscript libs/libjxl system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

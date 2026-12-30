@@ -1,0 +1,20 @@
+PACKAGE=qt5-base
+VERSION=5.15.19
+DESCRIPTION="qt5-base for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/q/qtbase-opensource-src/qtbase-opensource-src_5.15.19+dfsg.orig.tar.xz -> qtbase-opensource-src_5.15.19+dfsg.orig.tar.xz"
+SHA256="2006f201fcbc74e23b75589d72b6ce9524d8a9be376fb1fdf7c6f14bc6736db0"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make libs/alsa-lib libs/at-spi2-core admin/cups system/dbus libs/double-conversion libs/libdrm libs/fontconfig libs/freetype libs/mesa libs/glib libs/libglu libs/gtk3 libs/harfbuzz libs/icu libs/libinput libs/libjpeg-turbo libs/krb5 libs/mtdev libs/pcre2 libs/libpng libs/pulseaudio libs/sqlite system/openssl system/eudev libs/vulkan-loader libs/libX11 libs/libxcb libs/xcb-util-wm libs/xcb-util-image libs/xcb-util-keysyms libs/xcb-util-renderutil libs/xcb-util libs/libXext libs/libXi libs/libxkbcommon libs/libXrender libs/zstd system/zlib"
+RDEPEND="libs/alsa-lib libs/at-spi2-core admin/cups system/dbus libs/double-conversion libs/libdrm libs/fontconfig libs/freetype libs/mesa libs/glib libs/libglu libs/gtk3 libs/harfbuzz libs/icu libs/libinput libs/libjpeg-turbo libs/krb5 libs/mtdev libs/pcre2 libs/libpng libs/pulseaudio libs/sqlite system/openssl system/eudev libs/vulkan-loader libs/libX11 libs/libxcb libs/xcb-util-wm libs/xcb-util-image libs/xcb-util-keysyms libs/xcb-util-renderutil libs/xcb-util libs/libXext libs/libXi libs/libxkbcommon libs/libXrender libs/zstd system/zlib system/glibc"
+
+configure() {
+  ./configure -prefix /usr -libdir /usr/lib -opensource -confirm-license -release -nomake examples -nomake tests -system-zlib
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make INSTALL_ROOT="$DESTDIR" install
+}

@@ -1,0 +1,21 @@
+PACKAGE=zsh-autosuggestions
+VERSION=0.7.1
+DESCRIPTION="zsh-autosuggestions for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/z/zsh-autosuggestions/zsh-autosuggestions_0.7.1.orig.tar.gz -> zsh-autosuggestions_0.7.1.orig.tar.gz"
+SHA256="0df7affff21cd87ed298e6a3970ed08a1dd66a6efa676454ee5b091ad503badf"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  mkdir -p "$DESTDIR/usr/share/zsh/plugins/zsh-autosuggestions"
+  cp -r . "$DESTDIR/usr/share/zsh/plugins/zsh-autosuggestions/"
+}

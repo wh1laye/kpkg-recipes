@@ -1,0 +1,20 @@
+PACKAGE=localsearch
+VERSION=3.12.0
+DESCRIPTION="localsearch for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/l/localsearch/localsearch_3.12.0.orig.tar.xz -> localsearch_3.12.0.orig.tar.xz"
+SHA256="4bf45440ce7a899f2eca4d20343d31fc620fa2a3fe53bb929de244305330e930"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/docbook-xsl libs/gobject-introspection libs/ffmpeg libs/libcue system/dbus libs/exempi libs/gexiv2 libs/giflib libs/glib libs/libgsf libs/gst-plugins-base libs/gstreamer libs/libgxps libs/icu libs/libpng libs/poppler libs/libseccomp libs/snowball libs/libtiff libs/tinysparql libs/totem-pl-parser system/upower libs/libwebp libs/libxml2 libs/libzip system/eudev libs/libxslt"
+RDEPEND="libs/docbook-xsl libs/gobject-introspection libs/ffmpeg libs/libcue system/dbus libs/exempi libs/gexiv2 libs/giflib libs/glib libs/libgsf libs/gst-plugins-base libs/gstreamer libs/libgxps libs/icu libs/libpng libs/poppler libs/libseccomp libs/snowball libs/libtiff libs/tinysparql libs/totem-pl-parser system/upower libs/libwebp libs/libxml2 libs/libzip system/eudev libs/libxslt system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

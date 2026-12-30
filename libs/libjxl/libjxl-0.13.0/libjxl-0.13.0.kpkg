@@ -1,0 +1,21 @@
+PACKAGE=libjxl
+VERSION=0.13.0
+DESCRIPTION="libjxl for Kryonux"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/j/jpeg-xl/jpeg-xl_0.13.0.orig.tar.gz -> jpeg-xl_0.13.0.orig.tar.gz"
+SHA256="59d6e4c8e164a90d320d1926a534f803ad95be565ef7ea7cc3deb967eb97df8c"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/docbook-xml libs/libavif libs/brotli libs/gdk-pixbuf libs/giflib libs/gperftools libs/highway libs/libjpeg-turbo libs/openexr libs/libpng libs/libwebp"
+RDEPEND="libs/docbook-xml libs/libavif libs/brotli libs/gdk-pixbuf libs/giflib libs/gperftools libs/highway libs/libjpeg-turbo libs/openexr libs/libpng libs/libwebp system/glibc"
+BUILD_FLAGS="-DJPEGXL_ENABLE_BENCHMARK=OFF -DJPEGXL_ENABLE_EXAMPLES=OFF"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

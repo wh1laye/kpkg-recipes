@@ -1,0 +1,20 @@
+PACKAGE=waydroid
+VERSION=1.6.3
+DESCRIPTION="waydroid for Kryonux"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/w/waydroid/waydroid_1.6.3+ds.orig.tar.xz -> waydroid_1.6.3+ds.orig.tar.xz"
+SHA256="d4258c0bb3bcaca57e0185732916cc8d8b851c4b906a2ada5fc2c151c65859c5"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" PREFIX=/usr prefix=/usr
+}
+
+install() {
+  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+}

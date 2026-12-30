@@ -1,0 +1,20 @@
+PACKAGE=lilv
+VERSION=0.28.0
+DESCRIPTION="lilv for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/l/lilv/lilv_0.28.0.orig.tar.xz -> lilv_0.28.0.orig.tar.xz"
+SHA256="8dcb70adb5cf072335115a6b091f4113710bdc73abaadaa3f9e9c1e55957b149"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libsndfile libs/serd libs/sord libs/sratom libs/zix libs/lv2 toolchain/python"
+RDEPEND="libs/libsndfile libs/serd libs/sord libs/sratom libs/zix libs/lv2 system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

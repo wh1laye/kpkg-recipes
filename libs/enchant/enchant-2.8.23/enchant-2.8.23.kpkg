@@ -1,0 +1,22 @@
+PACKAGE=enchant
+VERSION=2.8.23
+DESCRIPTION="enchant for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://github.com/rrthomas/enchant/releases/download/v2.8.23/enchant-2.8.23.tar.gz -> enchant-2.8.23.tar.gz"
+SHA256="aa9a4947d0eba335424ac8ea8710c233dd72de0c4c8bceaec59de2a12389e7fc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/glib"
+RDEPEND="libs/glib system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

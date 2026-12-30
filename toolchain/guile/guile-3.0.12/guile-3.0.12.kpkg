@@ -1,0 +1,23 @@
+PACKAGE=guile
+VERSION=3.0.12
+DESCRIPTION="guile for Kryonux"
+LICENSE="LGPL-3.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/g/guile-3.0/guile-3.0_3.0.12.orig.tar.xz -> guile-3.0_3.0.12.orig.tar.xz"
+SHA256="2094f2315d6e61aa9d315757c54bb1283ce46db8463ab1a3fdb91cbd359d222c"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/flex toolchain/gperf system/libxcrypt libs/libffi libs/libgc libs/gmp toolchain/libtool system/ncurses system/readline libs/libunistring toolchain/texinfo"
+RDEPEND="system/libxcrypt libs/libffi libs/libgc libs/gmp system/ncurses system/readline libs/libunistring system/glibc"
+BUILD_FLAGS="--disable-static"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

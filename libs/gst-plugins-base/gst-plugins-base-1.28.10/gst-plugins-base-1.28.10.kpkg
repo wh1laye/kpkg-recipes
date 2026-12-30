@@ -1,0 +1,20 @@
+PACKAGE=gst-plugins-base
+VERSION=1.28.10
+DESCRIPTION="gst-plugins-base for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-base1.0/gst-plugins-base1.0_1.28.10.orig.tar.xz -> gst-plugins-base1.0_1.28.10.orig.tar.xz"
+SHA256="b8794b37bf24ab961444a32e4584d80718ef46f6172b5894a1cff472703520ab"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gobject-introspection libs/glib libs/gstreamer libs/orc system/zlib libs/mesa libs/graphene libs/libtheora libs/libvorbis libs/opus libs/libogg libs/pango libs/brotli libs/libpng libs/libjpeg-turbo libs/libX11 libs/libXi libs/libXv libs/libXt libs/alsa-lib libs/libdrm libs/libgudev libs/wayland libs/wayland-protocols libs/iso-codes"
+RDEPEND="libs/gobject-introspection libs/glib libs/gstreamer libs/orc system/zlib libs/mesa libs/graphene libs/libtheora libs/libvorbis libs/opus libs/libogg libs/pango libs/brotli libs/libpng libs/libjpeg-turbo libs/libX11 libs/libXi libs/libXv libs/libXt libs/alsa-lib libs/libdrm libs/libgudev libs/wayland libs/wayland-protocols libs/iso-codes system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

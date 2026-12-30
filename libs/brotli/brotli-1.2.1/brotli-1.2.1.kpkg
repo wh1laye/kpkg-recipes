@@ -1,0 +1,20 @@
+PACKAGE=brotli
+VERSION=1.2.1
+DESCRIPTION="brotli for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/b/brotli/brotli_1.2.1.orig.tar.gz -> brotli_1.2.1.orig.tar.gz"
+SHA256="faa6efa5345f2a63076190f5f6e63454a881fa03696271775a30d59de7cd6e91"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/cmake toolchain/python"
+RDEPEND="system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

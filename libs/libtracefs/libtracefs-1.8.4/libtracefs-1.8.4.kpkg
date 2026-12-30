@@ -1,0 +1,20 @@
+PACKAGE=libtracefs
+VERSION=1.8.4
+DESCRIPTION="libtracefs for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libt/libtracefs/libtracefs_1.8.4.orig.tar.xz -> libtracefs_1.8.4.orig.tar.xz"
+SHA256="3d67f18220239c3baecdb7f9a57849019756567b345c9856a6cf745d2fb5b427"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make libs/libtraceevent toolchain/flex toolchain/bison"
+RDEPEND="libs/libtraceevent system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" PREFIX=/usr prefix=/usr
+}
+
+install() {
+  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+}

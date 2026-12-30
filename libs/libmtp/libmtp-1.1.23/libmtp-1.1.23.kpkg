@@ -1,0 +1,22 @@
+PACKAGE=libmtp
+VERSION=1.1.23
+DESCRIPTION="libmtp for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libm/libmtp/libmtp_1.1.23.orig.tar.gz -> libmtp_1.1.23.orig.tar.gz"
+SHA256="96da16b8bbc953abacf98db6abe6ba145a3c68b6b702ea08ce1b5eae1c695b3f"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/docbook-xsl libs/libgcrypt libs/libusb system/eudev libs/libxslt"
+RDEPEND="libs/docbook-xsl libs/libgcrypt libs/libusb system/eudev libs/libxslt system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

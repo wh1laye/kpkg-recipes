@@ -1,0 +1,21 @@
+PACKAGE=aom
+VERSION=3.14.1
+DESCRIPTION="aom for Kryonux"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/a/aom/aom_3.14.1.orig.tar.xz -> aom_3.14.1.orig.tar.xz"
+SHA256="4ef9882eda023582499511b845f4d4368a34c9886f545a7eea4ca20799d3c161"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/cmake libs/libyuv toolchain/nasm"
+RDEPEND="libs/libyuv system/glibc"
+BUILD_FLAGS="-DENABLE_TESTS=OFF"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

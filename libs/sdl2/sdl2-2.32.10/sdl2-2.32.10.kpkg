@@ -1,0 +1,22 @@
+PACKAGE=sdl2
+VERSION=2.32.10
+DESCRIPTION="sdl2 for Kryonux"
+LICENSE="Zlib"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/libs/libsdl2/libsdl2_2.32.10+dfsg.orig.tar.gz -> libsdl2_2.32.10+dfsg.orig.tar.gz"
+SHA256="31bac5add36f98b55e3fcf4456f0dab50a06cf06bbcde283be567f64b05b95f3"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/alsa-lib system/dbus libs/libdecor libs/libdrm libs/mesa system/pipewire libs/pulseaudio libs/libsamplerate system/eudev libs/vulkan-loader libs/wayland libs/libX11 libs/libXcursor libs/libXext libs/libXfixes libs/libXi libs/libXinerama libs/libxkbcommon libs/libXrandr libs/libXt libs/libXv libs/libXxf86vm libs/wayland-protocols"
+RDEPEND="libs/alsa-lib system/dbus libs/libdecor libs/libdrm libs/mesa system/pipewire libs/pulseaudio libs/libsamplerate system/eudev libs/vulkan-loader libs/wayland libs/libX11 libs/libXcursor libs/libXext libs/libXfixes libs/libXi libs/libXinerama libs/libxkbcommon libs/libXrandr libs/libXt libs/libXv libs/libXxf86vm libs/wayland-protocols system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

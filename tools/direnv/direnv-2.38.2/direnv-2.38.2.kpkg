@@ -1,0 +1,20 @@
+PACKAGE=direnv
+VERSION=2.38.2
+DESCRIPTION="direnv for Kryonux"
+HOMEPAGE="https://github.com/direnv/direnv"
+LICENSE="MIT"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/direnv-2.38.2-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/go toolchain/pkgconf"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  GOFLAGS=-mod=vendor GOPROXY=off GOCACHE="$PWD/.gocache" go build -trimpath -o _out/direnv .
+}
+
+install() {
+  command install -Dm755 _out/direnv "$DESTDIR/usr/bin/direnv"
+}

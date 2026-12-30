@@ -1,0 +1,20 @@
+PACKAGE=libnice
+VERSION=0.1.23
+DESCRIPTION="libnice for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/libn/libnice/libnice_0.1.23.orig.tar.gz -> libnice_0.1.23.orig.tar.gz"
+SHA256="618fc4e8de393b719b1641c1d8eec01826d4d39d15ade92679d221c7f5e4e70d"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gnutls libs/gstreamer"
+RDEPEND="libs/glib libs/gnutls libs/gstreamer system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

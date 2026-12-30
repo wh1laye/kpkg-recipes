@@ -1,0 +1,20 @@
+PACKAGE=libdvdnav
+VERSION=7.0.0
+DESCRIPTION="libdvdnav for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/libd/libdvdnav/libdvdnav_7.0.0.orig.tar.xz -> libdvdnav_7.0.0.orig.tar.xz"
+SHA256="a2a18f5ad36d133c74bf9106b6445806fa253b09141a46392550394b647b221e"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libdvdread"
+RDEPEND="libs/libdvdread system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

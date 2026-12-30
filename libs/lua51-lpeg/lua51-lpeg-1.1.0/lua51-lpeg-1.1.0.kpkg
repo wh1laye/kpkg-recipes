@@ -1,0 +1,21 @@
+PACKAGE=lua51-lpeg
+VERSION=1.1.0
+DESCRIPTION="lua51-lpeg for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/l/lua-lpeg/lua-lpeg_1.1.0.orig.tar.gz -> lua-lpeg_1.1.0.orig.tar.gz"
+SHA256="4b155d67d2246c1ffa7ad7bc466c1ea899bbc40fef0257cc9c03cecbaed4352a"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make LUADIR=/usr/include
+}
+
+install() {
+  command install -Dm755 lpeg.so "$DESTDIR/usr/lib/lua/5.1/lpeg.so"
+  command install -Dm644 re.lua "$DESTDIR/usr/share/lua/5.1/re.lua"
+}

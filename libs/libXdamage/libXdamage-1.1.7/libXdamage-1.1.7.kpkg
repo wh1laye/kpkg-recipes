@@ -1,0 +1,22 @@
+PACKAGE=libXdamage
+VERSION=1.1.7
+DESCRIPTION="libXdamage for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libx/libxdamage/libxdamage_1.1.7.orig.tar.xz -> libxdamage_1.1.7.orig.tar.xz"
+SHA256="127067f521d3ee467b97bcb145aeba1078e2454d448e8748eb984d5b397bde24"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libX11 libs/libXfixes libs/xorgproto"
+RDEPEND="libs/libX11 libs/libXfixes libs/xorgproto system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

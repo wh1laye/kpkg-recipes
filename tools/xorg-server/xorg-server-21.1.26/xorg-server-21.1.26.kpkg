@@ -1,0 +1,22 @@
+PACKAGE=xorg-server
+VERSION=21.1.26
+DESCRIPTION="xorg-server for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/x/xorg-server/xorg-server_21.1.26.orig.tar.gz -> xorg-server_21.1.26.orig.tar.gz"
+SHA256="023f05307350a3645084353c81bfb62fe9b9afe2b5e885cabc0892ae87de1f31"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 toolchain/bison toolchain/flex libs/xorgproto libs/xtrans libs/libXau libs/libxcvt libs/libXdmcp libs/libXfont2 libs/libxkbfile libs/pixman libs/libpciaccess libs/nettle system/eudev libs/libdrm libs/mesa libs/libunwind libs/libXmu libs/libXext libs/libX11 libs/libXrender libs/libXi libs/libXpm libs/libXaw libs/libXt libs/libXtst libs/libXres libs/libXfixes libs/libXv libs/libXinerama libs/libxshmfence libs/libepoxy libs/libxcb libs/xcb-util-renderutil libs/xcb-util libs/xcb-util-image libs/xcb-util-wm libs/xcb-util-keysyms libs/xkeyboard-config tools/setxkbmap system/dbus"
+RDEPEND="libs/xorgproto libs/xtrans libs/libXau libs/libxcvt libs/libXdmcp libs/libXfont2 libs/libxkbfile libs/pixman libs/libpciaccess libs/nettle system/eudev libs/libdrm libs/mesa libs/libunwind libs/libXmu libs/libXext libs/libX11 libs/libXrender libs/libXi libs/libXpm libs/libXaw libs/libXt libs/libXtst libs/libXres libs/libXfixes libs/libXv libs/libXinerama libs/libxshmfence libs/libepoxy libs/libxcb libs/xcb-util-renderutil libs/xcb-util libs/xcb-util-image libs/xcb-util-wm libs/xcb-util-keysyms libs/xkeyboard-config tools/setxkbmap system/dbus system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

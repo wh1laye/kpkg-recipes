@@ -1,0 +1,21 @@
+PACKAGE=openal
+VERSION=1.25.2
+DESCRIPTION="openal for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/o/openal-soft/openal-soft_1.25.2.orig.tar.gz -> openal-soft_1.25.2.orig.tar.gz"
+SHA256="9f673b0fc7b3cf123c21baeffb392abf20d267bb1cdf95ac49cd60a7c8005812"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/alsa-lib system/dbus libs/libmysofa system/pipewire libs/pulseaudio libs/portaudio libs/qtbase"
+RDEPEND="libs/alsa-lib system/dbus libs/libmysofa system/pipewire libs/pulseaudio libs/portaudio libs/qtbase system/glibc"
+BUILD_FLAGS="-DALSOFT_EXAMPLES=OFF"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

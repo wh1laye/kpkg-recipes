@@ -1,0 +1,20 @@
+PACKAGE=libtraceevent
+VERSION=1.9.1
+DESCRIPTION="libtraceevent for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libt/libtraceevent/libtraceevent_1.9.1.orig.tar.xz -> libtraceevent_1.9.1.orig.tar.xz"
+SHA256="073eac60dd9e19597535b037f516d32ffc2a46c15a16785127553bcf11ede2f8"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" PREFIX=/usr prefix=/usr
+}
+
+install() {
+  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+}

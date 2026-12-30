@@ -1,0 +1,20 @@
+PACKAGE=libavif
+VERSION=1.4.2
+DESCRIPTION="libavif for Kryonux"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/liba/libavif/libavif_1.4.2.orig.tar.gz -> libavif_1.4.2.orig.tar.gz"
+SHA256="2b645287340ba5a631d268b551dc2d72bd73ac33335962dd36dcdb6d8366921d"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/aom libs/dav1d libs/gdk-pixbuf libs/libjpeg-turbo libs/libpng libs/libwebp libs/libyuv system/zlib"
+RDEPEND="libs/aom libs/dav1d libs/gdk-pixbuf libs/libjpeg-turbo libs/libpng libs/libwebp libs/libyuv system/zlib system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

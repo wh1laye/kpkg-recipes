@@ -1,0 +1,20 @@
+PACKAGE=snowball
+VERSION=3.2.1
+DESCRIPTION="snowball for Kryonux"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/s/snowball/snowball_3.2.1.orig.tar.gz -> snowball_3.2.1.orig.tar.gz"
+SHA256="78f19c30ce2a3c571db1a475dadfb341ac4fd9addafc411da88db94463b665c4"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" PREFIX=/usr prefix=/usr
+}
+
+install() {
+  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+}

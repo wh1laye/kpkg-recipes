@@ -1,0 +1,20 @@
+PACKAGE=libbluray
+VERSION=1.5.0
+DESCRIPTION="libbluray for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/libb/libbluray/libbluray_1.5.0.orig.tar.xz -> libbluray_1.5.0.orig.tar.xz"
+SHA256="f676408e91a5d321abf8b8d4dfdae36205c297dab5c54c3ec519639025f474a2"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/fontconfig libs/freetype libs/libudfread libs/libxml2"
+RDEPEND="libs/fontconfig libs/freetype libs/libudfread libs/libxml2 system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

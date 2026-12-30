@@ -1,0 +1,20 @@
+PACKAGE=qt6-graphs
+VERSION=6.11.2
+DESCRIPTION="qt6-graphs for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/q/qt6-graphs/qt6-graphs_6.11.2.orig.tar.xz -> qt6-graphs_6.11.2.orig.tar.xz"
+SHA256="9f2109854afa45dd144116c11461989c411a17065c63da5068441a1200fb8b21"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja admin/cups libs/qtbase libs/qtdeclarative libs/qt6-quick3d"
+RDEPEND="admin/cups libs/qtbase libs/qtdeclarative libs/qt6-quick3d system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

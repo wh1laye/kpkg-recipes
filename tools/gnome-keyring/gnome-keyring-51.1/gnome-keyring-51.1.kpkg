@@ -1,0 +1,20 @@
+PACKAGE=gnome-keyring
+VERSION=51.1
+DESCRIPTION="gnome-keyring for Kryonux"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/gnome-keyring/gnome-keyring_51.1.orig.tar.xz -> gnome-keyring_51.1.orig.tar.xz"
+SHA256="dfe7adc5876ef0670e7eba2907799bdbb8875ce58bb4208e1a52169bd16a47ca"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja system/ca-certificates libs/docbook-xml libs/docbook-xsl libs/gcr libs/libgcrypt libs/glib libs/p11-kit system/linux-pam libs/libtasn1 network/openssh system/eudev libs/libxslt"
+RDEPEND="system/ca-certificates libs/docbook-xml libs/docbook-xsl libs/gcr libs/libgcrypt libs/glib libs/p11-kit system/linux-pam libs/libtasn1 network/openssh system/eudev libs/libxslt system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

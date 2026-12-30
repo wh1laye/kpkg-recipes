@@ -1,0 +1,22 @@
+PACKAGE=libXt
+VERSION=1.3.1
+DESCRIPTION="libXt for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libx/libxt/libxt_1.3.1.orig.tar.gz -> libxt_1.3.1.orig.tar.gz"
+SHA256="cf2212189869adb94ffd58c7d9a545a369b83d2274930bfbe148da354030b355"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libX11 libs/libSM libs/libICE libs/xorgproto"
+RDEPEND="libs/libX11 libs/libSM libs/libICE libs/xorgproto system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

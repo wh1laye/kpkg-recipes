@@ -1,0 +1,22 @@
+PACKAGE=libksba
+VERSION=1.9.2
+DESCRIPTION="libksba for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libk/libksba/libksba_1.9.2.orig.tar.bz2 -> libksba_1.9.2.orig.tar.bz2"
+SHA256="c7e7cf0fa8c556bcd80758bf2dc842bc023fd07461ea684789029db4252c1122"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libgpg-error toolchain/texinfo"
+RDEPEND="libs/libgpg-error system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

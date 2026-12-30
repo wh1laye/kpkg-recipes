@@ -1,0 +1,22 @@
+PACKAGE=libwmf
+VERSION=0.2.17
+DESCRIPTION="libwmf for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libw/libwmf/libwmf_0.2.17.orig.tar.gz -> libwmf_0.2.17.orig.tar.gz"
+SHA256="21e2d8be1d5d6ccea50947d49b5b2f5cd0eb53cf1b1100f4806cce0d2464ddab"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/freetype system/zlib libs/libX11 libs/expat libs/libjpeg-turbo libs/libpng libs/gdk-pixbuf"
+RDEPEND="libs/freetype system/zlib libs/libX11 libs/expat libs/libjpeg-turbo libs/libpng libs/gdk-pixbuf system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

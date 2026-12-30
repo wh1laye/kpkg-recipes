@@ -1,0 +1,22 @@
+PACKAGE=soundtouch
+VERSION=2.4.1
+DESCRIPTION="soundtouch for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/s/soundtouch/soundtouch_2.4.1+ds.orig.tar.xz -> soundtouch_2.4.1+ds.orig.tar.xz"
+SHA256="423f0034b05953d68904237b91ed24d8c6c1579dfae3e592ffd84bc0e2022599"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4"
+RDEPEND="system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

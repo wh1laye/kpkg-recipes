@@ -1,0 +1,22 @@
+PACKAGE=libunwind
+VERSION=1.8.3
+DESCRIPTION="libunwind for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libu/libunwind/libunwind_1.8.3.orig.tar.gz -> libunwind_1.8.3.orig.tar.gz"
+SHA256="be30d910e67f58d82e753231f1357f326a1a088acf126b21ff77e60aab19b90b"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 system/xz-utils"
+RDEPEND="system/xz-utils system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

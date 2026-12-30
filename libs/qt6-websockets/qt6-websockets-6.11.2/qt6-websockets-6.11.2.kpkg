@@ -1,0 +1,20 @@
+PACKAGE=qt6-websockets
+VERSION=6.11.2
+DESCRIPTION="qt6-websockets for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/q/qt6-websockets/qt6-websockets_6.11.2.orig.tar.xz -> qt6-websockets_6.11.2.orig.tar.xz"
+SHA256="2bfe25c383c37f7690e3c59b02c9907d2744cf8527b1f3f1fc2c785b2ff3c9a3"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/mesa system/openssl libs/vulkan-loader libs/libxcb libs/qtbase libs/qtdeclarative"
+RDEPEND="libs/mesa system/openssl libs/vulkan-loader libs/libxcb libs/qtbase libs/qtdeclarative system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

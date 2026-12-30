@@ -1,0 +1,22 @@
+PACKAGE=usbmuxd
+VERSION=1.1.1
+DESCRIPTION="usbmuxd for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/u/usbmuxd/usbmuxd_1.1.1.orig.tar.gz -> usbmuxd_1.1.1.orig.tar.gz"
+SHA256="e7ce30143e69d77fc5aa6fb0cb5f0cfcdbeff47eb1ac7fd90ac259a90de9fadd"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libusb system/eudev libs/libplist libs/libimobiledevice"
+RDEPEND="libs/libusb system/eudev libs/libplist libs/libimobiledevice system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

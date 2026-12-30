@@ -1,0 +1,20 @@
+PACKAGE=wlr-randr
+VERSION=0.5.0
+DESCRIPTION="wlr-randr for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/w/wlr-randr/wlr-randr_0.5.0.orig.tar.gz -> wlr-randr_0.5.0.orig.tar.gz"
+SHA256="01aeaf1aef220486bee0fcb0d5a5658af91ae52440f10ce44b64bd8cfe477abf"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/wayland"
+RDEPEND="libs/wayland system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

@@ -1,0 +1,20 @@
+PACKAGE=github-cli
+VERSION=2.108.0
+DESCRIPTION="github-cli for Kryonux"
+HOMEPAGE="https://github.com/cli/cli"
+LICENSE="MIT"
+SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/github-cli-2.108.0-vendored.tar.gz"
+DEPEND="toolchain/gcc toolchain/go toolchain/pkgconf"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  GOFLAGS=-mod=vendor GOPROXY=off GOCACHE="$PWD/.gocache" go build -trimpath -o _out/gh ./cmd/gh
+}
+
+install() {
+  command install -Dm755 _out/gh "$DESTDIR/usr/bin/gh"
+}

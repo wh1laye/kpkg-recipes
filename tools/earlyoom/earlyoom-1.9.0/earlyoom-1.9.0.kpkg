@@ -1,0 +1,20 @@
+PACKAGE=earlyoom
+VERSION=1.9.0
+DESCRIPTION="earlyoom for Kryonux"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/e/earlyoom/earlyoom_1.9.0.orig.tar.gz -> earlyoom_1.9.0.orig.tar.gz"
+SHA256="a3ce6be6a1a0c1da7e5403de2f87920889d21001e685dc4719f70bb52481a055"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make system/eudev"
+RDEPEND="system/eudev system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" PREFIX=/usr prefix=/usr
+}
+
+install() {
+  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+}

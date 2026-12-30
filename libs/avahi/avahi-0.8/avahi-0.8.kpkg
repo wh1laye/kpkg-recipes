@@ -1,0 +1,22 @@
+PACKAGE=avahi
+VERSION=0.8
+DESCRIPTION="avahi for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/a/avahi/avahi_0.8.orig.tar.gz -> avahi_0.8.orig.tar.gz"
+SHA256="060309d7a333d38d951bc27598c677af1796934dbd98e1024e7ad8de798fedda"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/gobject-introspection toolchain/intltool libs/libcap libs/libdaemon system/dbus libs/glib libs/gtk3 libs/pygobject toolchain/python"
+RDEPEND="libs/gobject-introspection libs/libcap libs/libdaemon system/dbus libs/glib libs/gtk3 libs/pygobject system/glibc"
+
+configure() {
+  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

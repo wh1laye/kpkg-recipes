@@ -1,0 +1,20 @@
+PACKAGE=libvdpau
+VERSION=1.5
+DESCRIPTION="libvdpau for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libv/libvdpau/libvdpau_1.5.orig.tar.bz2 -> libvdpau_1.5.orig.tar.bz2"
+SHA256="a5d50a42b8c288febc07151ab643ac8de06a18446965c7241f89b4e810821913"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libX11 libs/xorgproto libs/libXext"
+RDEPEND="libs/libX11 libs/xorgproto libs/libXext system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

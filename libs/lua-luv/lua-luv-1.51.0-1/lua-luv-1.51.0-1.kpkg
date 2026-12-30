@@ -1,0 +1,20 @@
+PACKAGE=lua-luv
+VERSION=1.51.0-1
+DESCRIPTION="lua-luv for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/l/lua-luv/lua-luv_1.51.0-1.orig.tar.xz -> lua-luv_1.51.0-1.orig.tar.xz"
+SHA256="e969f89f28e3626d86a642c6a04af6360b9b3fef7f76fd52a36996951cc04270"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/libuv"
+RDEPEND="libs/libuv system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

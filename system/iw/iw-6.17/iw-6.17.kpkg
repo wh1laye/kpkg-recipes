@@ -1,0 +1,20 @@
+PACKAGE=iw
+VERSION=6.17
+DESCRIPTION="iw for Kryonux"
+LICENSE="ISC"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/i/iw/iw_6.17.orig.tar.xz -> iw_6.17.orig.tar.xz"
+SHA256="7d182e498289ab39b257da6780d562e415377107f50358ee5b55b8cfe40b1e33"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make libs/libnl"
+RDEPEND="libs/libnl system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}" PREFIX=/usr prefix=/usr
+}
+
+install() {
+  make DESTDIR="$DESTDIR" PREFIX=/usr prefix=/usr install
+}

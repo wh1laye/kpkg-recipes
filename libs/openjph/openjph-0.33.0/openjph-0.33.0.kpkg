@@ -1,0 +1,20 @@
+PACKAGE=openjph
+VERSION=0.33.0
+DESCRIPTION="openjph for Kryonux"
+LICENSE="BSD-2-Clause"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/o/openjph/openjph_0.33.0.orig.tar.gz -> openjph_0.33.0.orig.tar.gz"
+SHA256="309d6683e9e92880381e03b8e0841f884923c721ae674d6630acc61d518b3a66"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/libtiff"
+RDEPEND="libs/libtiff system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

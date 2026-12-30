@@ -1,0 +1,20 @@
+PACKAGE=btop
+VERSION=1.4.8
+DESCRIPTION="btop for Kryonux"
+LICENSE="Apache-2.0"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/b/btop/btop_1.4.8.orig.tar.gz -> btop_1.4.8.orig.tar.gz"
+SHA256="aea0bed87518c9f9a93276c546fec235184025500c8f4c1768df25aa3013f6a7"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja"
+RDEPEND="system/glibc"
+
+configure() {
+  cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
+}
+
+build() {
+  cmake --build _build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" cmake --install _build
+}

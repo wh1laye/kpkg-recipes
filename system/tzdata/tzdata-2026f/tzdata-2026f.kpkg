@@ -1,0 +1,22 @@
+PACKAGE=tzdata
+VERSION=2026f
+DESCRIPTION="tzdata for Kryonux"
+LICENSE="LicenseRef-public-domain"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/t/tzdata/tzdata_2026f.orig.tar.gz -> tzdata_2026f.orig.tar.gz"
+SHA256="01b4a91cec5167ed48c11e8ab78f2048cead78ce94b0cafcad0ae8c5a3044d3d"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  mkdir -p "$DESTDIR/usr/share/zoneinfo"
+  for f in africa antarctica asia australasia europe northamerica southamerica etcetera backward factory; do zic -d "$DESTDIR/usr/share/zoneinfo" "$f"; done
+  cp iso3166.tab zone.tab zone1970.tab leapseconds "$DESTDIR/usr/share/zoneinfo/"
+}

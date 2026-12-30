@@ -1,0 +1,20 @@
+PACKAGE=gvfs
+VERSION=1.62.0
+DESCRIPTION="gvfs for Kryonux"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/gvfs/gvfs_1.62.0.orig.tar.xz -> gvfs_1.62.0.orig.tar.xz"
+SHA256="dd8e6c255fd3bed5eeb190b59027c88b38e63c1be0932ddce9cfeb48f3c43d0f"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gsettings-desktop-schemas libs/libarchive libs/avahi network/bluez libs/libbluray libs/libcap system/dbus libs/expat libs/fuse3 libs/gcr libs/libgcrypt libs/glib libs/gnome-online-accounts libs/libgudev libs/libimobiledevice toolchain/libtool libs/libmtp libs/libplist system/polkit libs/libsecret libs/libsoup system/udisks2 libs/libusb libs/libxml2 network/openssh system/eudev"
+RDEPEND="libs/gsettings-desktop-schemas libs/libarchive libs/avahi network/bluez libs/libbluray libs/libcap system/dbus libs/expat libs/fuse3 libs/gcr libs/libgcrypt libs/glib libs/gnome-online-accounts libs/libgudev libs/libimobiledevice libs/libmtp libs/libplist system/polkit libs/libsecret libs/libsoup system/udisks2 libs/libusb libs/libxml2 network/openssh system/eudev system/glibc"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}
