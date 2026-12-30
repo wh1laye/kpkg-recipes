@@ -1,0 +1,6 @@
+key=7ab71a930a6dcc7c9319754811a46302a7e141ffe3cbe4b5f7f2923c6a5984eb
+sha256=d19fc542a890bb605a450388737bce7ae03d55d3b614ebf47b245feef9c3f78d
+package=libs/libva-2.24.1
+arch=x86_64
+parts=1
+file=libs-libva-2.24.1-7ab71a930a6dcc7c.kpkbin
