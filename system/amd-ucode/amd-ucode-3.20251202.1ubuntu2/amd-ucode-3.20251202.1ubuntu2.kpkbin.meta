@@ -1,0 +1,6 @@
+key=cb2602a17ba268acd6ca67d37cfe4f190cd9f3099f2f8fa2389d706bdcee7621
+sha256=28fde28b4cd614c99f5dae222abc3112d86ebc6f2f68cd344c57c24ba7a16cb1
+package=system/amd-ucode-3.20251202.1ubuntu2
+arch=x86_64
+parts=1
+file=system-amd-ucode-3.20251202.1ubuntu2-cb2602a17ba268ac.kpkbin
