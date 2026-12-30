@@ -1,0 +1,6 @@
+key=645e73ca1ea04b66b75265388435a0767ad759c005f56b46a04976839f9bad9c
+sha256=3a9c4027176bb9e0b28eb483ece8a5dae924b5484f6a39bc6cb8c3a74495859f
+package=tools/shfmt-3.15.0
+arch=x86_64
+parts=1
+file=tools-shfmt-3.15.0-645e73ca1ea04b66.kpkbin
