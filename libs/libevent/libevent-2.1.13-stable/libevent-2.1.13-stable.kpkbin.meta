@@ -1,0 +1,6 @@
+key=0e1894c71f3e3c8bf0b7ad3b3108d0def80aefb6d1c89e498029376e8fc2e557
+sha256=7813fe96b14bcef5b9c8df0bb9371be471cc97c75c796bf396df7979eacc69e4
+package=libs/libevent-2.1.13-stable
+arch=x86_64
+parts=1
+file=libs-libevent-2.1.13-stable-0e1894c71f3e3c8b.kpkbin
