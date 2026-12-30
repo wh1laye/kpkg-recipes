@@ -1,0 +1,6 @@
+key=8e0bd1c35a6c0c3c8a5da5b6996b7b2ecd47e9b0bfada3fabacd79e3190ee0db
+sha256=525bffd7c1060840a0e405500026bd3c39805f4ca02accd3a5b99f2277c656f2
+package=libs/jansson-2.15.1
+arch=x86_64
+parts=1
+file=libs-jansson-2.15.1-8e0bd1c35a6c0c3c.kpkbin
