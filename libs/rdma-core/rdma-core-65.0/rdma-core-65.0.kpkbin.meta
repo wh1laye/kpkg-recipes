@@ -1,0 +1,6 @@
+key=591212f3379ac96cfd787adfa6eddcbfae3a2cb706e8da7ef4f93b027b28e221
+sha256=b7de7b8d51701a7653bc081cadd3324406bfdad49e356e6953b6413a03b71c38
+package=libs/rdma-core-65.0
+arch=x86_64
+parts=1
+file=libs-rdma-core-65.0-591212f3379ac96c.kpkbin
