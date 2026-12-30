@@ -1,0 +1,6 @@
+key=7886dbab10766ba83876be7a8d18167d92c4a223e5e0b6bc83717f160ec5ba63
+sha256=33b1ed1336bb6db8773396a499c7eb54f3ebf8ec82128e55338a3a85733a4ed5
+package=libs/numactl-2.0.19
+arch=x86_64
+parts=1
+file=libs-numactl-2.0.19-7886dbab10766ba8.kpkbin
