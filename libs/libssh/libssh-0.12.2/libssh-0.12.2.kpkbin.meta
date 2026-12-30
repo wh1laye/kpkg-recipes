@@ -1,0 +1,6 @@
+key=ca41c0a469cc4b79c0a24609cb58f1166315953e289c89719ec5119935a3b847
+sha256=b94bb6489f2f303c2d91f5abc5386d1ee1b3b943e1d57bbf99100d009deedd5e
+package=libs/libssh-0.12.2
+arch=x86_64
+parts=1
+file=libs-libssh-0.12.2-ca41c0a469cc4b79.kpkbin
