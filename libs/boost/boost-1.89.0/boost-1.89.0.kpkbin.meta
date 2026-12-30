@@ -1,0 +1,6 @@
+key=178d891c792296edb8110630ce37a297764e0106c66e06b745e5553cbaba98da
+sha256=60a57ae2b917d06be10c0de2f4412ad64e6aea50a6f1de8d1dac853d9ef7227e
+package=libs/boost-1.89.0
+arch=x86_64
+parts=1
+file=libs-boost-1.89.0-178d891c792296ed.kpkbin
