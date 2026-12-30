@@ -1,0 +1,6 @@
+key=76d88ca2ffb400486ab4359f5790008fcbeab622067d26455288384449d7fe74
+sha256=094aacd3bb52b3232bf404376edb0054b9459d8d49b6271778d64554e7c0c543
+package=tools/ast-grep-0.51.4
+arch=x86_64
+parts=1
+file=tools-ast-grep-0.51.4-76d88ca2ffb40048.kpkbin
