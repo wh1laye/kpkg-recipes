@@ -1,0 +1,6 @@
+key=abc2f0bbcd6f92ea505110401b20d5a5e265e32c32fbe09caf8bc45c8f2d9124
+sha256=8f0b03f138ba9ce0d0f0dfc68a9da1ea079a38308b409f43e02a7e33d61dda3b
+package=tools/gpu-screen-recorder-6.1.7
+arch=x86_64
+parts=1
+file=tools-gpu-screen-recorder-6.1.7-abc2f0bbcd6f92ea.kpkbin
