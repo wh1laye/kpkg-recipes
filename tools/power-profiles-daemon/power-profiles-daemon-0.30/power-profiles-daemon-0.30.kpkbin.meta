@@ -1,0 +1,6 @@
+key=59b24e5e16a2a3c777e63e58909c935395913003c861f2cccd1a43cea13a4b65
+sha256=48b95a0227d367f14727de3c51369dc23ed7cc4e1383ee07571074a6f3866db9
+package=tools/power-profiles-daemon-0.30
+arch=x86_64
+parts=1
+file=tools-power-profiles-daemon-0.30-59b24e5e16a2a3c7.kpkbin
