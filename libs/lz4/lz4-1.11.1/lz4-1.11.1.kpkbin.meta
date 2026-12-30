@@ -1,0 +1,6 @@
+key=ab34e1758c719f97d8946a28bebc201a2b4d1c2a10cddb437661daf940b84235
+sha256=3e43680e39deaeb31d87b252baa9af8ac6a4202cb56c5b4f54f8397b68143145
+package=libs/lz4-1.11.1
+arch=x86_64
+parts=1
+file=libs-lz4-1.11.1-ab34e1758c719f97.kpkbin
