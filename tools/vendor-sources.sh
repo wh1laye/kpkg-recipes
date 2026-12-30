@@ -30,7 +30,7 @@ for name in cargo-c librsvg glycin; do
         curl -fsSL --retry 3 "https://archive.ubuntu.com/ubuntu/pool/main/libr/librsvg/librsvg_$ver.orig.tar.xz" | tar xJ -C "$work/$name-$ver" --strip-components=1
       fi
       (cd "$work/$name-$ver" && mkdir -p .cargo && cargo vendor --locked vendor > .cargo/config.toml)
-      tar -C "$work" --sort=name --owner=0 --group=0 --mtime=@0 -cf - "$name-$ver" | gzip -n > "$work/$asset"
+      { tar -C "$work" --sort=name --owner=0 --group=0 --mtime=@0 -cf - "$name-$ver" || [ "$?" = 1 ]; } | gzip -n > "$work/$asset"
       gh release view vendor >/dev/null 2>&1 || gh release create vendor --title vendor --notes "Vendored source archives"
       gh release upload vendor "$work/$asset"
     fi
@@ -82,7 +82,7 @@ vend() {
         git) [ ! -f "$dir/meson.build" ] || (cd "$dir" && { command -v meson >/dev/null || pip install --break-system-packages -q meson; } && meson subprojects download) ;;
       esac
       find "$dir" -name .git -prune -exec rm -rf {} +
-      tar -C "$work" --sort=name --owner=0 --group=0 --mtime=@0 -cf - "$name-$ver" | gzip -n > "$work/$asset"
+      { tar -C "$work" --sort=name --owner=0 --group=0 --mtime=@0 -cf - "$name-$ver" || [ "$?" = 1 ]; } | gzip -n > "$work/$asset"
       gh release view vendor >/dev/null 2>&1 || gh release create vendor --title vendor --notes "Vendored source archives"
       gh release upload vendor "$work/$asset"
       rm -rf "$dir"
