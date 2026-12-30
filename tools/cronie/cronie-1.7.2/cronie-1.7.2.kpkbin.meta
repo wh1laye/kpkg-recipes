@@ -1,0 +1,6 @@
+key=b39f7367fd4416f33e1a10a0d537748037a181487931ab2a4cb8d2bbb5711449
+sha256=f813a6faa6b7ae718a43d0c9ad7d19d45801d99fbde6175cb47cbfb4780edb4d
+package=tools/cronie-1.7.2
+arch=x86_64
+parts=1
+file=tools-cronie-1.7.2-b39f7367fd4416f3.kpkbin
