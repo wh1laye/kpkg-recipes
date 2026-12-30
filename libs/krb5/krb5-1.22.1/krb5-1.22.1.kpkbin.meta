@@ -1,0 +1,6 @@
+key=881e5c0230a85043c293223bd5ac7016a73cb7c7c86dbc32a0714ee518be1416
+sha256=bcc611718ec9be72b6d3cd4a623aa7128c365ec15ed6936439fa960dc7fbcd1b
+package=libs/krb5-1.22.1
+arch=x86_64
+parts=1
+file=libs-krb5-1.22.1-881e5c0230a85043.kpkbin
