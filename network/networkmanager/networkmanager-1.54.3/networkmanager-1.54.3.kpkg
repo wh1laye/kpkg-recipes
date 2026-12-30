@@ -6,7 +6,7 @@ SRC_URI="https://github.com/NetworkManager/NetworkManager/archive/refs/tags/1.54
 SHA256="16c1e954a8598a0afc71c9936a7e4f0ad949522438d96fec63aa1abb6f2207fe"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf libs/glib system/dbus system/eudev libs/libndp system/util-linux libs/gobject-introspection libs/glib-gir libs/pygobject"
 RDEPEND="libs/glib system/dbus system/eudev libs/libndp system/util-linux system/glibc libs/gobject-introspection libs/glib-gir"
-BUILD_FLAGS="-Dsystemdsystemunitdir=no -Dsystemd_journal=false -Dsession_tracking=no -Dpolkit=false -Dmodem_manager=false -Dppp=false -Dovs=false -Dselinux=false -Dqt=false -Dintrospection=true -Dvapi=false -Ddocs=false -Dtests=no -Dnmtui=false -Dcrypto=null -Dlibaudit=no -Diwd=false -Dteamdctl=false -Debpf=false -Dnm_cloud_setup=false -Dlibpsl=false -Dconcheck=false -Dnbft=false -Dman=false"
+BUILD_FLAGS="-Dsystemdsystemunitdir=no -Dsystemd_journal=false -Dsession_tracking=no -Dpolkit=false -Dmodem_manager=false -Dppp=false -Dovs=false -Dselinux=false -Dqt=false -Dintrospection=true -Dvapi=false -Ddocs=false -Dtests=no -Dnmtui=false -Dcrypto=null -Dlibaudit=no -Diwd=false -Dteamdctl=false -Debpf=false -Dnm_cloud_setup=false -Dlibpsl=false -Dconcheck=false -Dnbft=false"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}

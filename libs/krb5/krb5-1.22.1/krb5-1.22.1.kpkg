@@ -2,14 +2,15 @@ PACKAGE=krb5
 VERSION=1.22.1
 DESCRIPTION="MIT Kerberos network authentication"
 LICENSE="MIT"
-SRC_URI="https://kerberos.org/dist/krb5/1.22/krb5-1.22.1.tar.gz"
-SHA256="1a8832b8cad923ebbf1394f67e2efcf41e3a49f460285a66e35adec8fa0053af"
-DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf toolchain/bison system/openssl"
+SRC_URI="https://github.com/krb5/krb5/archive/refs/tags/krb5-1.22.1-final.tar.gz -> krb5-1.22.1.tar.gz"
+SHA256="d7dd1ded54c1c2d3381da4a266935feda6ba6398155720df27e2975bd5a39239"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf toolchain/bison toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 system/openssl"
 RDEPEND="system/openssl system/glibc"
 BUILD_FLAGS="--disable-rpath"
 
 configure() {
   cd src
+  autoreconf -fi
   ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var/lib --runstatedir=/run ${BUILD_FLAGS}
 }
 
