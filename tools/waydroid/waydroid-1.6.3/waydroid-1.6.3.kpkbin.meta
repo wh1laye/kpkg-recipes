@@ -1,6 +1,6 @@
-key=04f8eebd1461abb5cec6fd030cdf293880d606b31bee58891a57eb25a1d22eca
-sha256=30530fa575d7d1e13c51bc648816ee1b5e0fdabe1342b14bdb718490a7691272
+key=cd4265fda13efb4589c1d23469d24af019ee20059fc8a1a1960942daaef3d2f6
+sha256=773925e97616d68ce2c2d2048a2c2b2afd25e7164efb11b9b9790805ba334ca9
 package=tools/waydroid-1.6.3
 arch=x86_64
 parts=1
-file=tools-waydroid-1.6.3-04f8eebd1461abb5.kpkbin
+file=tools-waydroid-1.6.3-cd4265fda13efb45.kpkbin
