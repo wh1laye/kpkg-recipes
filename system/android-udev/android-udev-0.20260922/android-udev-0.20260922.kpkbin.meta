@@ -1,0 +1,6 @@
+key=1625f83cd7fdb727afe1e5d418bc19854f5438afb7ffb90700e2d32932340e08
+sha256=f9c1c16774f3bfae7dd247f74f1d45651e2952c344c2642220dc31fda399f989
+package=system/android-udev-0.20260922
+arch=x86_64
+parts=1
+file=system-android-udev-0.20260922-1625f83cd7fdb727.kpkbin
