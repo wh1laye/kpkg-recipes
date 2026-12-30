@@ -4,9 +4,9 @@ DESCRIPTION="Online accounts client library"
 LICENSE="LGPL-2.0-or-later"
 SRC_URI="https://github.com/GNOME/gnome-online-accounts/archive/refs/tags/3.56.0.tar.gz -> gnome-online-accounts-3.56.0.tar.gz"
 SHA256="4ea45d437f0f68dd53924631b192499a99a9f7a918352877b55402bb4ccb80cb"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/gettext libs/glib system/dbus libs/gtk3"
-RDEPEND="libs/glib system/dbus system/glibc"
-BUILD_FLAGS="-Dgoabackend=false -Dintrospection=false -Dvapi=false -Dman=false -Ddocumentation=false"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/gettext libs/glib system/dbus libs/gtk3 libs/gtk4 libs/libadwaita libs/json-glib libs/libsecret libs/libsoup libs/libxml2 libs/librest"
+RDEPEND="libs/glib system/dbus system/glibc libs/gtk4 libs/libadwaita libs/json-glib libs/libsecret libs/libsoup libs/libxml2 libs/librest"
+BUILD_FLAGS="-Dgoabackend=true -Dkerberos=false -Dintrospection=false -Dvapi=false -Dman=false -Ddocumentation=false"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}

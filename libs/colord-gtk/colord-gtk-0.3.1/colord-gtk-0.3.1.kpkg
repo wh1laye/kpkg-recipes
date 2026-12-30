@@ -1,0 +1,21 @@
+PACKAGE=colord-gtk
+VERSION=0.3.1
+DESCRIPTION="GTK integration for colord"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://github.com/hughsie/colord-gtk/archive/refs/tags/0.3.1.tar.gz -> colord-gtk-0.3.1.tar.gz"
+SHA256="9cfb3aa8958dc3fad6c74a7e2e967d182a355a24bea2c6dfb32c4fba87228f7e"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/gettext libs/glib system/colord libs/gtk4"
+RDEPEND="libs/glib system/colord libs/gtk4 system/glibc"
+BUILD_FLAGS="-Dgtk2=false -Dgtk3=false -Dintrospection=false -Dvapi=false -Dtests=false -Dman=false -Ddocs=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

@@ -4,6 +4,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Added `libgtop`, `nettle`, `libtasn1`, `gnutls`, `krb5`, `colord-gtk` and `librest`, updated `networkmanager` to 1.54.3 and built `gnome-control-center` without UDisks
 - Fixed the `mutter`, `gnome-shell`, `plasma-workspace` and `plasma-desktop` builds without `rst2man` and X11 and vendored `libshew`, enabled introspection in `polkit` and `networkmanager`
 - `gnome-session` is now an OpenRC launcher because upstream requires `systemd`, `gnome-shell` builds without the calendar server, and `mutter`, `gnome-control-center` and `plasma-workspace` got missing dependencies
 - Disabled bash completion in `mutter` and IBus in `gnome-control-center`

@@ -1,0 +1,20 @@
+PACKAGE=gnutls
+VERSION=3.8.12
+DESCRIPTION="TLS protocol library"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/gnutls-3.8.12.tar.xz"
+DEPEND="toolchain/gcc toolchain/make toolchain/pkgconf libs/nettle libs/libtasn1 libs/gmp"
+RDEPEND="libs/nettle libs/libtasn1 libs/gmp system/glibc"
+BUILD_FLAGS="--disable-static --disable-doc --disable-tests --disable-guile --with-included-unistring --without-p11-kit --without-idn --without-brotli --without-zstd --without-zlib --without-tpm --without-tpm2 --with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

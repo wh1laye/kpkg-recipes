@@ -1,0 +1,21 @@
+PACKAGE=librest
+VERSION=0.10.2
+DESCRIPTION="RESTful web service client library"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://github.com/GNOME/librest/archive/refs/tags/0.10.2.tar.gz -> librest-0.10.2.tar.gz"
+SHA256="adef677ecdbe16f94906f59f07519938a82a207b8c019e37f2d68463f94a464d"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja toolchain/gettext libs/glib libs/libsoup libs/json-glib libs/libxml2"
+RDEPEND="libs/glib libs/libsoup libs/json-glib libs/libxml2 system/glibc"
+BUILD_FLAGS="-Dintrospection=false -Dvapi=false -Dexamples=false -Dgtk_doc=false -Dtests=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --buildtype=release ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}
