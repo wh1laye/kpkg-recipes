@@ -1,0 +1,6 @@
+key=f768984d9649dc3a8cdadc8520bb27f9347d02283f5aae6750e884c5f1ecf81a
+sha256=5bba6454a8feda0292f8b995bf3731da5dc08e3654765087d2b4a3495a48914c
+package=tools/libva-utils-2.23.0
+arch=x86_64
+parts=1
+file=tools-libva-utils-2.23.0-f768984d9649dc3a.kpkbin
