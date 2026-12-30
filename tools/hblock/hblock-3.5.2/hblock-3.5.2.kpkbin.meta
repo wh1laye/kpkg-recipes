@@ -1,0 +1,6 @@
+key=e39c28305bef40edf20954a35a334124f6b4edeb080cc9b29d1367bac6f740cb
+sha256=8640f9ad88a99a150d3d6db13536b6ca12fee03c35d1061a9761f68d6e145e46
+package=tools/hblock-3.5.2
+arch=x86_64
+parts=1
+file=tools-hblock-3.5.2-e39c28305bef40ed.kpkbin
