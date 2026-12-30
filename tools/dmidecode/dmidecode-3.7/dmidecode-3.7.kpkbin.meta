@@ -1,0 +1,6 @@
+key=7c7dd511b0c68845cf77395ec4310d024f3bb8c147007631ed8acc04fcf55d09
+sha256=86e56320e891bc2965291f21ef77bfcae33218f70ef32ac823ac48a02b342c45
+package=tools/dmidecode-3.7
+arch=x86_64
+parts=1
+file=tools-dmidecode-3.7-7c7dd511b0c68845.kpkbin
