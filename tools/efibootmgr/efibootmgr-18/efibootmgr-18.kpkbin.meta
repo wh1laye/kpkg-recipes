@@ -1,0 +1,6 @@
+key=e18d36d8052bbdf9516cf006aae784d5e6d6999d0e801603d2ddb555002b61a9
+sha256=2c75ce053ad380455f29715244ca10d9603a9b7ad1529dfa6e60471ae67d020c
+package=tools/efibootmgr-18
+arch=x86_64
+parts=1
+file=tools-efibootmgr-18-e18d36d8052bbdf9.kpkbin
