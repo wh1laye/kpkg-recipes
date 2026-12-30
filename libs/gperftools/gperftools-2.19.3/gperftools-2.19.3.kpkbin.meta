@@ -1,0 +1,6 @@
+key=f13f4b8f1e3d486f44e62f734701129467141086d01ff152865a5a55c61829c9
+sha256=eb2808538e6827f167e3ec5b40e911421487abd9b64cf9ea53b337457feef0f2
+package=libs/gperftools-2.19.3
+arch=x86_64
+parts=1
+file=libs-gperftools-2.19.3-f13f4b8f1e3d486f.kpkbin
