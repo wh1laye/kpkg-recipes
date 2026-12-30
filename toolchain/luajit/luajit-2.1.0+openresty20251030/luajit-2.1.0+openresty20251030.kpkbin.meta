@@ -1,0 +1,6 @@
+key=ae1dc0ce26b24750e908ed7714504fd3f008ab7fe5daa06c17e9ce77c1a9158e
+sha256=cd5c11b355ad9cbb1340f4aaf293c7a5d608af41fb4bb088b56f37a9f0d98ee1
+package=toolchain/luajit-2.1.0+openresty20251030
+arch=x86_64
+parts=1
+file=toolchain-luajit-2.1.0_openresty20251030-ae1dc0ce26b24750.kpkbin
