@@ -1,0 +1,6 @@
+key=17a0567ff3311ac487e3ad7b8585d1d4032c24acb92f2bb4fb427099c61fe780
+sha256=8b907420b9a5faec2aed52bbf3e8f919ce4b6ae17ddd84e5bcd3c2109bb459b4
+package=libs/libbpf-1.8.0
+arch=x86_64
+parts=1
+file=libs-libbpf-1.8.0-17a0567ff3311ac4.kpkbin
