@@ -1,0 +1,6 @@
+key=9e369abb7e108155a9140c8c9a61b6110c6c14ec1711ace1840c5bea8e6495b7
+sha256=52c868abb2b242ea58e17ce6bf510c18dbe37e94bb640432312a3aa872fee6e9
+package=libs/libpciaccess-0.19
+arch=x86_64
+parts=1
+file=libs-libpciaccess-0.19-9e369abb7e108155.kpkbin
