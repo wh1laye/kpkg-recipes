@@ -1,0 +1,6 @@
+key=1812815bff2711eb2c02fd2633ce55d34d45fc82b09bfdd3bade1c9466657f9d
+sha256=dd51004198a3765581cf08dc23c01c99fb469db12f66f9f596e770990ccbb1a2
+package=libs/fftw-3.3.11
+arch=x86_64
+parts=1
+file=libs-fftw-3.3.11-1812815bff2711eb.kpkbin
