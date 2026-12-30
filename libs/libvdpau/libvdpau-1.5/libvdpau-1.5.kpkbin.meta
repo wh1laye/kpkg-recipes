@@ -1,0 +1,6 @@
+key=608742e07b0de4d6e591e0be5da68d9b1027b8193728dafd00f1c0cc4a74ed8e
+sha256=0a92ca54a00acc0708058fb2f4ce4c996fc0cc1e78d803a9760011bb9da16d8e
+package=libs/libvdpau-1.5
+arch=x86_64
+parts=1
+file=libs-libvdpau-1.5-608742e07b0de4d6.kpkbin
