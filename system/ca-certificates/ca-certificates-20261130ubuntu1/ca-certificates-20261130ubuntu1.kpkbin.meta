@@ -1,0 +1,6 @@
+key=8e213066f0ef90aef4476fa08c9f1adb7c18ff45cfae3a70d8380b73ffb8e510
+sha256=73308bfe2e5911e1dcd9eea11f8ad94f93f3a79377a15a6980ebcda5cf660d55
+package=system/ca-certificates-20261130ubuntu1
+arch=x86_64
+parts=1
+file=system-ca-certificates-20261130ubuntu1-8e213066f0ef90ae.kpkbin
