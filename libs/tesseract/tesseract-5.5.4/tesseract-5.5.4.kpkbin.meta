@@ -1,0 +1,6 @@
+key=6f1c409525aab9831e1e8c2ee4edeeab4e894dadaeac9928eb64567820bc9409
+sha256=3283b88c380d6ebf84ffb06c510ae9e1187f8238940201712dd339476c19cf01
+package=libs/tesseract-5.5.4
+arch=x86_64
+parts=1
+file=libs-tesseract-5.5.4-6f1c409525aab983.kpkbin
