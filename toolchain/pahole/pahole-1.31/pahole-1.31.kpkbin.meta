@@ -1,0 +1,6 @@
+key=b8eccd4a634437344b8df45a71b88a85d602f32a19d62d2ceb0718df301e84a4
+sha256=58de45ed7f6f2b3d6f2ba327dbb5d37abc98d25f7578a07477b9383ea96151fa
+package=toolchain/pahole-1.31
+arch=x86_64
+parts=1
+file=toolchain-pahole-1.31-b8eccd4a63443734.kpkbin
