@@ -1,0 +1,6 @@
+key=e78ca5a50565a9fe887e0648c80e791a55d2e840708f3f40f5669f62a8cd5a32
+sha256=86f7379e52ff578d0299a9993d204110e100db959050ce363cdef148fb693b61
+package=libs/gstreamer-1.28.10
+arch=x86_64
+parts=1
+file=libs-gstreamer-1.28.10-e78ca5a50565a9fe.kpkbin
