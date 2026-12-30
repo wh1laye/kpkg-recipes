@@ -1,0 +1,6 @@
+key=d6710910622fbc25c042e1484b101f8dccd71c91590745b559eb48e3baad4ad4
+sha256=8b380f3d282462b05f3bfb87b94c045de022cec10b25b5f62d4f9a6dab1b249e
+package=tools/profile-sync-daemon-8.1
+arch=x86_64
+parts=1
+file=tools-profile-sync-daemon-8.1-d6710910622fbc25.kpkbin
