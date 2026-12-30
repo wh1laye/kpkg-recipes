@@ -1,0 +1,6 @@
+key=9e42b0c72129bae9a057a67e9a370a3692f473145f6262f7fca985b48b90ec3c
+sha256=2932f93a810eaa81ae26fe4fb17daf91b36b2dcfd3e5c2d5954498ed00241f38
+package=system/pinentry-1.3.3
+arch=x86_64
+parts=1
+file=system-pinentry-1.3.3-9e42b0c72129bae9.kpkbin
