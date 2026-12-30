@@ -1,0 +1,6 @@
+key=c1d7b7dcc22ebf875817aa4562775f42d0028cbf8c15013b1eed8d39dfab039d
+sha256=7a0a1420ea67726ed1650e19820645649259c6832f0ac96dd49188262bfab175
+package=system/tzdata-2026f
+arch=x86_64
+parts=1
+file=system-tzdata-2026f-c1d7b7dcc22ebf87.kpkbin
