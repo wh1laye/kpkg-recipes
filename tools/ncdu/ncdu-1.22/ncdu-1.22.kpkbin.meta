@@ -1,0 +1,6 @@
+key=d1f9c17cec0e3291e14cb8abb335427be0e14378048d8831925772cdb16dc6fb
+sha256=7648a508a355e17b44fdc63d911fcf6d2abca864b9c0c01223e1c28f14ae8db3
+package=tools/ncdu-1.22
+arch=x86_64
+parts=1
+file=tools-ncdu-1.22-d1f9c17cec0e3291.kpkbin
