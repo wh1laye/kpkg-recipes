@@ -1,0 +1,6 @@
+key=f8d54df66ddf776a4ba78aa2dd60412b828b1e811961280feb25745d12c61d1b
+sha256=8a395705ae22386359ef811802fe5aa5f455e639e45ab79abcd60fe04477d244
+package=libs/libgc-8.2.12
+arch=x86_64
+parts=1
+file=libs-libgc-8.2.12-f8d54df66ddf776a.kpkbin
