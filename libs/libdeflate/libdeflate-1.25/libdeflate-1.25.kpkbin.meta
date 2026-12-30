@@ -1,0 +1,6 @@
+key=8bd063f1bdef1a5bd2cd24ff00ae00d3d53da404ad97798850f422f537a9f7fc
+sha256=3733a1d7e9fc8f1fe75410a1e071832cab2e054ec3ac914016973e70ee3b2d1c
+package=libs/libdeflate-1.25
+arch=x86_64
+parts=1
+file=libs-libdeflate-1.25-8bd063f1bdef1a5b.kpkbin
