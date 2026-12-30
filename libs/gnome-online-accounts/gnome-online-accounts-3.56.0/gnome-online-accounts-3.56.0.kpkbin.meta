@@ -1,6 +1,6 @@
-key=56e4964d0d49b5ec4cb85ab4fc512ec85792f6e545d627735e85d0aa1372b714
-sha256=db0dc9c7197d8524ac2f692e277f3e258c48f14983d2746e29105ee06ebe4b03
+key=929c477b7efe29569749ac69bf399312cb36f74b21607c54c677ec65a5b49595
+sha256=971f33f61415eec82b47337dfbdd5fa0876a30d5f8594e15afa06266a527f2c9
 package=libs/gnome-online-accounts-3.56.0
 arch=x86_64
 parts=1
-file=libs-gnome-online-accounts-3.56.0-56e4964d0d49b5ec.kpkbin
+file=libs-gnome-online-accounts-3.56.0-929c477b7efe2956.kpkbin
