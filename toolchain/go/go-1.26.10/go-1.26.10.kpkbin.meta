@@ -1,0 +1,6 @@
+key=7eacd703121d6b404c702df8ab4a1dde7ee686671505c11fb80206a974c0de62
+sha256=7427373afa5e24e446a8813a7c5a786b2387da82bc9affcfca76c680c2a2a89c
+package=toolchain/go-1.26.10
+arch=x86_64
+parts=1
+file=toolchain-go-1.26.10-7eacd703121d6b40.kpkbin
