@@ -1,0 +1,6 @@
+key=04f1fc8db927f7a4805e6ed1800065a218e4462a9a4bed499d7fac4c1a221c68
+sha256=4969d6f888e458b40a264bbea2a21c7f9cdffb9c8fb449b2365c0fdcdc04d8fc
+package=tools/git-delta-0.26.3
+arch=x86_64
+parts=1
+file=tools-git-delta-0.26.3-04f1fc8db927f7a4.kpkbin
