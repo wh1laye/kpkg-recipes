@@ -1,0 +1,6 @@
+key=cf2167a81b5d6726f705abce1882dcd4d1e607d7ad515c9a41bb311f8925dedf
+sha256=7911bd224239d84752358429a9a65a1e789b768c277b0364db5f21a0279b62da
+package=libs/xxhash-0.8.3
+arch=x86_64
+parts=1
+file=libs-xxhash-0.8.3-cf2167a81b5d6726.kpkbin
