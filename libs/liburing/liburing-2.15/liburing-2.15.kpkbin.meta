@@ -1,0 +1,6 @@
+key=019e500f53c2d00ceb1c25067835a860b7e9aea40aa5618323f2ff34574cdbf3
+sha256=b5d1769767b2afbe326cf4ef00449b747aa61732bb7045c65d07bfae4dd84667
+package=libs/liburing-2.15
+arch=x86_64
+parts=1
+file=libs-liburing-2.15-019e500f53c2d00c.kpkbin
