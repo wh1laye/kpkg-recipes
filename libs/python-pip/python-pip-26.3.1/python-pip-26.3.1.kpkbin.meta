@@ -1,0 +1,6 @@
+key=cb6d2ad3db7a8495b92e2e6c350afc94bdbb49a749abfe885c32953d1ffe2313
+sha256=660a3fc1580e79dc3c210f98bb3198720537821d7d0307ff5f48217a1c0966db
+package=libs/python-pip-26.3.1
+arch=x86_64
+parts=1
+file=libs-python-pip-26.3.1-cb6d2ad3db7a8495.kpkbin
