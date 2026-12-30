@@ -1,0 +1,6 @@
+key=279fd5692d1b8690509518f7e6f314279372b42fdff351ec0b947bfab0598e10
+sha256=77f8077c88fe8a2b4fe9174489a0dbd4f31b6ab3685be995c92e21190aa6e729
+package=libs/libusbredir-0.15.0
+arch=x86_64
+parts=1
+file=libs-libusbredir-0.15.0-279fd5692d1b8690.kpkbin
