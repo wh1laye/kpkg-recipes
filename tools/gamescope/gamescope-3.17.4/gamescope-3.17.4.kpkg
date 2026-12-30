@@ -4,6 +4,7 @@ DESCRIPTION="gamescope for Kryonux"
 HOMEPAGE="https://github.com/ValveSoftware/gamescope"
 LICENSE="BSD-2-Clause"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/gamescope-3.17.4-vendored.tar.gz"
+SHA256="3cd9a2944b7d60d72e41c2abc3228d9a36b78a6f887bdb1659807bc07cfb0f05"
 DEPEND="toolchain/gcc toolchain/meson toolchain/ninja toolchain/pkgconf toolchain/cmake libs/wayland libs/wayland-protocols libs/libdrm libs/mesa libs/vulkan-loader libs/vulkan-headers libs/glslang libs/libX11 libs/libXext libs/libXfixes libs/libXrender libs/libXdamage libs/libXcomposite libs/libXxf86vm libs/libXtst libs/libXres libs/libXi libs/libxkbcommon libs/libcap libs/sdl2 system/pipewire libs/pixman libs/libinput libs/libseccomp tools/xwayland"
 RDEPEND="libs/wayland libs/wayland-protocols libs/libdrm libs/mesa libs/vulkan-loader libs/vulkan-headers libs/glslang libs/libX11 libs/libXext libs/libXfixes libs/libXrender libs/libXdamage libs/libXcomposite libs/libXxf86vm libs/libXtst libs/libXres libs/libXi libs/libxkbcommon libs/libcap libs/sdl2 system/pipewire libs/pixman libs/libinput libs/libseccomp tools/xwayland system/glibc"
 

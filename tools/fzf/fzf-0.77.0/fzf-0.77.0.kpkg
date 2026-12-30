@@ -4,6 +4,7 @@ DESCRIPTION="fzf for Kryonux"
 HOMEPAGE="https://github.com/junegunn/fzf"
 LICENSE="MIT"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/fzf-0.77.0-vendored.tar.gz"
+SHA256="3d016746ff880fef8bee4885a9ae54a38da26a2c960c3d154895c016ba2d4216"
 DEPEND="toolchain/gcc toolchain/go toolchain/pkgconf"
 RDEPEND="system/glibc"
 

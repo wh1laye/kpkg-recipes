@@ -4,6 +4,7 @@ DESCRIPTION="github-cli for Kryonux"
 HOMEPAGE="https://github.com/cli/cli"
 LICENSE="MIT"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/github-cli-2.108.0-vendored.tar.gz"
+SHA256="91b170b37ff368dae80a5a536da9b5c99ecb9870ddd42b50c801ab39f4947e9e"
 DEPEND="toolchain/gcc toolchain/go toolchain/pkgconf"
 RDEPEND="system/glibc"
 

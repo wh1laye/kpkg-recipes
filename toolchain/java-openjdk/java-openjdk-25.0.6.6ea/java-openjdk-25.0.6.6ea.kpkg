@@ -3,6 +3,7 @@ VERSION=25.0.6.6ea
 DESCRIPTION="java-openjdk for Kryonux"
 LICENSE="GPL-2.0-only WITH Classpath-exception-2.0"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/o/openjdk-25/openjdk-25_25.0.6~6ea.orig.tar.xz -> openjdk-25_25.0.6~6ea.orig.tar.xz https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25%2B36/OpenJDK25U-jdk_x64_linux_hotspot_25_36.tar.gz -> OpenJDK25U-jdk_x64_linux_hotspot_25_36.tar.gz"
+SHA256="288106cd1623abb1df31e09f2f3f4668c890ea25061f3d9ccfa57fb4acd39329 ee04de95ab9da7287d40bd2173076ecc2a6dd662f007bedfc6eb0380c0ef90e8"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 tools/zip tools/unzip system/gawk tools/cpio system/procps libs/libXtst libs/libXi libs/libXt libs/libXaw libs/libXrender admin/cups libs/alsa-lib libs/lcms2 libs/libXinerama libs/krb5 libs/libxslt libs/pcsclite libs/libXrandr libs/elfutils libs/fontconfig libs/freetype libs/harfbuzz libs/libffi system/zlib libs/attr libs/libpng libs/libjpeg-turbo libs/giflib libs/nss system/bash"
 RDEPEND="tools/zip tools/unzip system/gawk tools/cpio system/procps libs/libXtst libs/libXi libs/libXt libs/libXaw libs/libXrender admin/cups libs/alsa-lib libs/lcms2 libs/libXinerama libs/krb5 libs/libxslt libs/pcsclite libs/libXrandr libs/elfutils libs/fontconfig libs/freetype libs/harfbuzz libs/libffi system/zlib libs/attr libs/libpng libs/libjpeg-turbo libs/giflib libs/nss system/bash system/glibc"
 

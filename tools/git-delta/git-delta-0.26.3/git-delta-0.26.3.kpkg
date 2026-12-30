@@ -4,6 +4,7 @@ DESCRIPTION="git-delta for Kryonux"
 HOMEPAGE="https://github.com/dandavison/delta"
 LICENSE="MIT"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/git-delta-0.26.3-vendored.tar.gz"
+SHA256="5f2669a77c3f9d3e43134e8666c96a0a6330fdaec2d93fe3fd1f6a676b5f86e9"
 DEPEND="toolchain/gcc toolchain/rust toolchain/pkgconf toolchain/cmake"
 RDEPEND="system/glibc"
 

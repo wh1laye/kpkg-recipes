@@ -4,6 +4,7 @@ DESCRIPTION="starship for Kryonux"
 HOMEPAGE="https://github.com/starship/starship"
 LICENSE="ISC"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/starship-1.28.1-vendored.tar.gz"
+SHA256="16ff74fe845b8e9de393102a4128be56e64dc9bb640d49a4a7cef7769c715daa"
 DEPEND="toolchain/gcc toolchain/rust toolchain/pkgconf toolchain/cmake system/openssl"
 RDEPEND="system/openssl system/glibc"
 

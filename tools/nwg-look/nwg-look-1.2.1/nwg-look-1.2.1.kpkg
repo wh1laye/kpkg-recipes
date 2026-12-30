@@ -4,6 +4,7 @@ DESCRIPTION="nwg-look for Kryonux"
 HOMEPAGE="https://github.com/nwg-piotr/nwg-look"
 LICENSE="MIT"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/nwg-look-1.2.1-vendored.tar.gz"
+SHA256="f2c8ee1dcba51f5016df280cbadab7329f2acdcd388a722651970db704736599"
 DEPEND="toolchain/gcc toolchain/go toolchain/pkgconf libs/gtk3"
 RDEPEND="libs/gtk3 system/glibc"
 

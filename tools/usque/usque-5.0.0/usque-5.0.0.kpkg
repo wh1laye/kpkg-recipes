@@ -4,6 +4,7 @@ DESCRIPTION="usque for Kryonux"
 HOMEPAGE="https://github.com/Diniboy1123/usque"
 LICENSE="MIT"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/usque-5.0.0-vendored.tar.gz"
+SHA256="cf5a3890ff4505a1a34075144cec9f222f845580d4eb4a8de5417e1af444df77"
 DEPEND="toolchain/gcc toolchain/go toolchain/pkgconf"
 RDEPEND="system/glibc"
 

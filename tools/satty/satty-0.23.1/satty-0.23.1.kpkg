@@ -4,6 +4,7 @@ DESCRIPTION="satty for Kryonux"
 HOMEPAGE="https://github.com/gabm/Satty"
 LICENSE="MPL-2.0"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/satty-0.23.1-vendored.tar.gz"
+SHA256="41508f580c9d3be3489db8d67a97dec579777ca3cc2924cc2cc48261ea492fcd"
 DEPEND="toolchain/gcc toolchain/rust toolchain/pkgconf toolchain/cmake libs/gtk4 libs/libadwaita libs/libepoxy"
 RDEPEND="libs/gtk4 libs/libadwaita libs/libepoxy system/glibc"
 

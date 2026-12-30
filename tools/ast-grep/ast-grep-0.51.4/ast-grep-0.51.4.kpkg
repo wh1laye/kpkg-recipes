@@ -4,6 +4,7 @@ DESCRIPTION="ast-grep for Kryonux"
 HOMEPAGE="https://github.com/ast-grep/ast-grep"
 LICENSE="MIT"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/ast-grep-0.51.4-vendored.tar.gz"
+SHA256="453d9cabdfb3b8c17aa68882c0548525c7ef858dc4cd6f1fcda2717d5e4d921f"
 DEPEND="toolchain/gcc toolchain/rust toolchain/pkgconf toolchain/cmake"
 RDEPEND="system/glibc"
 

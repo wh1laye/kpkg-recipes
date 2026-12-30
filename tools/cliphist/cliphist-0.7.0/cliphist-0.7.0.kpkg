@@ -4,6 +4,7 @@ DESCRIPTION="cliphist for Kryonux"
 HOMEPAGE="https://github.com/sentriz/cliphist"
 LICENSE="GPL-3.0-only"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/cliphist-0.7.0-vendored.tar.gz"
+SHA256="a2c97991318942f384eed563cd38b3e336dbb16d2c0b01eeaaa8f46eea8f78b7"
 DEPEND="toolchain/gcc toolchain/go toolchain/pkgconf"
 RDEPEND="system/glibc"
 

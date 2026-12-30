@@ -4,6 +4,7 @@ DESCRIPTION="claude-desktop for Kryonux"
 HOMEPAGE="https://claude.com/download"
 LICENSE="LicenseRef-proprietary"
 SRC_URI="https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_20.3155.1_amd64.deb -> claude-desktop_20.3155.1_amd64.deb"
+SHA256="b4182c37a38a98a48b48e0d578f4a5af97ec6994f9dc590a3487ee0ec4276a82"
 DEPEND="toolchain/binutils libs/gtk3 libs/nss libs/nspr libs/alsa-lib libs/libnotify libs/libsecret libs/at-spi2-core libs/mesa libs/libXtst tools/xdg-utils system/dbus"
 RDEPEND="libs/gtk3 libs/nss libs/nspr libs/alsa-lib libs/libnotify libs/libsecret libs/at-spi2-core libs/mesa libs/libXtst tools/xdg-utils system/dbus system/glibc"
 

@@ -4,6 +4,7 @@ DESCRIPTION="gitleaks for Kryonux"
 HOMEPAGE="https://github.com/gitleaks/gitleaks"
 LICENSE="MIT"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/gitleaks-8.30.1-vendored.tar.gz"
+SHA256="5380935a1b0b2ede637239eba221a5f8aceb6faf49c6642689af64f828f595b0"
 DEPEND="toolchain/gcc toolchain/go toolchain/pkgconf"
 RDEPEND="system/glibc"
 

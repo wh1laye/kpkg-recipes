@@ -3,6 +3,7 @@ VERSION=1.26.10
 DESCRIPTION="go for Kryonux"
 LICENSE="BSD-3-Clause"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/g/golang-1.26/golang-1.26_1.26.10.orig.tar.xz -> golang-1.26_1.26.10.orig.tar.xz https://go.dev/dl/go1.24.6.linux-amd64.tar.gz -> go1.24.6.linux-amd64.tar.gz"
+SHA256="5de9c378f18840788408458d1031baa3eacbd61543dfc2a22da340a2789ae726 bbca37cc395c974ffa4893ee35819ad23ebb27426df87af92e93a9ec66ef8712"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
 RDEPEND="system/glibc"
 

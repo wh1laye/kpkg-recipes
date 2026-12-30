@@ -4,6 +4,7 @@ DESCRIPTION="direnv for Kryonux"
 HOMEPAGE="https://github.com/direnv/direnv"
 LICENSE="MIT"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/direnv-2.38.2-vendored.tar.gz"
+SHA256="169bc08ce1755fd92907ca43e98c66614cc77c2032a0bebe0495e9edd0a237c5"
 DEPEND="toolchain/gcc toolchain/go toolchain/pkgconf"
 RDEPEND="system/glibc"
 

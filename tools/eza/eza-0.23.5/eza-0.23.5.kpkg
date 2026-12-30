@@ -4,6 +4,7 @@ DESCRIPTION="eza for Kryonux"
 HOMEPAGE="https://github.com/eza-community/eza"
 LICENSE="EUPL-1.2"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/eza-0.23.5-vendored.tar.gz"
+SHA256="833cc593d3bb62cab3316d9a28831abd5b7ff45453b27bfd3a12e9181daea8ea"
 DEPEND="toolchain/gcc toolchain/rust toolchain/pkgconf toolchain/cmake"
 RDEPEND="system/glibc"
 

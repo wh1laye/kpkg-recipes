@@ -4,6 +4,7 @@ DESCRIPTION="matugen for Kryonux"
 HOMEPAGE="https://github.com/InioX/matugen"
 LICENSE="GPL-2.0-only"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/matugen-4.2.0-vendored.tar.gz"
+SHA256="3ff9dc527a3373b59ed9c9acd8a0ff49a1df1bb5ea5333af881f08d94c6b6e45"
 DEPEND="toolchain/gcc toolchain/rust toolchain/pkgconf toolchain/cmake"
 RDEPEND="system/glibc"
 

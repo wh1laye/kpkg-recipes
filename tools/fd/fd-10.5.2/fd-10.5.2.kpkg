@@ -4,6 +4,7 @@ DESCRIPTION="fd for Kryonux"
 HOMEPAGE="https://github.com/sharkdp/fd"
 LICENSE="MIT OR Apache-2.0"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/fd-10.5.2-vendored.tar.gz"
+SHA256="ed34fff005e79ce241bbc0b07fea435d2d5c30ee75038bd065b55eaf986147f7"
 DEPEND="toolchain/gcc toolchain/rust toolchain/pkgconf toolchain/cmake"
 RDEPEND="system/glibc"
 

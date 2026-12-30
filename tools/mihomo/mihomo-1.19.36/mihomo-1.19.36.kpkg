@@ -4,6 +4,7 @@ DESCRIPTION="mihomo for Kryonux"
 HOMEPAGE="https://github.com/MetaCubeX/mihomo"
 LICENSE="GPL-3.0-only"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/mihomo-1.19.36-vendored.tar.gz"
+SHA256="bcac2dec3a11e50c1e8e128effbbf9744ea55e8b9771613a366a4c52ffcb4ea2"
 DEPEND="toolchain/gcc toolchain/go toolchain/pkgconf"
 RDEPEND="system/glibc"
 

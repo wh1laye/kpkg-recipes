@@ -4,6 +4,7 @@ DESCRIPTION="ripgrep for Kryonux"
 HOMEPAGE="https://github.com/BurntSushi/ripgrep"
 LICENSE="MIT OR Unlicense"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/ripgrep-16.0.0-vendored.tar.gz"
+SHA256="c3b7534b84b74b88d0b6d7591593777251d2568aed6afe936cee8306470ba404"
 DEPEND="toolchain/gcc toolchain/rust toolchain/pkgconf toolchain/cmake"
 RDEPEND="system/glibc"
 

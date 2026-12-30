@@ -4,6 +4,7 @@ DESCRIPTION="shfmt for Kryonux"
 HOMEPAGE="https://github.com/mvdan/sh"
 LICENSE="BSD-3-Clause"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/shfmt-3.15.0-vendored.tar.gz"
+SHA256="e66c11dfce5feaf249f39a0342055f606ecf566f68ab52462f16df15db7c8df8"
 DEPEND="toolchain/gcc toolchain/go toolchain/pkgconf"
 RDEPEND="system/glibc"
 
