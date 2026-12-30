@@ -1,0 +1,6 @@
+key=50b794dc7d030ce380f234f87cf6240bd29278cfa1cb919a101baf5a35811ecc
+sha256=34ca74c2a1c676620eb44c5360873d14564ea1b9c869a4cf8e4c0d833c657e08
+package=tools/i2c-tools-4.4
+arch=x86_64
+parts=1
+file=tools-i2c-tools-4.4-50b794dc7d030ce3.kpkbin
