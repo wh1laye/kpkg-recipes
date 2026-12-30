@@ -1,0 +1,6 @@
+key=105c6eda774f60bbae8d3019a6264a0b8f7fcb168b10b6006b89d656c897bcb3
+sha256=da509e38f1033275a664c14ce95fdddefab3e4a279f5fd72260f394700da27a1
+package=libs/libpcap-1.11.1
+arch=x86_64
+parts=1
+file=libs-libpcap-1.11.1-105c6eda774f60bb.kpkbin
