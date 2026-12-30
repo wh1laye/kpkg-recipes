@@ -1,0 +1,6 @@
+key=4947f6abf15b1fb60f3642ff07bfd5bcd1a11a1ae2a496940d4e5b0ddbc43e14
+sha256=3e5c4369baef24d152582515c472d644df833f137cd92d3ccc6c48def0c3ddb5
+package=boot/seabios-1.17.0
+arch=x86_64
+parts=1
+file=boot-seabios-1.17.0-4947f6abf15b1fb6.kpkbin
