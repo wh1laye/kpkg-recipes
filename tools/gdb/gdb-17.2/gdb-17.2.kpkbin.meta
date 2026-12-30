@@ -1,0 +1,6 @@
+key=659de6e5385c1fc672c2b2604dee1ad9630e05e25db0a8cce87536296100c824
+sha256=e591fa861b59e00d90de8a42cc251e1c74d68f9358d5a723619cf99dfec8f3ba
+package=tools/gdb-17.2
+arch=x86_64
+parts=1
+file=tools-gdb-17.2-659de6e5385c1fc6.kpkbin
