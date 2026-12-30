@@ -1,0 +1,6 @@
+key=3269f7bec1ba7f5d8c70e15444b31dc4d430e1c500cf91f2dd939f689266cfdc
+sha256=8d299badfa055e8d6ea24f14e51acd7d9b379c6f646385f271a7d48a8efefc12
+package=toolchain/lld-22.1.0
+arch=x86_64
+parts=1
+file=toolchain-lld-22.1.0-3269f7bec1ba7f5d.kpkbin
