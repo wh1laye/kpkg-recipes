@@ -1,0 +1,6 @@
+key=d71df99b43174669b6abffe26d45078b59f9a27e4fc7a863482841b0cc211cc8
+sha256=a35fd023efe9b5e37bd5f6d80369546a085bb36c6294e26cb86a7f57992375e8
+package=tools/bpf-7.8.1
+arch=x86_64
+parts=1
+file=tools-bpf-7.8.1-d71df99b43174669.kpkbin
