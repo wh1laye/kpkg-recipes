@@ -1,0 +1,6 @@
+key=e5cde4b93840061b0ada568f41f45766ceb5e16a1d308fc9a313b2267b503d93
+sha256=47a20bd5e74bf604b1816a88c84f8560a68254682262f3333b36d000eff68d43
+package=toolchain/texinfo-7.3
+arch=x86_64
+parts=1
+file=toolchain-texinfo-7.3-e5cde4b93840061b.kpkbin
