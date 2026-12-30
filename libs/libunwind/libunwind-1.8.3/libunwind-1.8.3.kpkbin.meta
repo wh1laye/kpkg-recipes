@@ -1,0 +1,6 @@
+key=4a79b558e0d76ae7ec8bdc9bd65f3dac0e6828f14a461be3974ee0af8e4196a6
+sha256=d5fc016d68801056153273d4cdb45d2338dd03bd76a3c01f9ac58fb10c534883
+package=libs/libunwind-1.8.3
+arch=x86_64
+parts=1
+file=libs-libunwind-1.8.3-4a79b558e0d76ae7.kpkbin
