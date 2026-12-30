@@ -1,0 +1,6 @@
+key=77c38cf048488fc18fb55728a7d409d44791ab5f0e828c68f1da11fd3c368b71
+sha256=556a953095069d965b71d909536304ac06f58142bfb29338cc3c55578af71030
+package=system/composefs-1.0.8
+arch=x86_64
+parts=1
+file=system-composefs-1.0.8-77c38cf048488fc1.kpkbin
