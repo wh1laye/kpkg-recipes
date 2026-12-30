@@ -1,0 +1,6 @@
+key=9cd295feecdff5ecace678a099ae67fb1391946904fef7e16463c7a22dbfa1c8
+sha256=61a9e1293e54b0f17b70b1ef5d779f855d56cabb9107ecf860186f6bd73c110b
+package=libs/efivar-39
+arch=x86_64
+parts=1
+file=libs-efivar-39-9cd295feecdff5ec.kpkbin
