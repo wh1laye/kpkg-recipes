@@ -1,0 +1,6 @@
+key=ad9528aefff15a1437192a766e387bd1102e0c2615fa6d3c0bf79c4001901877
+sha256=1157929e48661c9b7f3896d79d5e6658ed6bde03911c905386dab791cb78943e
+package=tools/irqbalance-1.9.4
+arch=x86_64
+parts=1
+file=tools-irqbalance-1.9.4-ad9528aefff15a14.kpkbin
