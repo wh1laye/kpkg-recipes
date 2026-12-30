@@ -1,0 +1,6 @@
+key=f16be2512b6473ed938b5decc1ae5c7507bfab07b036e2041dc317d54198ab80
+sha256=eae71e2f8bea9fdcb82920f8f5a16986556c041826f2c1255d83e52a3eb38171
+package=libs/libdaemon-0.14
+arch=x86_64
+parts=1
+file=libs-libdaemon-0.14-f16be2512b6473ed.kpkbin
