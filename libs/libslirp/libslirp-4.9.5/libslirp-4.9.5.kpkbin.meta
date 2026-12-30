@@ -1,0 +1,6 @@
+key=3600c2c51f62773fcd3ff444ea44d3b9155102ca7971bf33e59b7b1a3fe0d493
+sha256=45aa987f5f7fe6da7de5e98c53c2a38e3b6093f4852e11499d05798b4108f641
+package=libs/libslirp-4.9.5
+arch=x86_64
+parts=1
+file=libs-libslirp-4.9.5-3600c2c51f62773f.kpkbin
