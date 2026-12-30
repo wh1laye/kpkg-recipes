@@ -1,0 +1,6 @@
+key=e6e9a964fc2d165a969b62d06a95c0d6d351e3289b4c47b6615266270b17a5d5
+sha256=d6a91609d061101f5c4473308087d84fbf3e8f3f99bb3beb250afc21d26d5b71
+package=tools/acpi-1.8
+arch=x86_64
+parts=1
+file=tools-acpi-1.8-e6e9a964fc2d165a.kpkbin
