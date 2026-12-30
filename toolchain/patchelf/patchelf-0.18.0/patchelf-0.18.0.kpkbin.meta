@@ -1,0 +1,6 @@
+key=117d4858ee0cca9ca8d1fbcd2e6ef4edd88e5772540e048dd85398dc59f6d1eb
+sha256=97d2bdbf7af18dc7a6b4e63e6243acffc121d129265a3b312da1b30e1d3e0ccb
+package=toolchain/patchelf-0.18.0
+arch=x86_64
+parts=1
+file=toolchain-patchelf-0.18.0-117d4858ee0cca9c.kpkbin
