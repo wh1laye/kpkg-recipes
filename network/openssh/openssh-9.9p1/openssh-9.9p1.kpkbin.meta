@@ -1,6 +1,6 @@
-key=8799d5cdb6b63429d3dd9f535c41f4771567a1213be79fb3710271f195bce0ab
-sha256=d45d81fedc781982249793f4a31e0ac24acd1603ab00dc35e12a89d2edf11a77
+key=29d4f14e46c632e0510f2ade1f236c85023eab371a2e0b0f3fb5d079b6788b3d
+sha256=34e1f56738a96cb9f05c7be2cea5fa0b0c7fd39a6e435247492a2fd5ea7ab805
 package=network/openssh-9.9p1
 arch=x86_64
 parts=1
-file=network-openssh-9.9p1-8799d5cdb6b63429.kpkbin
+file=network-openssh-9.9p1-29d4f14e46c632e0.kpkbin
