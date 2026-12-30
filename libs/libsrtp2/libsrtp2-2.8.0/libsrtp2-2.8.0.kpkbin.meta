@@ -1,0 +1,6 @@
+key=84a92bafc20002ab0f10413ca02d1e48685a2bb3d65dff3d8ebc2c50f8b5b931
+sha256=2c5a165c6ef1d88df01e9b335fe9ac83e90d844c9814f82fa61920017b0ea1c3
+package=libs/libsrtp2-2.8.0
+arch=x86_64
+parts=1
+file=libs-libsrtp2-2.8.0-84a92bafc20002ab.kpkbin
