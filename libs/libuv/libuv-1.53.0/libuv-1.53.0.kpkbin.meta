@@ -1,0 +1,6 @@
+key=2a78ddd14bb4ab335c372ff4b3056b5c07eecdb04ea87f15055be58379f0bcfc
+sha256=dbf3b127e085968eb0dc700c32f06088e1d9700c59ff201fd315e47ae3440bff
+package=libs/libuv-1.53.0
+arch=x86_64
+parts=1
+file=libs-libuv-1.53.0-2a78ddd14bb4ab33.kpkbin
