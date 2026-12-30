@@ -1,0 +1,6 @@
+key=502e7b7d215a320a2f29126ef9b69e2dadfadbba47711aae45fb301f8a764855
+sha256=f180510ccf3774601d4dca687fab2d29b377a3550daa2c4368f5f50887480629
+package=tools/shellcheck-0.12.0
+arch=x86_64
+parts=1
+file=tools-shellcheck-0.12.0-502e7b7d215a320a.kpkbin
