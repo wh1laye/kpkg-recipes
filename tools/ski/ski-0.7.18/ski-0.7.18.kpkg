@@ -3,6 +3,7 @@ VERSION=0.7.18
 DESCRIPTION="ski for Kryonux"
 LICENSE="MIT"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/ski-0.7.18-vendored.tar.gz -> ski-0.7.18-vendored.tar.gz"
+SHA256="8b6f5c622b96f45f3159c15982900e326489084f38cc5ee1045d0e0a5e5fa3c7"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/rust libs/libxkbcommon libs/wayland libs/fontconfig libs/mesa libs/libX11 system/dbus"
 RDEPEND="libs/libxkbcommon libs/wayland libs/fontconfig libs/mesa libs/libX11 system/dbus system/glibc"
 

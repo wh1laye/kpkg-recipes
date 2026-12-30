@@ -3,6 +3,7 @@ VERSION=1.1.5
 DESCRIPTION="scx-scheds for Kryonux"
 LICENSE="GPL-2.0-only"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/scx-scheds-1.1.5-vendored.tar.gz -> scx-scheds-1.1.5-vendored.tar.gz"
+SHA256="c517ff33b08a12ee4b377d2a86fad08b57137515525a413a10bb8efceb0a6e2d"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/rust toolchain/llvm libs/libseccomp system/zlib libs/elfutils libs/libbpf libs/libcap"
 RDEPEND="libs/libseccomp system/zlib libs/elfutils libs/libbpf libs/libcap system/glibc"
 

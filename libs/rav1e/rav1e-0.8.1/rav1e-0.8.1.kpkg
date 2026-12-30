@@ -3,6 +3,7 @@ VERSION=0.8.1
 DESCRIPTION="rav1e for Kryonux"
 LICENSE="BSD-2-Clause"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/rav1e-0.8.1-vendored.tar.gz -> rav1e-0.8.1-vendored.tar.gz"
+SHA256="3630e4b310742b1492aebba721076ada75138b847df7831fa55060273cff4804"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/rust toolchain/cargo-c toolchain/nasm"
 RDEPEND="system/glibc"
 

@@ -3,6 +3,7 @@ VERSION=1.2.0
 DESCRIPTION="scx-tools for Kryonux"
 LICENSE="GPL-2.0-only"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/scx-tools-1.2.0-vendored.tar.gz -> scx-tools-1.2.0-vendored.tar.gz"
+SHA256="9feae4fc94eae5ef1f3b9842f98d0dc85d1f34638df494336578611e3f01ed5b"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/rust toolchain/llvm libs/libseccomp system/zlib libs/elfutils libs/libbpf libs/libcap system/dbus"
 RDEPEND="libs/libseccomp system/zlib libs/elfutils libs/libbpf libs/libcap system/dbus system/glibc"
 

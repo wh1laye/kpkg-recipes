@@ -3,6 +3,7 @@ VERSION=3.5.0
 DESCRIPTION="libdovi for Kryonux"
 LICENSE="MIT"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/libdovi-3.5.0-vendored.tar.gz -> libdovi-3.5.0-vendored.tar.gz"
+SHA256="7f51d7db788fd099675f4043ad42d8c2b8ea78d0cea3980407b40fa516d06454"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/rust toolchain/cargo-c"
 RDEPEND="system/glibc"
 

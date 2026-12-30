@@ -3,6 +3,7 @@ VERSION=6.1.7
 DESCRIPTION="gpu-screen-recorder for Kryonux"
 LICENSE="GPL-3.0-only"
 SRC_URI="https://dec05eba.com/snapshot/gpu-screen-recorder.git.r1581.b54d244.tar.gz -> gpu-screen-recorder.git.r1581.b54d244.tar.gz"
+SHA256="19a0345449a66af5e9434308c1ffeea3472955bed382c5cda0f866c666a2efd7"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libX11 libs/libXcomposite libs/libXdamage libs/libXrandr libs/libXfixes libs/libXext libs/libXi libs/libXcursor libs/libXrender libs/libdrm libs/mesa libs/wayland libs/wayland-protocols libs/libcap libs/ffmpeg system/pipewire libs/pulseaudio libs/libva system/dbus libs/vulkan-headers system/linux-headers"
 RDEPEND="libs/libX11 libs/libXcomposite libs/libXdamage libs/libXrandr libs/libXfixes libs/libXext libs/libXi libs/libXcursor libs/libXrender libs/libdrm libs/mesa libs/wayland libs/wayland-protocols libs/libcap libs/ffmpeg system/pipewire libs/pulseaudio libs/libva system/dbus libs/vulkan-headers system/linux-headers system/glibc"
 

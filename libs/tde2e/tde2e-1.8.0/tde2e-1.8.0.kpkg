@@ -3,6 +3,7 @@ VERSION=1.8.0
 DESCRIPTION="tde2e for Kryonux"
 LICENSE="BSL-1.0"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/tde2e-1.8.0-vendored.tar.gz -> tde2e-1.8.0-vendored.tar.gz"
+SHA256="f2ea5ba37583c1da073be5613b4feacf87900e5de4152ba692644734d39b091f"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/gperf system/openssl system/zlib"
 RDEPEND="system/openssl system/zlib system/glibc"
 
