@@ -1,0 +1,6 @@
+key=1c36a1102c6f045e36c66ddebcde9e811fba6868e48f4967d41c2a33c989d069
+sha256=975e12cbdb9517e7200e3dc211709bd492c90862867063dd33ac31249f693590
+package=toolchain/guile-3.0.12
+arch=x86_64
+parts=1
+file=toolchain-guile-3.0.12-1c36a1102c6f045e.kpkbin
