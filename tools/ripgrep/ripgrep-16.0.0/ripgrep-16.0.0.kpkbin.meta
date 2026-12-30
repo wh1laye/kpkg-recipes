@@ -1,0 +1,6 @@
+key=149f43776609f9f6587c0269eec8022ae38424b4759224ee74dfa7b012e2270e
+sha256=7d7f8576dafe45f3b274487bc59d4d03d3e05648c2dc0af4f00b8ab53112ee08
+package=tools/ripgrep-16.0.0
+arch=x86_64
+parts=1
+file=tools-ripgrep-16.0.0-149f43776609f9f6.kpkbin
