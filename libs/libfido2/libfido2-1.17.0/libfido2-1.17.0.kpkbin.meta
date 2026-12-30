@@ -1,0 +1,6 @@
+key=5dfa27201cc8c40eb3d86a764cbaa567e8601158d3693a43ff9258e0c764fabc
+sha256=a4bf01185cd902be03b71f383d69cd8f8c8d4d9d776a16e8cd5972678bde9ab3
+package=libs/libfido2-1.17.0
+arch=x86_64
+parts=1
+file=libs-libfido2-1.17.0-5dfa27201cc8c40e.kpkbin
