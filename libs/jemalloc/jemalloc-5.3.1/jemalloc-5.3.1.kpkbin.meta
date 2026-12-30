@@ -1,0 +1,6 @@
+key=973decfa4f8fa4955f0b35e526ceba4a5b7b28e764777b97f8b725685a069723
+sha256=cb758b814bd3eb51444e9ee27eecf95fd52e2881e9f863ea2fa3bdd810ff08cc
+package=libs/jemalloc-5.3.1
+arch=x86_64
+parts=1
+file=libs-jemalloc-5.3.1-973decfa4f8fa495.kpkbin
