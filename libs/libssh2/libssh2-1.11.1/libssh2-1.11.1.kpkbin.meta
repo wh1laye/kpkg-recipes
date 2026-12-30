@@ -1,0 +1,6 @@
+key=bc99ec2d95a03000f66ff13a7cc674ac33b512094813937e2bae6fb7d46ee830
+sha256=2c3a85df5bae1cc9d4c514c82618b1c4f2309c557eb33ad1b8de51a181b61f1d
+package=libs/libssh2-1.11.1
+arch=x86_64
+parts=1
+file=libs-libssh2-1.11.1-bc99ec2d95a03000.kpkbin
