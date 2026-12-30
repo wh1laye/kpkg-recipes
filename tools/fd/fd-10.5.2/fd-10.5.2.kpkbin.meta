@@ -1,0 +1,6 @@
+key=e889262d280e6fd6ffaca836caf228e7b3da56d93fb026cc68c475d5adf341cf
+sha256=ac7f815681cb98a5efb436c0bcdf5c9007c1c543cb8e9e24fcb4c56225a133c5
+package=tools/fd-10.5.2
+arch=x86_64
+parts=1
+file=tools-fd-10.5.2-e889262d280e6fd6.kpkbin
