@@ -1,0 +1,6 @@
+key=4493bccfb0c4d3f1dfa8fae88df01e5813dd6dbe08fcfed1fc22f873064a6d80
+sha256=3f4fe8ff896f48b54678acec5dc5b304a8908af32e5833c61a1486673ddb67da
+package=tools/jq-1.8.2
+arch=x86_64
+parts=1
+file=tools-jq-1.8.2-4493bccfb0c4d3f1.kpkbin
