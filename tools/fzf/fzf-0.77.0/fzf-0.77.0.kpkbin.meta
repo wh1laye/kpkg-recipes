@@ -1,0 +1,6 @@
+key=39db6a398ed84ab3da64ce70995f8e58b2c88d8f2f6c5087baeeae6d6b1c4a34
+sha256=eeea204d77a0c5485d3167c9a8d37fd494a7fb7a2748784891d0673fd414b934
+package=tools/fzf-0.77.0
+arch=x86_64
+parts=1
+file=tools-fzf-0.77.0-39db6a398ed84ab3.kpkbin
