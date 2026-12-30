@@ -1,0 +1,6 @@
+key=9678f09f4fa729a4b57bdcd6897f892c6f599009c1687bba0ffd86efc2ae127e
+sha256=2456d5eb73971a2bed7f88e6adbd508b92dfc2a17991055b89b286df6f26687b
+package=libs/python-cython-3.3.2
+arch=x86_64
+parts=1
+file=libs-python-cython-3.3.2-9678f09f4fa729a4.kpkbin
