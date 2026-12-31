@@ -18,12 +18,12 @@ tools/mihomo go MetaCubeX/mihomo v1.19.36
 tools/usque go Diniboy1123/usque v5.0.0
 tools/shfmt go mvdan/sh v3.15.0
 tools/gamescope git ValveSoftware/gamescope 3.17.4
-tools/ski cargo ilyamiro/Ski master
+tools/ski cargo ilyamiro/Ski master r2
 system/scx-scheds cargo sched-ext/scx v1.1.5
 system/scx-tools cargo sched-ext/scx-loader v1.2.0
 tools/virtiofsd cargo https://gitlab.com/virtio-fs/virtiofsd v1.13.3
 libs/rav1e cargo xiph/rav1e v0.8.1
-libs/libdovi cargo quietvoid/dovi_tool libdovi-3.5.0
+libs/libdovi cargo quietvoid/dovi_tool libdovi-3.5.0 r2
 tools/kitty go kovidgoyal/kitty v0.51.1
 libs/tg-owt git desktop-app/tg_owt master
 libs/tde2e git tdlib/td master

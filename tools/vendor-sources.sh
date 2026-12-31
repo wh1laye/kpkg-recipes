@@ -61,12 +61,12 @@ for f in "$repo"/libs/shared-mime-info/*/*.kpkg; do
   sed -i "s/^SHA256=.*/SHA256=\"$sum\"/" "$f"
 done
 vend() {
-  local id=$1 kind=$2 gh_repo=$3 tag=$4 name f ver asset dir url
+  local id=$1 kind=$2 gh_repo=$3 tag=$4 rev=${5:-} name f ver asset dir url
   name=${id##*/}
   case $gh_repo in https://*) url=$gh_repo ;; *) url=https://github.com/$gh_repo ;; esac
   for f in "$repo/$id"/*/*.kpkg; do
     ver=$(sed -n 's/^VERSION=//p' "$f")
-    asset=$name-$ver-vendored.tar.gz
+    asset=$name-$ver${rev:+-$rev}-vendored.tar.gz
     dir=$work/$name-$ver
     if gh release view vendor --json assets -q '.assets[].name' 2>/dev/null | grep -qx "$asset"; then
       gh release download vendor -p "$asset" -O "$work/$asset" --clobber
@@ -104,9 +104,9 @@ vend() {
     rm -f "$work/$asset"
   done
 }
-while read -r id kind gh_repo tag; do
+while read -r id kind gh_repo tag rev; do
   set +e
-  (set -e; vend "$id" "$kind" "$gh_repo" "$tag")
+  (set -e; vend "$id" "$kind" "$gh_repo" "$tag" "$rev")
   rc=$?
   set -e
   [ "$rc" = 0 ] || echo "::warning::could not vendor $id"
