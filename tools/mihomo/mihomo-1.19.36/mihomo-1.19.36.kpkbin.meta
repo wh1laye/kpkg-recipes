@@ -1,6 +1,6 @@
-key=55ae327fb6eeedbeb497e52823652beefc6ccefdb456c62d17b29120c74d922c
-sha256=bd2343cbaa8bef2c056f112d93987aac662cfe05892aa750739dfd464bc20e01
+key=01aa3bcc08c55aec23d1d34488d9481af56e13c1c87e2e5d64b86f54fe275953
+sha256=85936e0b499816ebaa9bfce661fb62615da004199fb916f3a559e25a677464fd
 package=tools/mihomo-1.19.36
 arch=x86_64
 parts=1
-file=tools-mihomo-1.19.36-55ae327fb6eeedbe.kpkbin
+file=tools-mihomo-1.19.36-01aa3bcc08c55aec.kpkbin
