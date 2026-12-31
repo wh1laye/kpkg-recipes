@@ -1,0 +1,6 @@
+key=ff0822bc1bb86ab95bcb99d270cb12f44d48a28de9da6ba64d6970f37326a518
+sha256=2106f209629f867498e413e85e421630738a9745c8e2319e3a29ae26a07b6d35
+package=system/linux-firmware-20261224
+arch=x86_64
+parts=1
+file=system-linux-firmware-20261224-ff0822bc1bb86ab9.kpkbin
