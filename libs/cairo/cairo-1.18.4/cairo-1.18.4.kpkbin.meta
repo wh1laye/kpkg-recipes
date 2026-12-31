@@ -1,6 +1,6 @@
-key=ad51d0fd9bcee4152fc3e3c20a3aab80bcdef5eb103fc65cf0744853189e01a4
-sha256=7de5363b028d1eeccaffb6a3c29bf624511adf8b48fc12aca31f57ba44712951
+key=5616cd7a7e3bb4e3124c290bbe28c4df7375ebfd7c144eba1c241005a75887af
+sha256=d74dc702b219867791ce8386ca0141e67f30316ff9968738066a0d46bfd5f503
 package=libs/cairo-1.18.4
 arch=x86_64
 parts=1
-file=libs-cairo-1.18.4-ad51d0fd9bcee415.kpkbin
+file=libs-cairo-1.18.4-5616cd7a7e3bb4e3.kpkbin
