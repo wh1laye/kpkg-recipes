@@ -3,6 +3,7 @@ VERSION=20261224
 DESCRIPTION="linux-firmware for Kryonux"
 LICENSE="LicenseRef-linux-firmware"
 SRC_URI="https://www.kernel.org/pub/linux/kernel/firmware/linux-firmware-20261224.tar.xz -> linux-firmware-20261224.tar.xz"
+SHA256="c87e3991a53c78308c1eaa96d2ccf546980593eb09831fdba0a100acde37500c"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
 RDEPEND="system/glibc"
 

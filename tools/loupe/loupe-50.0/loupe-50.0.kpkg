@@ -3,6 +3,7 @@ VERSION=50.0
 DESCRIPTION="loupe for Kryonux"
 LICENSE="GPL-3.0-or-later"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/loupe-50.0-vendored.tar.gz -> loupe-50.0-vendored.tar.gz"
+SHA256="872e7b13ead6101161d4858bc1d89ee23643e9e9eed0cc6bcb7afc1b8cb28a9d"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja tools/desktop-file-utils libs/libadwaita libs/lcms2 libs/gtk4 libs/libgweather libs/libseccomp toolchain/rust"
 RDEPEND="tools/desktop-file-utils libs/libadwaita libs/lcms2 libs/gtk4 libs/libgweather libs/libseccomp system/glibc"
 
