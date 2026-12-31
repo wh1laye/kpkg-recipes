@@ -1,0 +1,6 @@
+key=d54a5f71fd54621bb1ad3adb67c2f00de2a8c99b424084b541b5207449cc74fc
+sha256=95ff1fa196be6c384bbffbde4ecfd95a1b035d525bd68461a0d8a8df8a7d0854
+package=libs/ghostscript-10.08.1
+arch=x86_64
+parts=1
+file=libs-ghostscript-10.08.1-d54a5f71fd54621b.kpkbin
