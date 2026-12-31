@@ -1,0 +1,6 @@
+key=fb82ccb17e8ec7bafef127f7b66c0a6d0c6edb42568da80f67b21cdf8d3b046f
+sha256=440e83222810b743e450a681f743d55f9ca4a8966c4ff982722582759beee1fd
+package=tools/neovim-0.12.7
+arch=x86_64
+parts=1
+file=tools-neovim-0.12.7-fb82ccb17e8ec7ba.kpkbin
