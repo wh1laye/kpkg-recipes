@@ -1,0 +1,6 @@
+key=3a59a26178fdafe48c5f6f477f7cc7d43c62f61d5482143dd9ed9ec9f30e4065
+sha256=bfb631f327935c752a985367b01ec412a9d2bedf566269222e78593adbfd6e1f
+package=tools/lxc-7.0.0
+arch=x86_64
+parts=1
+file=tools-lxc-7.0.0-3a59a26178fdafe4.kpkbin
