@@ -1,0 +1,6 @@
+key=536ded7d0021b64e5b2b04d49bbd08a88a0de67e1bbbededaa40a2916ad6e1d8
+sha256=02eee57ad6eac5bc892859b867c0c0e66040afd9b55c19b6c1cbc82171f61a9c
+package=system/gnupg-2.4.9
+arch=x86_64
+parts=1
+file=system-gnupg-2.4.9-536ded7d0021b64e.kpkbin
