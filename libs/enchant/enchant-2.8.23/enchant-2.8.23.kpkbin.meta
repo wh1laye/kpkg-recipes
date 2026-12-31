@@ -1,0 +1,6 @@
+key=bd24cb6fd76f66212e90e26962ee9cea0968db28a628b1fd80ef538c980b4bb8
+sha256=6896a206a29f4da2119b6ee67466b99f21ec9a999e01012683b5228c25d35b70
+package=libs/enchant-2.8.23
+arch=x86_64
+parts=1
+file=libs-enchant-2.8.23-bd24cb6fd76f6621.kpkbin
