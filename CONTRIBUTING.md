@@ -13,7 +13,7 @@ By submitting a Pull Request, patch, or recipe to any official Kryonux repositor
 
 * **Reporting Bugs:** Open an Issue with a clear description, steps to reproduce, system logs, and your hardware specifications.
 * **Recipes:** Follow `RECIPES.md`, run `kpkg lint`, and verify `SHA256` against the real archive.
-* **Build quality:** Ensure recipes build cleanly from source without hardcoded paths or proprietary blobs where open alternatives exist.
+* **Build quality:** Ensure recipes build from source without hardcoded paths or proprietary blobs; hardware firmware and microcode are the exception.
 * **Documentation:** Improvements to guides, installation steps, and man-pages are always appreciated.
 
 ## 3. Pull Request Guidelines
@@ -21,10 +21,10 @@ By submitting a Pull Request, patch, or recipe to any official Kryonux repositor
 1. **Fork & Branch:** Fork the repository and create a descriptive branch from `master` (for example `add/libs-zlib` or `fix/json-c-flags`).
 2. **Code Style:** Follow the existing formatting, naming conventions, and indentation of the surrounding codebase. Keep commits atomic and focused on a single change.
 3. **Commit Messages:** Write clear, concise commit messages in English:
-   * `add: libs/zlib 1.3.1`
+   * `feat: add libs/zlib 1.3.1`
    * `fix: json-c build flags`
    * `docs: update the recipe guide`
-4. **Testing:** Run `kpkg lint` and build the recipe with `kpkg install ./file.kpkg` before before opening a Pull Request.
+4. **Testing:** Run `kpkg lint` and build the recipe with `kpkg install ./file.kpkg` before opening a Pull Request.
 
 ## 4. Code of Conduct
 

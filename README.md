@@ -55,11 +55,11 @@ doas kpkg install ./name-1.0.kpkg
 
 ## 📦 Binary packages
 
-`kpkg install rust` compiles from source, `kpkg install rust-bin` downloads the signed binary. The **binpkgs** workflow builds only new and changed recipes uploads them to the `binpkgs` release, and commits only the signed `name-version.kpkbin.meta` next to each recipe. Unused files are removed after 14 days.
+`kpkg install rust` compiles from source, `kpkg install rust-bin` downloads the signed binary. The **binpkgs** workflow builds only new and changed recipes, uploads them to the `binpkgs` release, and commits only the signed `name-version.kpkbin.meta` next to each recipe. Unused files are removed after 14 days.
 
 Setup, once: run `minisign -G -W -E -p binhost.pub -s binhost.key`, put the whole `binhost.key` into the repository secret `BINPKG_KEY`, and commit `binhost.pub` to Kryonux as `kpkg/etc/kpkg/binhost.pub`.
 
-Commits do not start any workflow in this repository. Start **recipes**, **binpkgs** and **release** from the Actions tab; `recipes` also runs on pull requests. After a push, run **release** so that `kpkg sync` receives the new tree, and **binpkgs** to build the changed packages.
+A push that changes recipes starts **fill-checksums** and every push starts **recipes**, which also runs on pull requests. Start **binpkgs** and **release** from the Actions tab: after a push, run **release** so that `kpkg sync` receives the new tree, and **binpkgs** to build the changed packages.
 
 ## ✍️ Writing a recipe
 
