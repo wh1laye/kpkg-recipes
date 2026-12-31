@@ -1,0 +1,6 @@
+key=83cbf576b183b12bd7cba0de17f43cf761fc871f3b296daf0d7ae3a41346afd4
+sha256=90d81df8282db848bfc8b3f9b4c739fc5d963dfd35a2ddb6e781f7c9ee6c9f6d
+package=tools/github-cli-2.108.0
+arch=x86_64
+parts=1
+file=tools-github-cli-2.108.0-83cbf576b183b12b.kpkbin
