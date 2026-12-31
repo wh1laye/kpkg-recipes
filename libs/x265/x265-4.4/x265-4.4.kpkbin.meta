@@ -1,0 +1,6 @@
+key=edd5a256d5680a6c6b30595afb886e2ad4c7ae8fdc7489a543231c6b5bec29d3
+sha256=225c3c3c98992de897c596317f8d0aa2346161c1448bbeaef0e23ac6d816e3f2
+package=libs/x265-4.4
+arch=x86_64
+parts=1
+file=libs-x265-4.4-edd5a256d5680a6c.kpkbin
