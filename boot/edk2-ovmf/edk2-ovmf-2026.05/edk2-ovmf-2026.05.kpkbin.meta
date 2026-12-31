@@ -1,0 +1,6 @@
+key=95fdef2cd6dd8a271afd44b78c3a65fc7b9bba96720bfe602e20cace3efdef91
+sha256=8b08ed0d63768b2eb7731e70d023f07993c629d7fac24e4532a2d810a77754cf
+package=boot/edk2-ovmf-2026.05
+arch=x86_64
+parts=1
+file=boot-edk2-ovmf-2026.05-95fdef2cd6dd8a27.kpkbin
