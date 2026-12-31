@@ -13,9 +13,9 @@ configure() {
 }
 
 build() {
-  make PREFIX=/usr SHARED=no ZLIB=no DNS=no -j"${JOBS:-$(nproc)}"
+  make PREFIX=/usr SHARED=yes ZLIB=no DNS=no HWDB=no -j"${JOBS:-$(nproc)}"
 }
 
 install() {
-  make PREFIX=/usr SHARED=no ZLIB=no DNS=no DESTDIR="$DESTDIR" install install-lib
+  make PREFIX=/usr SHARED=yes ZLIB=no DNS=no HWDB=no DESTDIR="$DESTDIR" install install-lib
 }

@@ -4,7 +4,7 @@ DESCRIPTION="python-dunamai for Kryonux"
 LICENSE="MIT"
 SRC_URI="https://files.pythonhosted.org/packages/ab/77/d38fa217006289616e0487977a1f72ef88373f05ee01541caa6beb0ad825/dunamai-1.26.5-py3-none-any.whl -> dunamai-1.26.5-py3-none-any.zip"
 SHA256="91099127a6a16dbcb08c941d5a07879d8b24eb2096368dc37750e681573eedc4"
-DEPEND="toolchain/python libs/python-pip libs/python-packaging"
+DEPEND="toolchain/python libs/python-pip libs/python-packaging tools/unzip"
 RDEPEND="toolchain/python libs/python-packaging"
 
 configure() {

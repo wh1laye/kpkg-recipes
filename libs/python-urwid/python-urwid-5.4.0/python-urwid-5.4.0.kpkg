@@ -4,7 +4,7 @@ DESCRIPTION="python-urwid for Kryonux"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://files.pythonhosted.org/packages/43/ae/b34b10f248babacb75cee8f28dacbbc0f24549dd9522c7ea1a22419e8fb6/urwid-5.4.0-py3-none-any.whl -> urwid-5.4.0-py3-none-any.zip"
 SHA256="2cafece490910fc2b5af4ac2a97139edc5b87c51b6a08a172e89301e1b7feab8"
-DEPEND="toolchain/python libs/python-pip libs/python-wcwidth"
+DEPEND="toolchain/python libs/python-pip libs/python-wcwidth tools/unzip"
 RDEPEND="toolchain/python libs/python-wcwidth"
 
 configure() {

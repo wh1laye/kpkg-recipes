@@ -4,7 +4,7 @@ DESCRIPTION="python-jinja2 for Kryonux"
 LICENSE="BSD-3-Clause"
 SRC_URI="https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl -> jinja2-3.1.6-py3-none-any.zip"
 SHA256="85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
-DEPEND="toolchain/python libs/python-pip libs/python-markupsafe"
+DEPEND="toolchain/python libs/python-pip libs/python-markupsafe tools/unzip"
 RDEPEND="toolchain/python libs/python-markupsafe"
 
 configure() {

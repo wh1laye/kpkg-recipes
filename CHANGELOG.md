@@ -4,6 +4,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Fixed the second round of failed builds: `setuptools` no longer breaks on the system Python, wheel recipes depend on `unzip`, `llvm` builds the BPF target and `gdbm` was added
 - Replaced empty Ubuntu meta packages for `linux-firmware` and `edk2-ovmf` with the real sources
 - Fixed build or install failures in xdg-utils, which, tree, go, lua51-lpeg, powertop, git, jack2, tpm2-tss, ryzenadj, libgit2, editorconfig-core, lua-luv, the Python packages, lxc, exiv2, volume_key, libcacard, glibmm-2.68, enchant, shaderc, libimobiledevice, libtheora, ghostscript, audit, vulkan-tools, auto-cpufreq, libglu, gtk3, xorg-server, java-openjdk, libjxl, ayugram-desktop, zenity, loupe, gnome-keyring, qt6-graphs and scx-scheds
 - `go` is installed from the official Go binary release

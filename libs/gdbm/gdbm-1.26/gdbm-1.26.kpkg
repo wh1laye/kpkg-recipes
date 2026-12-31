@@ -1,0 +1,22 @@
+PACKAGE=gdbm
+VERSION=1.26
+DESCRIPTION="gdbm for Kryonux"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/gdbm/gdbm_1.26.orig.tar.gz -> gdbm-1.26.tar.gz"
+SHA256="6a24504a14de4a744103dcb936be976df6fbe88ccff26065e54c1c47946f4a5e"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 system/readline"
+RDEPEND="system/readline system/glibc"
+BUILD_FLAGS="--enable-libgdbm-compat"
+
+configure() {
+  [ -x ./configure ] || autoreconf -fi
+  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

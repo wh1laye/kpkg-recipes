@@ -4,8 +4,8 @@ DESCRIPTION="man-db for Kryonux"
 LICENSE="GPL-2.0-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/m/man-db/man-db_2.13.3.orig.tar.xz -> man-db_2.13.3.orig.tar.xz"
 SHA256="7c10ac705433c740af91264fc29eee471090ead63a408541ab9736284a8c9deb"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 system/util-linux toolchain/flex system/groff libs/libpipeline libs/libseccomp system/eudev system/zlib"
-RDEPEND="system/util-linux system/groff libs/libpipeline libs/libseccomp system/eudev system/zlib system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 system/util-linux toolchain/flex system/groff libs/libpipeline libs/libseccomp system/eudev system/zlib libs/gdbm"
+RDEPEND="libs/gdbm system/util-linux system/groff libs/libpipeline libs/libseccomp system/eudev system/zlib system/glibc"
 
 configure() {
   [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi

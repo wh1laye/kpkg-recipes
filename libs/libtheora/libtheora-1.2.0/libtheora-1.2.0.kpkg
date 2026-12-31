@@ -23,5 +23,5 @@ install() {
 }
 
 prepare() {
-  sed -i '/^SUBDIRS/s/ doc\b//' Makefile.am
+  sed -i '/^SUBDIRS/s/ doc\b//' Makefile.in
 }

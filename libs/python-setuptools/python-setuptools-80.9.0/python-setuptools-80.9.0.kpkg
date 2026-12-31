@@ -2,10 +2,10 @@ PACKAGE=python-setuptools
 VERSION=80.9.0
 DESCRIPTION="Python package build library"
 LICENSE="MIT"
-SRC_URI="https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-80.9.0.tar.gz"
-SHA256="f36b47402ecde768dbfafc46e8e4207b4360c654f1f3bb84475f0a28628fb19c"
-DEPEND="toolchain/python libs/python-pip"
-RDEPEND="libs/python-pip toolchain/python"
+SRC_URI="https://files.pythonhosted.org/packages/a3/dc/17031897dae0efacfea57dfd3a82fdd2a2aeb58e0ff71b77b87e44edc772/setuptools-80.9.0-py3-none-any.whl -> setuptools-80.9.0-py3-none-any.zip"
+SHA256="062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922"
+DEPEND="toolchain/python tools/unzip"
+RDEPEND="toolchain/python"
 
 configure() {
   :
@@ -16,5 +16,8 @@ build() {
 }
 
 install() {
-  python3 -m pip install --no-deps --no-build-isolation --no-index --root="$DESTDIR" --prefix=/usr .
+  s=$(python3 -c "import sysconfig;print(sysconfig.get_path('purelib'))")
+  mkdir -p "$DESTDIR$s"
+  cp -r . "$DESTDIR$s/"
+  sed -i "s/importlib.import_module('_distutils_system_mod')/pass/" "$DESTDIR$s/setuptools/_distutils/__init__.py"
 }

@@ -12,7 +12,8 @@ configure() {
 }
 
 build() {
-  make -j"${JOBS:-$(nproc)}" MAKEINFO=true SUBDIRS="tilde ." info_TEXINFOS=
+  make -C tilde
+  make which
 }
 
 install() {

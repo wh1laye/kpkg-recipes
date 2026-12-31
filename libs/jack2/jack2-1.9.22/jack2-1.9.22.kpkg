@@ -18,3 +18,7 @@ build() {
 install() {
   python3 waf install --destdir="$DESTDIR"
 }
+
+prepare() {
+  printf 'from types import ModuleType\ndef new_module(n):\n  return ModuleType(n)\n' > imp.py
+}

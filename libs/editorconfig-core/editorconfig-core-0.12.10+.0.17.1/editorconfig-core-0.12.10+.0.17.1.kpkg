@@ -19,3 +19,7 @@ build() {
 install() {
   DESTDIR="$DESTDIR" cmake --install _build
 }
+
+prepare() {
+  grep -rl -e -Werror --include=CMakeLists.txt . | xargs -r sed -i 's/-Werror\b//g'
+}

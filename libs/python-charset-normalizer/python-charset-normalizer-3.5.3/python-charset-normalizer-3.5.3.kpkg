@@ -4,7 +4,7 @@ DESCRIPTION="python-charset-normalizer for Kryonux"
 LICENSE="MIT"
 SRC_URI="https://files.pythonhosted.org/packages/d2/0d/07ab8eb9b7015274353eac2add4067bde1ab1b51912bbae505392905eedd/charset_normalizer-3.5.3-py3-none-any.whl -> charset_normalizer-3.5.3-py3-none-any.zip"
 SHA256="96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132"
-DEPEND="toolchain/python libs/python-pip"
+DEPEND="toolchain/python libs/python-pip tools/unzip"
 RDEPEND="toolchain/python"
 
 configure() {

@@ -4,7 +4,7 @@ DESCRIPTION="python-poetry-core for Kryonux"
 LICENSE="MIT"
 SRC_URI="https://files.pythonhosted.org/packages/b7/25/7ed0a2ea4fe12f7fd0394387b5debbcd6fdbd06e5ac9daab96ba11471da8/poetry_core-2.5.0-py3-none-any.whl -> poetry_core-2.5.0-py3-none-any.zip"
 SHA256="98ee465b66f7e14bb9fbe68fb5e00d0cff184f036993ec94610ae4b5612f3add"
-DEPEND="toolchain/python libs/python-pip"
+DEPEND="toolchain/python libs/python-pip tools/unzip"
 RDEPEND="toolchain/python"
 
 configure() {

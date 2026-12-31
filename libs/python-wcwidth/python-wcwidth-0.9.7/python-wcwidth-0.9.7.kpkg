@@ -4,7 +4,7 @@ DESCRIPTION="python-wcwidth for Kryonux"
 LICENSE="MIT"
 SRC_URI="https://files.pythonhosted.org/packages/33/e5/74c041fe5fb7f3fa4bce933cafd4a952d7c13f8d64d373d3257579ac6baf/wcwidth-0.9.7-py3-none-any.whl -> wcwidth-0.9.7-py3-none-any.zip"
 SHA256="356889beb7130574ee3c3aa84a863cd9b2de1a7d166c40a9c106165ff9b661b4"
-DEPEND="toolchain/python libs/python-pip"
+DEPEND="toolchain/python libs/python-pip tools/unzip"
 RDEPEND="toolchain/python"
 
 configure() {
