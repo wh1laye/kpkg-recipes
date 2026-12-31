@@ -1,0 +1,6 @@
+key=a973f538d010fcdc66290ff041288f78224726d4d9fc026617682af5754b3913
+sha256=92b340fe658421bee8d1a0c70322d1f792b97c636dff4deb50ae82abb0d942a4
+package=toolchain/autoconf-archive-20261111
+arch=x86_64
+parts=1
+file=toolchain-autoconf-archive-20261111-a973f538d010fcdc.kpkbin
