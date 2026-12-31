@@ -1,0 +1,22 @@
+PACKAGE=python-idna
+VERSION=3.22
+DESCRIPTION="python-idna for Kryonux"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl -> idna-3.22-py3-none-any.zip"
+SHA256="31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4"
+DEPEND="toolchain/python libs/python-pip"
+RDEPEND="toolchain/python"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  s=$(python3 -c "import sysconfig;print(sysconfig.get_path('purelib'))")
+  mkdir -p "$DESTDIR$s"
+  cp -r . "$DESTDIR$s/"
+}

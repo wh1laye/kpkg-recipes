@@ -1,0 +1,21 @@
+PACKAGE=gcr3
+VERSION=3.41.2
+DESCRIPTION="gcr3 for Kryonux"
+LICENSE="LGPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/gcr/gcr_3.41.2.orig.tar.xz -> gcr-3.41.2.tar.xz"
+SHA256="bad10f3c553a0e1854649ab59c5b2434da22ca1a54ae6138f1f53961567e1ab7"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/glib libs/gtk3 libs/libsecret libs/libgcrypt libs/p11-kit libs/libtasn1 system/dbus network/openssh"
+RDEPEND="libs/glib libs/gtk3 libs/libsecret libs/libgcrypt libs/p11-kit libs/libtasn1 system/dbus network/openssh system/glibc"
+BUILD_FLAGS="-Dintrospection=false -Dgtk_doc=false -Dsystemd=disabled -Dssh_agent=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}

@@ -1,0 +1,22 @@
+PACKAGE=python-distro
+VERSION=1.9.0
+DESCRIPTION="python-distro for Kryonux"
+LICENSE="Apache-2.0"
+SRC_URI="https://files.pythonhosted.org/packages/12/b3/231ffd4ab1fc9d679809f356cebee130ac7daa00d6d6f3206dd4fd137e9e/distro-1.9.0-py3-none-any.whl -> distro-1.9.0-py3-none-any.zip"
+SHA256="7bffd925d65168f85027d8da9af6bddab658135b840670a223589bc0c8ef02b2"
+DEPEND="toolchain/python libs/python-pip"
+RDEPEND="toolchain/python"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  s=$(python3 -c "import sysconfig;print(sysconfig.get_path('purelib'))")
+  mkdir -p "$DESTDIR$s"
+  cp -r . "$DESTDIR$s/"
+}

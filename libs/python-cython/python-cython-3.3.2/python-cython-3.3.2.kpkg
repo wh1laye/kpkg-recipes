@@ -4,17 +4,17 @@ DESCRIPTION="python-cython for Kryonux"
 LICENSE="MIT"
 SRC_URI="https://files.pythonhosted.org/packages/98/de/dff7f5fcfd06a947b16bbd66568e3e8f291cd9a17c35fd04b43b5a7ad3bf/cython-3.3.2.tar.gz -> cython-3.3.2.tar.gz"
 SHA256="e789d9fd939b74fb8c572fc2b689e3b14bd141ba95243693a546064c8179a1d3"
-DEPEND="toolchain/python toolchain/gcc libs/python-setuptools"
-RDEPEND="toolchain/python"
+DEPEND="toolchain/python toolchain/gcc libs/python-setuptools libs/python-pip"
+RDEPEND="libs/python-pip toolchain/python"
 
 configure() {
   :
 }
 
 build() {
-  python3 setup.py build
+  :
 }
 
 install() {
-  python3 setup.py install --root="$DESTDIR" --prefix=/usr
+  python3 -m pip install --no-deps --no-build-isolation --no-index --root="$DESTDIR" --prefix=/usr .
 }

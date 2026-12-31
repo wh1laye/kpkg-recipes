@@ -4,7 +4,7 @@ DESCRIPTION="git for Kryonux"
 LICENSE="GPL-2.0-only"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/git/git_2.55.0.orig.tar.xz -> git_2.55.0.orig.tar.xz"
 SHA256="457fdb04dc8728e007d4688695e6912e6f680727920f2a40bf11eacc17505357"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 toolchain/gettext libs/pcre2 network/curl libs/expat toolchain/python tools/unzip"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 toolchain/gettext libs/pcre2 network/curl libs/expat toolchain/python tools/unzip toolchain/rust"
 RDEPEND="libs/pcre2 network/curl libs/expat tools/unzip system/glibc"
 BUILD_FLAGS="--with-curl --with-openssl"
 

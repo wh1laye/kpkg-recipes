@@ -2,8 +2,8 @@ PACKAGE=jack2
 VERSION=1.9.22
 DESCRIPTION="jack2 for Kryonux"
 LICENSE="LGPL-2.1-or-later"
-SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/j/jackd2/jackd2_1.9.22~dfsg.orig.tar.gz -> jackd2_1.9.22.dfsg.orig.tar.gz"
-SHA256="e9e818a0fbc5d1fd36b0f1a86153ee7cfe10c9d3812fa1f0c6f76b2aa9fb284c"
+SRC_URI="https://github.com/jackaudio/jack2/archive/refs/tags/v1.9.22.tar.gz -> jack2-1.9.22.tar.gz"
+SHA256="1e42b9fc4ad7db7befd414d45ab2f8a159c0b30fcd6eee452be662298766a849"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make libs/alsa-lib system/dbus libs/expat libs/opus toolchain/python"
 RDEPEND="libs/alsa-lib system/dbus libs/expat libs/opus system/glibc"
 

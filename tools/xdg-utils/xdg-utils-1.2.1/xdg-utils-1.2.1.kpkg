@@ -2,22 +2,21 @@ PACKAGE=xdg-utils
 VERSION=1.2.1
 DESCRIPTION="xdg-utils for Kryonux"
 LICENSE="GPL-2.0-or-later"
-SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/x/xdg-utils/xdg-utils_1.2.1.orig.tar.gz -> xdg-utils_1.2.1.orig.tar.gz"
-SHA256="f6b648c064464c2636884c05746e80428110a576f8daacf46ef2e554dcfdae75"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/x/xdg-utils/xdg-utils_1.2.1-2ubuntu2_all.deb -> xdg-utils_1.2.1-2ubuntu2_all.deb"
+SHA256="ab0236062d2552e8c67763d9514e751900b0d64cf86c5df6e20f67cb2bd4789e"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4"
 RDEPEND="system/glibc"
 
 configure() {
-  [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
-  [ -x ./configure ] || autoreconf -fi
-  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+  :
 }
 
 build() {
-  make -C scripts scripts
+  :
 }
 
 install() {
-  mkdir -p "$DESTDIR/usr/bin"
-  for t in desktop-menu desktop-icon mime icon-resource open email screensaver settings terminal; do command install -m755 "scripts/xdg-$t" "$DESTDIR/usr/bin/xdg-$t"; done
+  mkdir -p _root "$DESTDIR"
+  tar -C _root -xf data.tar.*
+  cp -a _root/usr "$DESTDIR/"
 }

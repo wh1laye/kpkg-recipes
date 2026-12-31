@@ -19,5 +19,7 @@ install() {
   mkdir -p "$DESTDIR/usr/lib" "$DESTDIR/usr/include/nss" "$DESTDIR/usr/bin"
   cp -L dist/*.OBJ/lib/*.so dist/*.OBJ/lib/*.chk "$DESTDIR/usr/lib/"
   cp -L dist/public/nss/*.h "$DESTDIR/usr/include/nss/"
+  mkdir -p "$DESTDIR/usr/lib/pkgconfig"
+  printf '%s\n' 'prefix=/usr' 'libdir=/usr/lib' 'includedir=/usr/include/nss' '' 'Name: NSS' 'Description: Network Security Services' "Version: ${VERSION}" 'Requires: nspr' 'Libs: -L/usr/lib -lssl3 -lsmime3 -lnss3 -lnssutil3' 'Cflags: -I/usr/include/nss' > "$DESTDIR/usr/lib/pkgconfig/nss.pc"
   for t in certutil modutil pk12util; do cp -L dist/*.OBJ/bin/$t "$DESTDIR/usr/bin/"; done
 }

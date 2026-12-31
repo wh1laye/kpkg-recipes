@@ -4,7 +4,7 @@ DESCRIPTION="powertop for Kryonux"
 LICENSE="GPL-2.0-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/p/powertop/powertop_2.15.orig.tar.gz -> powertop_2.15.orig.tar.gz"
 SHA256="e58ab3fd7b8ff5f4dd0d17f11848817e7d83c0a6918145ac81de03b5dccf8f49"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 system/ncurses libs/libnl tools/pciutils toolchain/gettext"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 system/ncurses libs/libnl tools/pciutils toolchain/gettext toolchain/autoconf-archive"
 RDEPEND="system/ncurses libs/libnl tools/pciutils system/glibc"
 
 configure() {

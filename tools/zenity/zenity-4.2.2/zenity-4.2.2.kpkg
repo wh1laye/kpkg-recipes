@@ -20,5 +20,5 @@ install() {
 }
 
 prepare() {
-  :
+  sed -i "/subdir('help')/d" meson.build
 }

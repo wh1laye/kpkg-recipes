@@ -19,3 +19,7 @@ install() {
   mkdir -p "$DESTDIR/usr/bin"
   find target/release -maxdepth 1 -type f -executable -name "scx_*" -exec cp {} "$DESTDIR/usr/bin/" \;
 }
+
+prepare() {
+  sed -i '/cflags.extend.*-disable-\(ldsx\|gotox\)/d' rust/scx_cargo/src/clang_info.rs
+}

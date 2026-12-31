@@ -14,9 +14,9 @@ configure() {
 }
 
 build() {
-  make -j"${JOBS:-$(nproc)}"
+  make -j"${JOBS:-$(nproc)}" nodist_doc_DATA=
 }
 
 install() {
-  make DESTDIR="$DESTDIR" install
+  make DESTDIR="$DESTDIR" nodist_doc_DATA= install
 }

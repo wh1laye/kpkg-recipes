@@ -6,6 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/e/editorconfig-core/editorc
 SHA256="8dd22276e04aa1db0d0bf1d77a0ea0e45423f49daa15d625f55a2d96deeebb4c"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/pcre2"
 RDEPEND="libs/pcre2 system/glibc"
+BUILD_FLAGS="-DCMAKE_C_FLAGS=-Wno-error"
 
 configure() {
   cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF ${BUILD_FLAGS}

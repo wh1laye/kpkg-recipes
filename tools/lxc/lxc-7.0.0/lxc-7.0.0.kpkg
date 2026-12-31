@@ -6,7 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/l/lxc/lxc_7.0.0.orig.ta
 SHA256="ba0c860626efbac6683f351dd718edb062065e919716d787b89e3d547c5d9493"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libcap system/dbus libs/gnutls system/linux-pam libs/libseccomp system/eudev"
 RDEPEND="libs/libcap system/dbus libs/gnutls system/linux-pam libs/libseccomp system/eudev system/glibc"
-BUILD_FLAGS="-Dman=false -Dexamples=false -Dtests=false"
+BUILD_FLAGS="-Dman=false -Dexamples=false -Dtests=false -Dinit-script=sysvinit"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}

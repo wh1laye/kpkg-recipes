@@ -1,0 +1,20 @@
+PACKAGE=linux-firmware
+VERSION=20261224
+DESCRIPTION="linux-firmware for Kryonux"
+LICENSE="LicenseRef-linux-firmware"
+SRC_URI="https://www.kernel.org/pub/linux/kernel/firmware/linux-firmware-20261224.tar.xz -> linux-firmware-20261224.tar.xz"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  mkdir -p "$DESTDIR/usr/lib/firmware"
+  if [ -x ./copy-firmware.sh ]; then ./copy-firmware.sh "$DESTDIR/usr/lib/firmware"; else cp -a . "$DESTDIR/usr/lib/firmware/"; rm -rf "$DESTDIR/usr/lib/firmware/debian"; fi
+}

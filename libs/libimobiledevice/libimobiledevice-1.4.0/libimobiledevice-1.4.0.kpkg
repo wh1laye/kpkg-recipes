@@ -4,8 +4,8 @@ DESCRIPTION="libimobiledevice for Kryonux"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libi/libimobiledevice/libimobiledevice_1.4.0+git20261208.orig.tar.xz -> libimobiledevice_1.4.0+git20261208.orig.tar.xz"
 SHA256="860128376bf4ed6a4bfd8ee41534525015d80569ae2eec8c31e423a44600b755"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/glib libs/libimobiledevice-glue libs/libplist toolchain/python libs/gnutls libs/libgcrypt libs/libusb libs/libusbmuxd"
-RDEPEND="libs/glib libs/libimobiledevice-glue libs/libplist libs/gnutls libs/libgcrypt libs/libusb libs/libusbmuxd system/glibc"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/glib libs/libimobiledevice-glue libs/libplist toolchain/python libs/gnutls libs/libgcrypt libs/libusb libs/libusbmuxd libs/libtatsu"
+RDEPEND="libs/libtatsu libs/glib libs/libimobiledevice-glue libs/libplist libs/gnutls libs/libgcrypt libs/libusb libs/libusbmuxd system/glibc"
 
 configure() {
   [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi

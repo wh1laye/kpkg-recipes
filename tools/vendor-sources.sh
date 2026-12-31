@@ -77,7 +77,15 @@ vend() {
         git clone -q --depth 1 --branch "$tag" "$url" "$dir"
       fi
       case $kind in
-        cargo) (cd "$dir" && mkdir -p .cargo && cargo vendor vendor > .cargo/config.toml) ;;
+        cargo) (
+          cd "$dir"
+          out=vendor
+          [ ! -e vendor ] || out=vendor-crates
+          sync=()
+          [ ! -f dolby_vision/Cargo.toml ] || sync=(--sync dolby_vision/Cargo.toml)
+          mkdir -p .cargo
+          cargo vendor "${sync[@]}" "$out" >> .cargo/config.toml
+        ) ;;
         go) (cd "$dir" && GOTOOLCHAIN=auto go mod vendor) ;;
         git) [ ! -f "$dir/meson.build" ] || (cd "$dir" && { command -v meson >/dev/null || pip install --break-system-packages -q meson; } && meson subprojects download) ;;
       esac

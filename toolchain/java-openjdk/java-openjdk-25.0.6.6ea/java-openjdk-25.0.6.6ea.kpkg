@@ -15,7 +15,8 @@ configure() {
 
 build() {
   cd "$(dirname "$(find "$PWD" -maxdepth 2 -name configure -type f | head -n 1)")"
-  make images
+  unset MAKEFLAGS
+  make images JOBS="${JOBS:-$(nproc)}"
 }
 
 install() {

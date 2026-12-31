@@ -1,0 +1,20 @@
+PACKAGE=python-pyinotify
+VERSION=0.9.6
+DESCRIPTION="python-pyinotify for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://files.pythonhosted.org/packages/e3/c0/fd5b18dde17c1249658521f69598f3252f11d9d7a980c5be8619970646e1/pyinotify-0.9.6.tar.gz -> pyinotify-0.9.6.tar.gz"
+SHA256="9c998a5d7606ca835065cdabc013ae6c66eb9ea76a00a1e3bc6e0cfe2b4f71f4"
+DEPEND="toolchain/python libs/python-pip toolchain/gcc libs/python-setuptools"
+RDEPEND="toolchain/python"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  python3 -m pip install --no-deps --no-build-isolation --no-index --root="$DESTDIR" --prefix=/usr .
+}

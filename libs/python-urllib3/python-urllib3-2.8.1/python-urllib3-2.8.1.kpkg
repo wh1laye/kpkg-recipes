@@ -1,0 +1,22 @@
+PACKAGE=python-urllib3
+VERSION=2.8.1
+DESCRIPTION="python-urllib3 for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl -> urllib3-2.8.1-py3-none-any.zip"
+SHA256="12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435"
+DEPEND="toolchain/python libs/python-pip"
+RDEPEND="toolchain/python"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  s=$(python3 -c "import sysconfig;print(sysconfig.get_path('purelib'))")
+  mkdir -p "$DESTDIR$s"
+  cp -r . "$DESTDIR$s/"
+}

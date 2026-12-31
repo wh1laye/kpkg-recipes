@@ -1,0 +1,22 @@
+PACKAGE=python-click
+VERSION=8.5.1
+DESCRIPTION="python-click for Kryonux"
+LICENSE="BSD-3-Clause"
+SRC_URI="https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl -> click-8.5.1-py3-none-any.zip"
+SHA256="8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+DEPEND="toolchain/python libs/python-pip"
+RDEPEND="toolchain/python"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  s=$(python3 -c "import sysconfig;print(sysconfig.get_path('purelib'))")
+  mkdir -p "$DESTDIR$s"
+  cp -r . "$DESTDIR$s/"
+}

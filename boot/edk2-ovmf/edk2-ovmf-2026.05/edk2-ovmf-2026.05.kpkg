@@ -2,8 +2,8 @@ PACKAGE=edk2-ovmf
 VERSION=2026.05
 DESCRIPTION="edk2-ovmf for Kryonux"
 LICENSE="BSD-2-Clause-Patent"
-SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/e/edk2/ovmf_2026.05-2ubuntu3_all.deb -> ovmf_2026.05-2ubuntu3_all.deb"
-SHA256="c028ba33568858f5860e46c1574e7e38db88000cc07bf3a57f6fa1da4c32cd95"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/e/edk2/ovmf-generic_2026.05-2ubuntu3_all.deb -> ovmf-generic_2026.05-2ubuntu3_all.deb"
+SHA256="3172ee2716128857d75dee8c80b2109ddaa6e20835fc9fa32aab64cec186f8bb"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/binutils"
 RDEPEND="system/glibc"
 
@@ -16,9 +16,8 @@ build() {
 }
 
 install() {
-  mkdir -p _root
+  mkdir -p _root "$DESTDIR/usr"
   tar -C _root -xf data.tar.*
-  mkdir -p "$DESTDIR/usr"
   cp -a _root/usr/. "$DESTDIR/usr/"
   rm -rf "$DESTDIR/usr/share/doc" "$DESTDIR/usr/share/lintian"
 }

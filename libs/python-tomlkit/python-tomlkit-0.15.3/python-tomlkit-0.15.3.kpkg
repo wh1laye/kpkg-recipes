@@ -1,0 +1,22 @@
+PACKAGE=python-tomlkit
+VERSION=0.15.3
+DESCRIPTION="python-tomlkit for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://files.pythonhosted.org/packages/c3/49/6b0a22e69c844c0b18cb66c206bdd791693d0cf845badc5f84e6448f2192/tomlkit-0.15.3-py3-none-any.whl -> tomlkit-0.15.3-py3-none-any.zip"
+SHA256="a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1"
+DEPEND="toolchain/python libs/python-pip"
+RDEPEND="toolchain/python"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  s=$(python3 -c "import sysconfig;print(sysconfig.get_path('purelib'))")
+  mkdir -p "$DESTDIR$s"
+  cp -r . "$DESTDIR$s/"
+}

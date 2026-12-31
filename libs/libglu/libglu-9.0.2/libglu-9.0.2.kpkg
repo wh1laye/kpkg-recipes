@@ -6,6 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/libg/libglu/libglu_9.0.
 SHA256="24effdfb952453cc00e275e1c82ca9787506aba0282145fff054498e60e19a65"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/mesa"
 RDEPEND="libs/mesa system/glibc"
+BUILD_FLAGS="-Dgl_provider=gl"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}

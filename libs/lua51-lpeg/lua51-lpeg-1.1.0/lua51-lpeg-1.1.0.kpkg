@@ -4,7 +4,7 @@ DESCRIPTION="lua51-lpeg for Kryonux"
 LICENSE="MIT"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/l/lua-lpeg/lua-lpeg_1.1.0.orig.tar.gz -> lua-lpeg_1.1.0.orig.tar.gz"
 SHA256="4b155d67d2246c1ffa7ad7bc466c1ea899bbc40fef0257cc9c03cecbaed4352a"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/luajit"
 RDEPEND="system/glibc"
 
 configure() {
@@ -12,7 +12,7 @@ configure() {
 }
 
 build() {
-  make LUADIR=/usr/include
+  make LUADIR=/usr/include/luajit-2.1
 }
 
 install() {

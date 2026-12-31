@@ -1,0 +1,22 @@
+PACKAGE=python-certifi
+VERSION=2026.11.20
+DESCRIPTION="python-certifi for Kryonux"
+LICENSE="MPL-2.0"
+SRC_URI="https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl -> certifi-2026.11.20-py3-none-any.zip"
+SHA256="7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+DEPEND="toolchain/python libs/python-pip"
+RDEPEND="toolchain/python"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  s=$(python3 -c "import sysconfig;print(sysconfig.get_path('purelib'))")
+  mkdir -p "$DESTDIR$s"
+  cp -r . "$DESTDIR$s/"
+}

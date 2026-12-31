@@ -6,7 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/a/audit/audit_4.2.1.orig.ta
 SHA256="42876d195ee2ded19e5f72d7664096eee314928aa36ad346719ba5b25818fc84"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/libcap-ng libs/krb5 system/openssl toolchain/python"
 RDEPEND="libs/libcap-ng libs/krb5 system/openssl system/glibc"
-BUILD_FLAGS="--without-python3"
+BUILD_FLAGS="--without-python3 --disable-zos-remote"
 
 configure() {
   [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi

@@ -72,6 +72,14 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## [Unreleased]
 
+### Fixes for failed recipe builds
+
+- Replaced empty Ubuntu meta packages for `linux-firmware` and `edk2-ovmf` with the real sources
+- Fixed build or install failures in xdg-utils, which, tree, go, lua51-lpeg, powertop, git, jack2, tpm2-tss, ryzenadj, libgit2, editorconfig-core, lua-luv, the Python packages, lxc, exiv2, volume_key, libcacard, glibmm-2.68, enchant, shaderc, libimobiledevice, libtheora, ghostscript, audit, vulkan-tools, auto-cpufreq, libglu, gtk3, xorg-server, java-openjdk, libjxl, ayugram-desktop, zenity, loupe, gnome-keyring, qt6-graphs and scx-scheds
+- `go` is installed from the official Go binary release
+- Added autoconf-archive, gcr3, libtatsu and the Python libraries needed by auto-cpufreq
+- Vendoring now covers the libdovi workspace and keeps the own `vendor` directory of ski
+
 ### Checksums and automation
 - `shared-mime-info` 2.4 is downloaded from the `vendor` release, because GitLab serves two different archives for one URL; `fill-checksums` publishes it
 - `recipes` runs on every push, `fill-checksums` runs on pushes that change recipes

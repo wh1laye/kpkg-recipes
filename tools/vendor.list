@@ -28,3 +28,4 @@ tools/kitty go kovidgoyal/kitty v0.51.1
 libs/tg-owt git desktop-app/tg_owt master
 libs/tde2e git tdlib/td master
 tools/ayugram-desktop git AyuGram/AyuGramDesktop v7.2.9
+tools/loupe cargo GNOME/loupe 50.0

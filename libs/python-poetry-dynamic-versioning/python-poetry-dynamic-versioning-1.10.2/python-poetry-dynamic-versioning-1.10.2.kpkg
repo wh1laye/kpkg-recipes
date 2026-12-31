@@ -1,0 +1,22 @@
+PACKAGE=python-poetry-dynamic-versioning
+VERSION=1.10.2
+DESCRIPTION="python-poetry-dynamic-versioning for Kryonux"
+LICENSE="MIT"
+SRC_URI="https://files.pythonhosted.org/packages/ec/30/d4f6dad5a0ef3e6c8f3b7bf41bebcc7beb5eee07a3be8d7907969327b9a5/poetry_dynamic_versioning-1.10.2-py3-none-any.whl -> poetry_dynamic_versioning-1.10.2-py3-none-any.zip"
+SHA256="fa2af087436638eb73610fcc3aeec086bcaf45cf6a23d1f647ba315d623e6c7f"
+DEPEND="toolchain/python libs/python-pip libs/python-dunamai libs/python-jinja2 libs/python-tomlkit libs/python-poetry-core"
+RDEPEND="toolchain/python libs/python-dunamai libs/python-jinja2 libs/python-tomlkit libs/python-poetry-core"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  s=$(python3 -c "import sysconfig;print(sysconfig.get_path('purelib'))")
+  mkdir -p "$DESTDIR$s"
+  cp -r . "$DESTDIR$s/"
+}
