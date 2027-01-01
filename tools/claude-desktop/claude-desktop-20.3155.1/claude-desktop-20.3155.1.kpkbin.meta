@@ -1,0 +1,6 @@
+key=ddb9286328111e139a9b1bcdddf7f84c1edfc778d1bb0c362a226a50be8799c7
+sha256=55b79994ec90e484886a846d797062f5e2fe6d7a1a277298b47f0ab76486f906
+package=tools/claude-desktop-20.3155.1
+arch=x86_64
+parts=1
+file=tools-claude-desktop-20.3155.1-ddb9286328111e13.kpkbin
