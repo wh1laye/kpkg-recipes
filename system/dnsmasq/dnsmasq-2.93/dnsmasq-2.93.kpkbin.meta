@@ -1,0 +1,6 @@
+key=abf2e93743c69645b111b0e829745cbcd970bca0c73ca430fa4a3cfbb0cdbff1
+sha256=12633eedfb30f9414591aafb23de0b874dde487c846c42e90b98354255ece107
+package=system/dnsmasq-2.93
+arch=x86_64
+parts=1
+file=system-dnsmasq-2.93-abf2e93743c69645.kpkbin
