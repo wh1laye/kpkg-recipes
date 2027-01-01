@@ -1,0 +1,7 @@
+key=c4c5e487715bbe3eeec59a5f204d1a2105cb323723982a29cd7f000b6db3a408
+sha256=a21e4fb9b3d094193f1197d24549cc7534f9fdebb592b8fb5ead374c0335052d
+package=tools/gnome-keyring-51.1
+arch=x86_64
+parts=1
+file=tools-gnome-keyring-51.1-c4c5e487715bbe3e.kpkbin
+release=binpkgs-2
