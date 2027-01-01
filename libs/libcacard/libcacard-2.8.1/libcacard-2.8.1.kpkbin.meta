@@ -1,0 +1,6 @@
+key=3d0f3e2965f6949e3bfa02260e111bcdc216c933c36464b36b15a8ed6bb6bb7e
+sha256=e976713b22dffc93d2ee179bfa55c8fbb3ce41db0f91d7759d2820b89d2ac11d
+package=libs/libcacard-2.8.1
+arch=x86_64
+parts=1
+file=libs-libcacard-2.8.1-3d0f3e2965f6949e.kpkbin
