@@ -1,0 +1,6 @@
+key=73fe4607cb81d5da4a230975183ed94160589619bc771d1bc31744034919df7d
+sha256=5e59c12c1564affcbff7aa2b58d601d00b0f4ce30126f65be5e7e63bc685c4e7
+package=tools/mate-polkit-1.26.1
+arch=x86_64
+parts=1
+file=tools-mate-polkit-1.26.1-73fe4607cb81d5da.kpkbin
