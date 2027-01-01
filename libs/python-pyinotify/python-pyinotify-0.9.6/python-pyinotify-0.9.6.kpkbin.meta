@@ -1,0 +1,6 @@
+key=58ab151aa1bbd1019b9a6068a0dc1050b362e537bd1fd8e11ef6a686cb5c1a8d
+sha256=edd54d19714fb4302543f26a2afa8dbddd49bf6cb4a1b7271649fe86b0881c6f
+package=libs/python-pyinotify-0.9.6
+arch=x86_64
+parts=1
+file=libs-python-pyinotify-0.9.6-58ab151aa1bbd101.kpkbin
