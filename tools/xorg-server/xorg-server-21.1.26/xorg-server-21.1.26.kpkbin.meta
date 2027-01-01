@@ -1,0 +1,6 @@
+key=a12864646ed95aa747a5b44109064b4e609d7b3a650035b4779bf10c307c75f6
+sha256=cbe928cd4cdf774e9b7fc5a4112238708c756ef0f63c3a5f41282d626370e1a9
+package=tools/xorg-server-21.1.26
+arch=x86_64
+parts=1
+file=tools-xorg-server-21.1.26-a12864646ed95aa7.kpkbin
