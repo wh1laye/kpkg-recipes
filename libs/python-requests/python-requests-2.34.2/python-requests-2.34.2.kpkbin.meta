@@ -1,0 +1,6 @@
+key=87be0fea7e67bd03e3a61b3a501cb609eb1c73fcb741d660496dd84d2926a7e6
+sha256=4589ecd71fe5d2a96f118576df7e41594ba8af9ae38a95cfba210f8077bb6eab
+package=libs/python-requests-2.34.2
+arch=x86_64
+parts=1
+file=libs-python-requests-2.34.2-87be0fea7e67bd03.kpkbin
