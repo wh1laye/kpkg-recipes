@@ -1,6 +1,6 @@
-key=57ad6cd3e9b447d9d65bbbe204ac94bf7e646da349969581ca1e761a1787c3ac
-sha256=3b9b47a4a3d9d40a8444c28d6b9a80fa93fec35dc7abad348973607d62f7d746
+key=bee4e9c190cd30a79db8e73c441e7354389e9cb121156a813b88c4a8cd54f770
+sha256=6cca0145aff8c00b0a13ab5ba61739af4bee59f264c81215effa6d666f8865c1
 package=libs/libepoxy-1.5.10
 arch=x86_64
 parts=1
-file=libs-libepoxy-1.5.10-57ad6cd3e9b447d9.kpkbin
+file=libs-libepoxy-1.5.10-bee4e9c190cd30a7.kpkbin
