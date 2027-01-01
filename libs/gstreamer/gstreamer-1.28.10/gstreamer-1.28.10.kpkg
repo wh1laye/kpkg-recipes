@@ -4,8 +4,8 @@ DESCRIPTION="gstreamer for Kryonux"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/gstreamer1.0_1.28.10.orig.tar.xz -> gstreamer1.0_1.28.10.orig.tar.xz"
 SHA256="041320e1889a998af84084546dbc4028d977727c4b9e247e67b6716dc0e597f8"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gobject-introspection system/zlib libs/glib toolchain/bison toolchain/flex libs/libcap libs/glib-gir"
-RDEPEND="libs/gobject-introspection system/zlib libs/glib libs/libcap system/glibc"
+DEPEND="libs/libunwind libs/elfutils toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gobject-introspection system/zlib libs/glib toolchain/bison toolchain/flex libs/libcap libs/glib-gir"
+RDEPEND="libs/libunwind libs/elfutils libs/gobject-introspection system/zlib libs/glib libs/libcap system/glibc"
 BUILD_FLAGS="-Dtests=disabled -Dexamples=disabled"
 
 configure() {

@@ -22,6 +22,6 @@ install() {
 }
 
 prepare() {
-  sed -i '/GTK_DOC_CHECK/d;/^docs\//d' configure.ac
+  sed -i 's/^GTK_DOC_CHECK.*/AM_CONDITIONAL([ENABLE_GTK_DOC], [false])/;/^docs\//d' configure.ac
   sed -i '/^[[:space:]]*docs \\$/d' Makefile.am
 }

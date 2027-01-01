@@ -4,6 +4,9 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Fixed the binary builds of libdbusmenu, volume_key, java-openjdk, gstreamer for spice, timeshift, gnome-text-editor, kitty, powertop, pangomm-2.48, easyeffects, gamescope and ayugram-desktop, added mm-common, gsl, zita-convolver and webrtc-audio-processing-2, updated pixman to 0.46.4 and pinned tg-owt to the commit AyuGram expects
+- `bin-build.sh` prints make and linker failures of a failed build
+
 - Fixed the binary builds of powertop, scx-scheds, vapoursynth, usbmuxd, kitty, man-db, java-openjdk, volume_key, vte, libdbusmenu, spice, libspelling, gnome-keyring, ayugram-desktop, gamescope and easyeffects, added onetbb, python-pyparsing and tlottie, updated libdrm to 2.4.134
 - `bin-publish.sh` never removes assets and continues in the releases `binpkgs-2`, `binpkgs-3` and so on, `bin-build.sh` prints the first errors of a failed build
 

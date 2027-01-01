@@ -1,0 +1,20 @@
+PACKAGE=gsl
+VERSION=2.8
+DESCRIPTION="GNU Scientific Library"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/g/gsl/gsl_2.8+dfsg.orig.tar.gz -> gsl_2.8.dfsg.orig.tar.gz"
+SHA256="69614b7005133a2d3a75827044164de98670568382e3192888a3185578451a70"
+DEPEND="toolchain/gcc toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  ./configure --prefix=/usr --libdir=/usr/lib --disable-static
+}
+
+build() {
+  make -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make DESTDIR="$DESTDIR" install
+}

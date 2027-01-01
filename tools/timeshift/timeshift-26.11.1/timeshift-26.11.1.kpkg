@@ -6,6 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/t/timeshift/timeshift_2
 SHA256="8e6ec74c88b205fbbbb53f46ac7c3aa3203089aabb398deb5d177b32a7a494e2"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libgee libs/gtk3 libs/json-glib libs/vte toolchain/vala"
 RDEPEND="libs/libgee libs/gtk3 libs/json-glib libs/vte system/glibc"
+BUILD_FLAGS="-Dxapp=false"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}

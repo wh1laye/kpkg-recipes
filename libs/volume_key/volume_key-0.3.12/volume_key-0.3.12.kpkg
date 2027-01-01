@@ -15,9 +15,9 @@ configure() {
 }
 
 build() {
-  make -j"${JOBS:-$(nproc)}"
+  make -j"${JOBS:-$(nproc)}" GPGME_LIBS=-lgpgme
 }
 
 install() {
-  make DESTDIR="$DESTDIR" install
+  make GPGME_LIBS=-lgpgme DESTDIR="$DESTDIR" install
 }

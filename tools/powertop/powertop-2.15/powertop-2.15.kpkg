@@ -11,6 +11,7 @@ configure() {
   [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
   [ -x ./configure ] || autoreconf -fi
   ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+  sed -i 's/^GETTEXT_MACRO_VERSION = .*/GETTEXT_MACRO_VERSION = 0.22/' po/Makefile
 }
 
 build() {

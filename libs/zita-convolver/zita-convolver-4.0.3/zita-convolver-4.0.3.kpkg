@@ -1,0 +1,25 @@
+PACKAGE=zita-convolver
+VERSION=4.0.3
+DESCRIPTION="Partitioned convolution engine library"
+LICENSE="GPL-3.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/z/zita-convolver/zita-convolver_4.0.3.orig.tar.bz2"
+SHA256="9aa11484fb30b4e6ef00c8a3281eebcfad9221e3937b1beb5fe21b748d89325f"
+DEPEND="toolchain/gcc toolchain/make libs/fftw"
+RDEPEND="libs/fftw system/glibc"
+
+prepare() {
+  sed -i '/-march=native/d;/^\tldconfig$/d' source/Makefile
+}
+
+configure() {
+  :
+}
+
+build() {
+  make -C source -j"${JOBS:-$(nproc)}"
+}
+
+install() {
+  make -C source PREFIX=/usr LIBDIR=/usr/lib DESTDIR="$DESTDIR" install
+  ln -s libzita-convolver.so.4.0.3 "$DESTDIR/usr/lib/libzita-convolver.so.4"
+}

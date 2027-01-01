@@ -1,0 +1,21 @@
+PACKAGE=mm-common
+VERSION=1.0.8
+DESCRIPTION="Build utilities for the C++ GNOME bindings"
+LICENSE="GPL-2.0-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/m/mm-common/mm-common_1.0.8.orig.tar.xz"
+SHA256="b189ee636e839d12c00dabefae099fd488ab2358dec24d264761c011950b02a9"
+DEPEND="toolchain/meson toolchain/ninja toolchain/python"
+RDEPEND="toolchain/python"
+BUILD_FLAGS="-Duse-network=false"
+
+configure() {
+  meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
+}
+
+build() {
+  meson compile -C build -j "${JOBS:-$(nproc)}"
+}
+
+install() {
+  DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}
