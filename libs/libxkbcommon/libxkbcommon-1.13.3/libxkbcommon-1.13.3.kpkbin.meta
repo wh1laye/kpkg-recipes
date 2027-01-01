@@ -1,6 +1,6 @@
-key=d58eed3e591b0ea8ad62b4557f91b772ee5c22d6d460bb526c213d234f6a5de6
-sha256=73df64cc58c94687bb0686fa48981135d09505466906a3f92c80540ad5d35459
+key=88bbdc0162d382fa6b8837036a31430acc4ddda7e034e5e04ab0c1d3ae5f728d
+sha256=c9a5f8b5139b9485967f92a7faac98f3b3671892127debc928a9487db4812a23
 package=libs/libxkbcommon-1.13.3
 arch=x86_64
 parts=1
-file=libs-libxkbcommon-1.13.3-d58eed3e591b0ea8.kpkbin
+file=libs-libxkbcommon-1.13.3-88bbdc0162d382fa.kpkbin
