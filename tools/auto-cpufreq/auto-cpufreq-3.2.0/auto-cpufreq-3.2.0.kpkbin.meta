@@ -1,0 +1,6 @@
+key=42624cb1022936fdea45ac6ccb88963447e018f2ecd59ab0a6f920adf5f61be2
+sha256=80e35bae2af74b3efbc9f996a9d2ce1cbc8dab6ad4c7e6bf0776247169b68e39
+package=tools/auto-cpufreq-3.2.0
+arch=x86_64
+parts=1
+file=tools-auto-cpufreq-3.2.0-42624cb1022936fd.kpkbin
