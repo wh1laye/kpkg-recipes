@@ -1,0 +1,6 @@
+key=8667f7da61f0e715527e410afafe8560432aa4a1b3c5c759d7f4ea0e3a14eaa5
+sha256=7f761be5f75326f65e1248f8aa0d45fe4dfe2ac7323514a03a9e4ad8fa8fcfef
+package=system/ostree-2026.7
+arch=x86_64
+parts=1
+file=system-ostree-2026.7-8667f7da61f0e715.kpkbin
