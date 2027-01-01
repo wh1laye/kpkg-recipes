@@ -52,7 +52,9 @@ jobs:
         run: |
           set -eu
           R=/mnt/kr
-          gh release view binpkgs --json assets -q '.assets[].name' > "$RUNNER_TEMP/assets.txt" 2>/dev/null || true
+          for t in $(gh release list -L 100 --json tagName -q '.[].tagName' | grep -xE 'binpkgs(-[0-9]+)?'); do
+            gh release view "$t" --json assets -q '.assets[].name'
+          done > "$RUNNER_TEMP/assets.txt"
           sudo install -Dm644 "$RUNNER_TEMP/kryonux/kpkg/etc/kpkg/binhost.pub" "$R/etc/kpkg/binhost.pub"
           sudo mkdir -p "$R/var/db/repos/kpkg-recipes" "$R/var/tmp/binout" "$R/var/tmp/ci-logs" "$R/var/tmp/kpkg-src"
           tar --exclude=.git -cf - . | sudo tar --no-same-owner -xf - -C "$R/var/db/repos/kpkg-recipes"

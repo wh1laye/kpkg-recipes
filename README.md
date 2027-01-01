@@ -55,7 +55,7 @@ doas kpkg install ./name-1.0.kpkg
 
 ## 📦 Binary packages
 
-`kpkg install rust` compiles from source, `kpkg install rust-bin` downloads the signed binary. The **binpkgs** workflow builds only new and changed recipes, uploads them to the `binpkgs` release, and commits only the signed `name-version.kpkbin.meta` next to each recipe. Unused files are removed after 14 days.
+`kpkg install rust` compiles from source, `kpkg install rust-bin` downloads the signed binary. The **binpkgs** workflow builds only new and changed recipes, uploads them to the `binpkgs` release, and commits only the signed `name-version.kpkbin.meta` next to each recipe. Files are never removed: when a release gets close to the limit of 1000 files, the next one, `binpkgs-2` and so on, is created.
 
 Setup, once: run `minisign -G -W -E -p binhost.pub -s binhost.key`, put the whole `binhost.key` into the repository secret `BINPKG_KEY`, and commit `binhost.pub` to Kryonux as `kpkg/etc/kpkg/binhost.pub`.
 

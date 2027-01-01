@@ -71,7 +71,7 @@ for p in $order; do
     cp "$tar" "$to/$file"
     parts=1
   fi
-  { grep -Ev '^(parts|file)=' "$tar.meta"; echo "parts=$parts"; echo "file=$file"; } > "$to/$nv.kpkbin.meta"
+  { grep -Ev '^(parts|file|release)=' "$tar.meta"; echo "parts=$parts"; echo "file=$file"; } > "$to/$nv.kpkbin.meta"
   built=$((built+1)); echo "built $p" >> "$LOGS/report.txt"
 done
 echo "built=$built failed=$failed blocked=$blocked left=$left" | tee -a "$LOGS/report.txt"
