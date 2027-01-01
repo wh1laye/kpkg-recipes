@@ -1,6 +1,6 @@
-key=9678f09f4fa729a4b57bdcd6897f892c6f599009c1687bba0ffd86efc2ae127e
-sha256=2456d5eb73971a2bed7f88e6adbd508b92dfc2a17991055b89b286df6f26687b
+key=c0daa77b38495a23eb141d531a4de4945735ba2f34884ba3b3ebd48e8c9e6208
+sha256=616f76e81c7b897e6746201dd5970c1ed3434f10c6a8f58e7680879d7e5b5822
 package=libs/python-cython-3.3.2
 arch=x86_64
 parts=1
-file=libs-python-cython-3.3.2-9678f09f4fa729a4.kpkbin
+file=libs-python-cython-3.3.2-c0daa77b38495a23.kpkbin
