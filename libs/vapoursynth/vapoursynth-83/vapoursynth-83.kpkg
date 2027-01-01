@@ -2,19 +2,27 @@ PACKAGE=vapoursynth
 VERSION=83
 DESCRIPTION="vapoursynth for Kryonux"
 LICENSE="LGPL-2.1-or-later"
-SRC_URI="https://github.com/vapoursynth/vapoursynth/archive/refs/tags/R83.tar.gz -> vapoursynth-R83.tar.gz"
-SHA256="9f024aa7398a10b3a88a592c41f9b9928a9c62ab6017599ebdb3902ae7cfdfd0"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/python-cython libs/zimg toolchain/python"
-RDEPEND="libs/python-cython libs/zimg system/glibc"
+SRC_URI="https://github.com/vapoursynth/vapoursynth/archive/refs/tags/R83.tar.gz -> vapoursynth-R83.tar.gz https://github.com/KhronosGroup/glslang/archive/refs/tags/vulkan-sdk-1.4.357.0.tar.gz -> glslang-vulkan-sdk-1.4.357.0.tar.gz"
+SHA256="9f024aa7398a10b3a88a592c41f9b9928a9c62ab6017599ebdb3902ae7cfdfd0 81038794e20494556edbcc0fc70fa984d71d1b440f9c49adf2cbaaa60a519757"
+DEPEND="libs/vulkan-headers libs/vulkan-loader toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/python-cython libs/zimg toolchain/python"
+RDEPEND="libs/vulkan-headers libs/vulkan-loader libs/python-cython libs/zimg system/glibc"
 
 configure() {
+  cd vapoursynth-R83
   meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
 }
 
 build() {
+  cd vapoursynth-R83
   meson compile -C build -j "${JOBS:-$(nproc)}"
 }
 
 install() {
+  cd vapoursynth-R83
   DESTDIR="$DESTDIR" meson install -C build --no-rebuild
+}
+
+prepare() {
+  mv glslang-vulkan-sdk-1.4.357.0 vapoursynth-R83/subprojects/glslang
+  cp -r vapoursynth-R83/subprojects/packagefiles/glslang/. vapoursynth-R83/subprojects/glslang/
 }

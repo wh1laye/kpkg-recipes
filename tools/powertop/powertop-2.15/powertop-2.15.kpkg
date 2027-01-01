@@ -20,3 +20,7 @@ build() {
 install() {
   make DESTDIR="$DESTDIR" install
 }
+
+prepare() {
+  sed -i 's/AM_GNU_GETTEXT_VERSION(\[[0-9.]*\])/AM_GNU_GETTEXT_VERSION([0.22])/' configure.ac
+}

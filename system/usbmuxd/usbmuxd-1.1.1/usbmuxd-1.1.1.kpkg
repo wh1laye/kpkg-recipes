@@ -25,4 +25,5 @@ install() {
 prepare() {
   echo 1.1.1 > .tarball-version
   sed -i '/^enum plist_format_t {/,/};/d' src/utils.h
+  sed -i 's/enum plist_format_t/plist_format_t/g' src/*.c src/*.h
 }

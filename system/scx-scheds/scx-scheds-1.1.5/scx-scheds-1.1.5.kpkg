@@ -12,6 +12,7 @@ configure() {
 }
 
 build() {
+  export BPF_EXTRA_CFLAGS_POST_INCL=-fno-jump-tables
   cargo build --release --offline -j "${JOBS:-$(nproc)}"
 }
 

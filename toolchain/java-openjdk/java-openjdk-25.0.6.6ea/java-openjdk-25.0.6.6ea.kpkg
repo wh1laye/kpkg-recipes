@@ -10,7 +10,7 @@ RDEPEND="tools/zip tools/unzip system/gawk tools/cpio system/procps libs/libXtst
 configure() {
   b=$(echo "$PWD"/jdk-25*)
   cd "$(dirname "$(find "$PWD" -maxdepth 2 -name configure -type f | head -n 1)")"
-  bash configure --prefix=/usr --with-boot-jdk="$b" --with-debug-level=release --disable-warnings-as-errors --with-native-debug-symbols=none --with-zlib=system
+  bash configure --prefix=/usr --with-boot-jdk="$b" --with-debug-level=release --disable-warnings-as-errors --with-native-debug-symbols=none --with-zlib=system --with-harfbuzz=system --with-extra-cflags="-I/usr/include/harfbuzz -I/usr/include/PCSC" --with-extra-cxxflags="-I/usr/include/harfbuzz -I/usr/include/PCSC"
 }
 
 build() {

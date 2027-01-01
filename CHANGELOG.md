@@ -4,6 +4,9 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Fixed the binary builds of powertop, scx-scheds, vapoursynth, usbmuxd, kitty, man-db, java-openjdk, volume_key, vte, libdbusmenu, spice, libspelling, gnome-keyring, ayugram-desktop, gamescope and easyeffects, added onetbb, python-pyparsing and tlottie, updated libdrm to 2.4.134
+- `bin-publish.sh` removes unused assets before the release reaches the file limit and `bin-build.sh` prints the first errors of a failed build
+
 - Fixed the workflow description, the `ROOT_INSTALL` field and typos in the documents
 - Fixed the second round of failed builds: `setuptools` no longer breaks on the system Python, wheel recipes depend on `unzip`, `llvm` builds the BPF target and `gdbm` was added
 - Replaced empty Ubuntu meta packages for `linux-firmware` and `edk2-ovmf` with the real sources

@@ -20,3 +20,8 @@ build() {
 install() {
   make DESTDIR="$DESTDIR" install
 }
+
+prepare() {
+  sed -i '/GTK_DOC_CHECK/d;/^docs\//d' configure.ac
+  sed -i '/^[[:space:]]*docs \\$/d' Makefile.am
+}

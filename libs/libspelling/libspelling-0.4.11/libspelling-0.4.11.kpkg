@@ -6,7 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libs/libspelling/libspellin
 SHA256="52e53ec3fba0f604cfd0931e26af7f7241a0d4f0208dd5574f43b3589f6d28b2"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/gtk4 libs/gtksourceview5 libs/enchant libs/icu libs/gobject-introspection libs/glib-gir toolchain/vala"
 RDEPEND="libs/gtk4 libs/gtksourceview5 libs/enchant libs/icu libs/gobject-introspection libs/glib-gir system/glibc"
-BUILD_FLAGS="-Ddocs=false"
+BUILD_FLAGS="-Ddocs=false -Dsysprof=false"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}

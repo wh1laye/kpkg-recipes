@@ -13,6 +13,7 @@ sed -n 2p "$key" | grep -qxE 'RW[A-Za-z0-9+/]{209}=' || { echo "::error::BINPKG_
 cd "$REPO"
 TAG=${TAG:-binpkgs}
 KEEP_DAYS=${KEEP_DAYS:-14}
+MAX_ASSETS=${MAX_ASSETS:-850}
 gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --latest=false --title "$TAG" --notes "Signed binary packages for kpkg"
 
 push() {
@@ -23,6 +24,23 @@ push() {
   done
   return 1
 }
+
+used=$(mktemp)
+trap 'rm -f "$key" "$used"' EXIT
+prune() {
+  local total name created limit
+  find "$REPO" -name '*.kpkbin.meta' -exec sed -n 's/^file=//p' {} + > "$used"
+  limit=$(date -u -d "-$KEEP_DAYS days" +%Y-%m-%dT%H:%M:%SZ)
+  total=$(gh release view "$TAG" --json assets -q '.assets | length')
+  while read -r name created; do
+    grep -qxF "${name%.[0-9][0-9]}" "$used" && continue
+    [[ $created < $limit ]] || [ "$total" -gt "$MAX_ASSETS" ] || continue
+    gh release delete-asset "$TAG" "$name" -y && total=$((total-1))
+  done < <(gh release view "$TAG" --json assets -q '.assets | sort_by(.createdAt) | .[] | "\(.name) \(.createdAt)"')
+  [ "$total" -lt 950 ] || echo "::warning::release $TAG holds $total files, the limit is 1000"
+}
+
+prune
 
 while IFS= read -r meta; do
   rel=${meta#"$OUT"/}
@@ -50,15 +68,4 @@ while IFS= read -r meta; do
   echo "published $pkg $nv"
 done < <(find "$OUT" -name '*.kpkbin.meta' | sort)
 
-used=$(mktemp)
-trap 'rm -f "$key" "$used"' EXIT
-find "$REPO" -name '*.kpkbin.meta' -exec sed -n 's/^file=//p' {} + > "$used"
-limit=$(date -u -d "-$KEEP_DAYS days" +%Y-%m-%dT%H:%M:%SZ)
-total=0
-while read -r name created; do
-  total=$((total+1))
-  grep -qxF "${name%.[0-9][0-9]}" "$used" && continue
-  [[ $created < $limit ]] || continue
-  gh release delete-asset "$TAG" "$name" -y && total=$((total-1))
-done < <(gh release view "$TAG" --json assets -q '.assets[] | "\(.name) \(.createdAt)"')
-[ "$total" -lt 900 ] || echo "::warning::release $TAG holds $total files, the limit is 1000"
+prune

@@ -6,6 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/v/volume-key/volume-key_0.3
 SHA256="6ca3748fc1dad22c450bbf6601d4e706cb11c5e662d11bb4aeb473a9cd77309b"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/glib fs/cryptsetup libs/nss system/util-linux toolchain/python libs/gpgme"
 RDEPEND="libs/gpgme libs/glib fs/cryptsetup libs/nss system/util-linux system/glibc"
+BUILD_FLAGS="--without-python --without-python3"
 
 configure() {
   [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi

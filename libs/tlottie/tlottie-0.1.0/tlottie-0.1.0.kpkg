@@ -1,0 +1,25 @@
+PACKAGE=tlottie
+VERSION=0.1.0
+DESCRIPTION="Lottie animation renderer for Telegram desktop clients"
+LICENSE="MIT"
+SRC_URI="https://github.com/dkaraush/tlottie/archive/31f1b542f88e7b4be9a01e749920d857535fc715.tar.gz -> tlottie-31f1b542f88e7b4be9a01e749920d857535fc715.tar.gz"
+SHA256="971f7acb6d6ba3001e4487f3b32d1a6a375b75eb4ffc9ead3c0a18d2389752b9"
+DEPEND="toolchain/gcc toolchain/rust"
+RDEPEND="system/glibc"
+
+prepare() {
+  patch -Np1 -i "$FILESDIR/tlottie.patch"
+}
+
+configure() {
+  :
+}
+
+build() {
+  rustc --edition 2021 --crate-type staticlib --crate-name tlottie --cfg 'feature="cpu"' --cfg 'feature="std"' --cfg 'feature="c-api"' -C opt-level=3 -C codegen-units=1 -C lto=fat -o libtlottie.a src/lib.rs
+}
+
+install() {
+  command install -Dm644 libtlottie.a "$DESTDIR/usr/lib/libtlottie.a"
+  command install -Dm644 include/tlottie.h "$DESTDIR/usr/include/tlottie/tlottie.h"
+}

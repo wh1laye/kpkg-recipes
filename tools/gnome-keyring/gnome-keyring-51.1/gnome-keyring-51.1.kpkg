@@ -6,6 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/g/gnome-keyring/gnome-keyri
 SHA256="dfe7adc5876ef0670e7eba2907799bdbb8875ce58bb4208e1a52169bd16a47ca"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja system/ca-certificates libs/docbook-xml libs/docbook-xsl libs/gcr libs/libgcrypt libs/glib libs/p11-kit system/linux-pam libs/libtasn1 network/openssh system/eudev libs/libxslt libs/gcr3"
 RDEPEND="libs/gcr3 system/ca-certificates libs/docbook-xml libs/docbook-xsl libs/gcr libs/libgcrypt libs/glib libs/p11-kit system/linux-pam libs/libtasn1 network/openssh system/eudev libs/libxslt system/glibc"
+BUILD_FLAGS="-Dsystemd=disabled"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
