@@ -1,0 +1,6 @@
+key=1cd431d1728ee90a0cefe99aa3fb3bb9fea69b68b190181bf01b1d07b244017c
+sha256=f96cd85dbb1f44386f9ae88d307753a715286239573970aa454789a4086e0144
+package=tools/mesa-utils-9.0.0
+arch=x86_64
+parts=1
+file=tools-mesa-utils-9.0.0-1cd431d1728ee90a.kpkbin
