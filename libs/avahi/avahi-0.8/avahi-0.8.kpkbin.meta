@@ -1,0 +1,6 @@
+key=e44d8511ea1e3eae66fcf4e87419f0eaaedbe6001163851d16f4915f0cac90b7
+sha256=7af7f6964589b4360d5292b03b666aafc9783f8511117d3549e41da3340a4bb7
+package=libs/avahi-0.8
+arch=x86_64
+parts=1
+file=libs-avahi-0.8-e44d8511ea1e3eae.kpkbin
