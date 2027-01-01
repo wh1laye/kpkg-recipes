@@ -1,0 +1,6 @@
+key=490e71dc4177ff651ae6d80c324faa299837d271b1ae02344d3ad92399f3b614
+sha256=f19f3b9226463ebfeefa2ce7e64a4536c5108eccebc1474d88625ea56993f442
+package=libs/libdrm-2.4.134
+arch=x86_64
+parts=1
+file=libs-libdrm-2.4.134-490e71dc4177ff65.kpkbin
