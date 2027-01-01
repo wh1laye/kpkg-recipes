@@ -1,0 +1,6 @@
+key=f6dd067c319f3687d0cc35d9a40a3d4cdf86cf810c6d61218ac1bf0403ff99c2
+sha256=a76ccdb915a311897c750c9e7a356b2da2b9076ed4b90499da4003e49f5eec05
+package=system/usbmuxd-1.1.1
+arch=x86_64
+parts=1
+file=system-usbmuxd-1.1.1-f6dd067c319f3687.kpkbin
