@@ -1,0 +1,6 @@
+key=e88b5f07170f9ee8d65972d9f2e3ec0f68063f8310c83931a26fa4f212bf9ae5
+sha256=04cf6e5ae16c46e508da9be7b9edcffaa782fc1b40b82f6d3664a237a6afb631
+package=tools/xdg-desktop-portal-gtk-1.15.3
+arch=x86_64
+parts=1
+file=tools-xdg-desktop-portal-gtk-1.15.3-e88b5f07170f9ee8.kpkbin
