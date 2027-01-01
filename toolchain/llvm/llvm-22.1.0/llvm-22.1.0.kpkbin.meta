@@ -1,6 +1,6 @@
-key=25229ff1ccafad9690db2339238100743df2eeb0d23d21e0239db0ee65c0032e
-sha256=4b54ce4bae97c1040139d9c2fcfbb61c8e7dcf2c077a20c61d3ccb4aa447da87
+key=89ec4454156fa4512198f8b30d4d01408e7d5a384c53a385712b5bf5ee4d6d5d
+sha256=b428b871ba2ad50db2d5d17ebae3ad3a35ad34b61e738b9db793516ec503954b
 package=toolchain/llvm-22.1.0
 arch=x86_64
 parts=1
-file=toolchain-llvm-22.1.0-25229ff1ccafad96.kpkbin
+file=toolchain-llvm-22.1.0-89ec4454156fa451.kpkbin
