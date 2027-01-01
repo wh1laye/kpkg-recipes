@@ -1,0 +1,6 @@
+key=9ca797221e4afee777023f2014c4578f7b9928991f14971bb4dfa61d60ec91c8
+sha256=a2d18b639d53598f3dad2448f063404b5a2c5f756184c6bb91c62692472a711a
+package=tools/gparted-1.8.0
+arch=x86_64
+parts=1
+file=tools-gparted-1.8.0-9ca797221e4afee7.kpkbin
