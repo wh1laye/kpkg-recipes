@@ -1,0 +1,7 @@
+key=5b8302374238488a83d751383160bc6898b139e6b1640ab6e4b4117f0ad18956
+sha256=601e9369eed3b7c0e1b13a2618bb0d0447f6f819ced9b4db20deb5fe71204a34
+package=libs/graphicsmagick-1.3.50
+arch=x86_64
+parts=1
+file=libs-graphicsmagick-1.3.50-5b8302374238488a.kpkbin
+release=binpkgs-2
