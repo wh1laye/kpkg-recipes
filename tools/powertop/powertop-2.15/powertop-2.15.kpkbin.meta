@@ -1,0 +1,7 @@
+key=c08af9d232d7543b7a1bed344f77936ed0b057c2786a5ec58ab56b619c09e279
+sha256=c266fdc5f4dcb1ef02cfe7521d81d005164daf2c19be00066af7b0f57c73d76a
+package=tools/powertop-2.15
+arch=x86_64
+parts=1
+file=tools-powertop-2.15-c08af9d232d7543b.kpkbin
+release=binpkgs-2
