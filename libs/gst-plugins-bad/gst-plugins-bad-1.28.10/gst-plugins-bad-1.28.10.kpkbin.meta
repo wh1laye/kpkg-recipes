@@ -1,0 +1,7 @@
+key=22a445b3941409b3692add208db1a2a2d5278960bae75515eaf9ed8d7e75567c
+sha256=e6a3f85aa863197f0c74c6c895815c532ac1c6d68d0b22e564acf708e8cae16d
+package=libs/gst-plugins-bad-1.28.10
+arch=x86_64
+parts=1
+file=libs-gst-plugins-bad-1.28.10-22a445b3941409b3.kpkbin
+release=binpkgs-2
