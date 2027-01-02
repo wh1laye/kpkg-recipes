@@ -1,0 +1,7 @@
+key=50ad3244ff22636c5ea81ba164388a87814e2495a0bffbe5378dd089a706cffd
+sha256=1826a85b7844c2ef720a464d1db74aa36f190a8ca1e5627e607876190c792e17
+package=libs/spice-0.16.0
+arch=x86_64
+parts=1
+file=libs-spice-0.16.0-50ad3244ff22636c.kpkbin
+release=binpkgs-2
