@@ -18,3 +18,7 @@ build() {
 install() {
   make DESTDIR="$DESTDIR" install
 }
+
+prepare() {
+  sed -i '/^SUBDIRS = /s/ doc$//' Makefile.in
+}

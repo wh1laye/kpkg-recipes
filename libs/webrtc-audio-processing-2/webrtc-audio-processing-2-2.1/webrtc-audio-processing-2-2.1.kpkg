@@ -18,3 +18,8 @@ build() {
 install() {
   DESTDIR="$DESTDIR" meson install -C build --no-rebuild
 }
+
+prepare() {
+  grep -rlE 'absl::(Nullable|Nonnull|NullabilityUnknown)<' webrtc | xargs sed -i -E 's/absl::(Nullable|Nonnull|NullabilityUnknown)<(([^<>]|<([^<>]|<[^<>]*>)*>)*)>/\2/g'
+  sed -i '0,/^#include/s//#include <cstdint>\n#include/' webrtc/rtc_base/trace_event.h
+}

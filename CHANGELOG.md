@@ -4,6 +4,8 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Fixed the binary builds of gsl, webrtc-audio-processing-2, zita-convolver (fftw now installs shared double and float libraries), kitty, pangomm-2.48, qt5-base, libdbusmenu, spice, tg-owt, timeshift, prismlauncher, gamescope and gvfs, added cmark
+
 - Removed `tg-owt` from `vendor.list`, vendoring overwrote its two checksums with one and broke the release
 
 - Fixed the binary builds of libdbusmenu, volume_key, java-openjdk, gstreamer for spice, timeshift, gnome-text-editor, kitty, powertop, pangomm-2.48, easyeffects, gamescope and ayugram-desktop, added mm-common, gsl, zita-convolver and webrtc-audio-processing-2, updated pixman to 0.46.4 and pinned tg-owt to the commit AyuGram expects

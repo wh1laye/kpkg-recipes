@@ -2,8 +2,8 @@ PACKAGE=tg-owt
 VERSION=0.20260101
 DESCRIPTION="tg-owt for Kryonux"
 LICENSE="BSD-3-Clause"
-SRC_URI="https://github.com/desktop-app/tg_owt/archive/89df288dd6ba5b2ec95b3c5eaf1e7e0c3a870fc4.tar.gz -> tg-owt-89df288dd6ba5b2ec95b3c5eaf1e7e0c3a870fc4.tar.gz https://github.com/cisco/libsrtp/archive/a566a9cfcd619e8327784aa7cff4a1276dc1e895.tar.gz -> libsrtp-a566a9cfcd619e8327784aa7cff4a1276dc1e895.tar.gz"
-SHA256="a6bae167e9a3422ada52e88bdde898db489367de4238d8565102b9d16fa86952 e9ea6288246f3cb21954393a19fda09f4dd252147967a30bb8824c2168620c61"
+SRC_URI="https://github.com/desktop-app/tg_owt/archive/89df288dd6ba5b2ec95b3c5eaf1e7e0c3a870fc4.tar.gz -> tg-owt-89df288dd6ba5b2ec95b3c5eaf1e7e0c3a870fc4.tar.gz https://github.com/cisco/libsrtp/archive/a566a9cfcd619e8327784aa7cff4a1276dc1e895.tar.gz -> libsrtp-a566a9cfcd619e8327784aa7cff4a1276dc1e895.tar.gz https://github.com/google/crc32c/archive/refs/tags/1.1.2.tar.gz -> crc32c-1.1.2.tar.gz https://archive.ubuntu.com/ubuntu/pool/main/liby/libyuv/libyuv_0.0.1974.20261008.orig.tar.xz -> libyuv_0.0.1974.20261008.orig.tar.xz"
+SHA256="a6bae167e9a3422ada52e88bdde898db489367de4238d8565102b9d16fa86952 e9ea6288246f3cb21954393a19fda09f4dd252147967a30bb8824c2168620c61 ac07840513072b7fcebda6e821068aa04889018f24e10e46181068fb214d7e56 9a2e5c3e450ee5fec02276c38bf2190a93b09d3cf977e2913e1430c84ad66ad8"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/python libs/abseil-cpp system/openssl libs/opus libs/ffmpeg libs/libjpeg-turbo libs/libvpx libs/openh264 libs/libyuv libs/libX11 libs/libXcomposite libs/libXdamage libs/libXext libs/libXfixes libs/libXrandr libs/libXrender libs/libXtst libs/mesa libs/libdrm system/pipewire libs/alsa-lib libs/pulseaudio libs/glib toolchain/nasm"
 RDEPEND="libs/abseil-cpp system/openssl libs/opus libs/ffmpeg libs/libjpeg-turbo libs/libvpx libs/openh264 libs/libyuv libs/libX11 libs/libXcomposite libs/libXdamage libs/libXext libs/libXfixes libs/libXrandr libs/libXrender libs/libXtst libs/mesa libs/libdrm system/pipewire libs/alsa-lib libs/pulseaudio libs/glib system/glibc"
 
@@ -25,4 +25,8 @@ install() {
 prepare() {
   rm -rf tg_owt-89df288dd6ba5b2ec95b3c5eaf1e7e0c3a870fc4/src/third_party/libsrtp
   mv libsrtp-a566a9cfcd619e8327784aa7cff4a1276dc1e895 tg_owt-89df288dd6ba5b2ec95b3c5eaf1e7e0c3a870fc4/src/third_party/libsrtp
+  rm -rf tg_owt-89df288dd6ba5b2ec95b3c5eaf1e7e0c3a870fc4/src/third_party/crc32c/src tg_owt-89df288dd6ba5b2ec95b3c5eaf1e7e0c3a870fc4/src/third_party/libyuv
+  mv crc32c-1.1.2 tg_owt-89df288dd6ba5b2ec95b3c5eaf1e7e0c3a870fc4/src/third_party/crc32c/src
+  mv libyuv-0.0.1974.20261008 tg_owt-89df288dd6ba5b2ec95b3c5eaf1e7e0c3a870fc4/src/third_party/libyuv
+  sed -i -E '/_msa(\.cc|\.h)$/d' tg_owt-89df288dd6ba5b2ec95b3c5eaf1e7e0c3a870fc4/cmake/libyuv.cmake
 }

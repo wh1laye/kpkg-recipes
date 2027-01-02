@@ -4,8 +4,8 @@ DESCRIPTION="pangomm-2.48 for Kryonux"
 LICENSE="LGPL-2.1-or-later"
 SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/p/pangomm2.48/pangomm2.48_2.58.0.orig.tar.xz -> pangomm2.48_2.58.0.orig.tar.xz"
 SHA256="6807308f4700226f945b5b9fbb465040cbc8d4ff5cc254e81b32d5beba63cfbb"
-DEPEND="libs/mm-common toolchain/m4 toolchain/perl toolchain/python toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/pango libs/glibmm-2.68 libs/cairomm-1.16"
-RDEPEND="libs/mm-common toolchain/m4 toolchain/perl toolchain/python libs/cairomm-1.16 libs/pango libs/glibmm-2.68 system/glibc"
+DEPEND="libs/mm-common toolchain/m4 toolchain/perl toolchain/python toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/pango libs/glibmm-2.68 libs/cairomm-1.16 libs/perl-xml-parser"
+RDEPEND="libs/mm-common toolchain/m4 toolchain/perl toolchain/python libs/cairomm-1.16 libs/pango libs/glibmm-2.68 libs/perl-xml-parser system/glibc"
 BUILD_FLAGS="-Dmaintainer-mode=true -Dbuild-documentation=false"
 
 configure() {

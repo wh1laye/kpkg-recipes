@@ -10,13 +10,17 @@ RDEPEND="system/glibc"
 configure() {
   [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi
   [ -x ./configure ] || autoreconf -fi
-  ./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var ${BUILD_FLAGS}
+  mkdir -p _double _float
+  (cd _double && ../configure --prefix=/usr --libdir=/usr/lib --enable-shared --disable-static --enable-threads)
+  (cd _float && ../configure --prefix=/usr --libdir=/usr/lib --enable-shared --disable-static --enable-threads --enable-float)
 }
 
 build() {
-  make -j"${JOBS:-$(nproc)}"
+  make -C _double -j"${JOBS:-$(nproc)}"
+  make -C _float -j"${JOBS:-$(nproc)}"
 }
 
 install() {
-  make DESTDIR="$DESTDIR" install
+  make -C _double DESTDIR="$DESTDIR" install
+  make -C _float DESTDIR="$DESTDIR" install
 }

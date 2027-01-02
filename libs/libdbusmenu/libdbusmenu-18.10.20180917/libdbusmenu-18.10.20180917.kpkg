@@ -6,6 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/libd/libdbusmenu/libdbusmen
 SHA256="41298b926573419f21864205317461750b833c596af6ab0bd206e13336f8cee3"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/gobject-introspection toolchain/intltool libs/at-spi2-core libs/gdk-pixbuf libs/glib libs/gtk3 libs/json-glib libs/libX11 toolchain/vala libs/glib-gir"
 RDEPEND="libs/gobject-introspection libs/at-spi2-core libs/gdk-pixbuf libs/glib libs/gtk3 libs/json-glib libs/libX11 system/glibc"
+BUILD_FLAGS="--with-gtk=3 --disable-dumper --disable-tests"
 
 configure() {
   [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi

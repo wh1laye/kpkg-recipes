@@ -6,6 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/main/s/spice/spice_0.16.0.orig.t
 SHA256="0a6ec9528f05371261bbb2d46ff35e7b5c45ff89bb975a99af95a5f20ff4717d"
 DEPEND="libs/python-pyparsing toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libcacard libs/glib libs/gst-plugins-base libs/gstreamer libs/libjpeg-turbo libs/lz4 libs/opus libs/pixman libs/spice-protocol system/openssl toolchain/python libs/orc"
 RDEPEND="libs/python-pyparsing libs/libcacard libs/glib libs/gst-plugins-base libs/gstreamer libs/libjpeg-turbo libs/lz4 libs/opus libs/pixman libs/spice-protocol system/openssl libs/orc system/glibc"
+BUILD_FLAGS="-Dsasl=false"
 
 configure() {
   meson setup build --prefix=/usr --libdir=lib --sysconfdir=/etc --buildtype=release --wrap-mode=nodownload ${BUILD_FLAGS}
