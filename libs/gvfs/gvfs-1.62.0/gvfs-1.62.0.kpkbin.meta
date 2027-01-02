@@ -1,0 +1,7 @@
+key=459042744ea598f7049efa1e0529070c95e9f2de47847b79c510bc0b205573ae
+sha256=04e015b9ffdadfe4ac8bdf63b91c9357c66cd34afe3c89cc523dabb402ae459f
+package=libs/gvfs-1.62.0
+arch=x86_64
+parts=1
+file=libs-gvfs-1.62.0-459042744ea598f7.kpkbin
+release=binpkgs-2
