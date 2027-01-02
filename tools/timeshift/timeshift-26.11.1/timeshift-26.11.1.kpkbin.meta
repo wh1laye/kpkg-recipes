@@ -1,0 +1,7 @@
+key=08a41740d4f3653dd43964b8f508c5e3aa8f696547720dd43adbb7668f58aed4
+sha256=7bdaf57900614e6849edc1e20d98716e5ecc7ebac734afb20e30f11bdf763333
+package=tools/timeshift-26.11.1
+arch=x86_64
+parts=1
+file=tools-timeshift-26.11.1-08a41740d4f3653d.kpkbin
+release=binpkgs-2
