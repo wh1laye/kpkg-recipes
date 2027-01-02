@@ -1,0 +1,7 @@
+key=0a749116bc60117c56fd07de68f3a0fede02bdc80e531b757b4669e877841e1a
+sha256=9249dbb3e53be64cb896c885da42547356b5c360e6a71568734adf4623f3ae7d
+package=tools/gpu-screen-recorder-ui-1.15.1
+arch=x86_64
+parts=1
+file=tools-gpu-screen-recorder-ui-1.15.1-0a749116bc60117c.kpkbin
+release=binpkgs-2
