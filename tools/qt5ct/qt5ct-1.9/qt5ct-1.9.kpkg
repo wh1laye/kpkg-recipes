@@ -18,3 +18,8 @@ build() {
 install() {
   DESTDIR="$DESTDIR" cmake --install _build
 }
+
+prepare() {
+  sed -i 's/ LinguistTools//;/get_target_property(QT_LRELEASE/,/^execute_process(COMMAND find/c set(PLUGINDIR /usr/plugins)' CMakeLists.txt
+  sed -i '/translations\.qrc/d' src/qt5ct/CMakeLists.txt
+}

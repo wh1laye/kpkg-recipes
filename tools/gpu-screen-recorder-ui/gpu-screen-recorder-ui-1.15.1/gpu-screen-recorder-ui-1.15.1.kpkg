@@ -4,7 +4,7 @@ DESCRIPTION="gpu-screen-recorder-ui for Kryonux"
 LICENSE="GPL-3.0-only"
 SRC_URI="https://dec05eba.com/snapshot/gpu-screen-recorder-ui.git.r782.b8f72e4.tar.gz -> gpu-screen-recorder-ui.git.r782.b8f72e4.tar.gz"
 SHA256="5c2109bac235b497ce09354be34bdfe3b7378569ef897ab5afef74c241722a67"
-DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libX11 libs/libXcomposite libs/libXdamage libs/libXrandr libs/libXfixes libs/libXext libs/libXi libs/libXcursor libs/libXrender libs/libdrm libs/mesa libs/wayland libs/wayland-protocols libs/libcap libs/ffmpeg system/pipewire libs/pulseaudio libs/libva system/dbus libs/vulkan-headers system/linux-headers libs/libxkbcommon libs/libayatana-appindicator"
+DEPEND="toolchain/gcc toolchain/pkgconf toolchain/meson toolchain/ninja libs/libX11 libs/libXcomposite libs/libXdamage libs/libXrandr libs/libXfixes libs/libXext libs/libXi libs/libXcursor libs/libXrender libs/libdrm libs/mesa libs/wayland libs/wayland-protocols libs/libcap libs/ffmpeg system/pipewire libs/pulseaudio libs/libva system/dbus libs/vulkan-headers system/linux-headers libs/libxkbcommon libs/libayatana-appindicator tools/desktop-file-utils"
 RDEPEND="libs/libX11 libs/libXcomposite libs/libXdamage libs/libXrandr libs/libXfixes libs/libXext libs/libXi libs/libXcursor libs/libXrender libs/libdrm libs/mesa libs/wayland libs/wayland-protocols libs/libcap libs/ffmpeg system/pipewire libs/pulseaudio libs/libva system/dbus libs/vulkan-headers system/linux-headers libs/libxkbcommon libs/libayatana-appindicator system/glibc"
 
 configure() {

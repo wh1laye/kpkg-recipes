@@ -20,3 +20,7 @@ build() {
 install() {
   DESTDIR="$DESTDIR" cmake --install _build
 }
+
+prepare() {
+  sed -i 's/-target 7 -source 7/-target 8 -source 8/' libraries/javacheck/CMakeLists.txt libraries/launcher/CMakeLists.txt
+}

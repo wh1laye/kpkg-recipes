@@ -1,0 +1,20 @@
+PACKAGE=ladspa-sdk
+VERSION=1.17
+DESCRIPTION="LADSPA plugin API header"
+LICENSE="LGPL-2.1-or-later"
+SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/l/ladspa-sdk/ladspa-sdk_1.17.orig.tar.gz -> ladspa-sdk_1.17.orig.tar.gz"
+SHA256="d9d596171d93f9c226fcdb7e27c6f917422ac487efe2c05e0a18094df4268061"
+DEPEND="toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  command install -Dm644 src/ladspa.h "$DESTDIR/usr/include/ladspa.h"
+}

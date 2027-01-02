@@ -20,3 +20,9 @@ build() {
 install() {
   make DESTDIR="$DESTDIR" install
 }
+
+prepare() {
+  sed -i 's/^GTK_DOC_CHECK.*/AM_CONDITIONAL([ENABLE_GTK_DOC], [false])/;/^docs\//d' configure.ac
+  sed -i '/^SUBDIRS = \\$/,/docs$/c SUBDIRS = src bindings' Makefile.am
+  sed -i '/gtk-doc\.make/d' Makefile.am
+}

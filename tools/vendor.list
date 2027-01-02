@@ -24,7 +24,7 @@ system/scx-tools cargo sched-ext/scx-loader v1.2.0
 tools/virtiofsd cargo https://gitlab.com/virtio-fs/virtiofsd v1.13.3
 libs/rav1e cargo xiph/rav1e v0.8.1
 libs/libdovi cargo quietvoid/dovi_tool libdovi-3.5.0 r2
-tools/kitty go kovidgoyal/kitty v0.51.1
+tools/kitty go kovidgoyal/kitty v0.46.2
 libs/tde2e git tdlib/td master
 tools/ayugram-desktop git AyuGram/AyuGramDesktop v7.2.9
 tools/loupe cargo GNOME/loupe 50.0

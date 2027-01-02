@@ -19,3 +19,7 @@ build() {
 install() {
   make DESTDIR="$DESTDIR" install
 }
+
+prepare() {
+  sed -i '/^pycotap/d' pythondeps.toml
+}

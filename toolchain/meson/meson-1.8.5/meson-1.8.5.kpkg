@@ -21,5 +21,9 @@ install() {
   cp -r mesonbuild "$DESTDIR$site/mesonbuild"
   printf '%s\n' '#!/usr/bin/python3' 'import sys' 'from mesonbuild.mesonmain import main' 'sys.exit(main())' > "$DESTDIR/usr/bin/meson"
   chmod 755 "$DESTDIR/usr/bin/meson"
+  info="$DESTDIR$site/meson-1.8.5.dist-info"
+  install -d "$info"
+  printf '%s\n' 'Metadata-Version: 2.1' 'Name: meson' 'Version: 1.8.5' > "$info/METADATA"
+  printf '%s\n' '[console_scripts]' 'meson = mesonbuild.mesonmain:main' > "$info/entry_points.txt"
   python3 -m compileall -q -d "$site/mesonbuild" "$DESTDIR$site/mesonbuild"
 }

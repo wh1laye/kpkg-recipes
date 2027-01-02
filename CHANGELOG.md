@@ -4,6 +4,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Fixed the binary builds of poppler, gst-plugins-good, imagemagick, libappindicator, qt5ct, prismlauncher, qemu, gamescope, easyeffects and gpu-screen-recorder-ui, added ladspa-sdk, added Python metadata to meson and moved kitty to 0.46.2 because 0.51 needs the slang compiler
 - Fixed the binary builds of webrtc-audio-processing-2, kitty, gtkmm-4.0, qt5-base (sqlite column metadata), libdbusmenu, prismlauncher, qemu and gamescope, added simde
 - Fixed the binary builds of gsl, webrtc-audio-processing-2, zita-convolver (fftw now installs shared double and float libraries), kitty, pangomm-2.48, qt5-base, libdbusmenu, spice, tg-owt, timeshift, prismlauncher, gamescope and gvfs, added cmark
 
