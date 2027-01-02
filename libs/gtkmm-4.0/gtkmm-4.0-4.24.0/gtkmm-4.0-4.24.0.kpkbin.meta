@@ -1,0 +1,7 @@
+key=714fdbfc0fdd5025d559315b3bb1519e12a15861b670e931ca9bcf3360048394
+sha256=c0087df343ee9e685d439ec9486a25d7c8227965549a17e3bf00897c95af72fd
+package=libs/gtkmm-4.0-4.24.0
+arch=x86_64
+parts=1
+file=libs-gtkmm-4.0-4.24.0-714fdbfc0fdd5025.kpkbin
+release=binpkgs-2
