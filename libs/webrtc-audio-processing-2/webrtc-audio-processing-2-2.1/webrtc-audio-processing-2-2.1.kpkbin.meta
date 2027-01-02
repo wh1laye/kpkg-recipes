@@ -1,0 +1,7 @@
+key=8caa0dfc3be27f122f519b67eed23952725809c7fa70f7a055c11d178dbc0ef1
+sha256=4a42c4c4b7431c59cd68f4e0a031e3ce8b0f09b7f8d0a0ea038a6e52cdb2c493
+package=libs/webrtc-audio-processing-2-2.1
+arch=x86_64
+parts=1
+file=libs-webrtc-audio-processing-2-2.1-8caa0dfc3be27f12.kpkbin
+release=binpkgs-2
