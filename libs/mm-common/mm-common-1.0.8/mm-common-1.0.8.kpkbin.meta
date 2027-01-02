@@ -1,0 +1,7 @@
+key=77af5c253f43d1c19358178f728f9419e54196978cdfd30c4243b84ce36ecc0c
+sha256=60a5c5ca26c9d4d7fa5f9edcd7b24b3a80f010451334352189ce9c99899da0d7
+package=libs/mm-common-1.0.8
+arch=x86_64
+parts=1
+file=libs-mm-common-1.0.8-77af5c253f43d1c1.kpkbin
+release=binpkgs-2
