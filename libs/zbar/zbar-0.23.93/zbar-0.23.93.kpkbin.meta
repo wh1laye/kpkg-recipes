@@ -1,0 +1,7 @@
+key=17a203990869157ceed876321fb2c4d892744265b5d71e438d4d38b0ca362b73
+sha256=8f004f78bdbd2689a07cd933d512df5be7c2655a4b108802e1690ff3c709ec5e
+package=libs/zbar-0.23.93
+arch=x86_64
+parts=1
+file=libs-zbar-0.23.93-17a203990869157c.kpkbin
+release=binpkgs-2
