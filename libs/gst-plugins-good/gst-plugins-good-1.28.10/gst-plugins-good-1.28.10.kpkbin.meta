@@ -1,0 +1,7 @@
+key=ee424c9106aa9efa24df33256484b9c9c819da57c4843cea81f4162f329674c9
+sha256=4a3a25fe594a93020865e20279be6b67dbdc484e0620099fdc4e84793c624277
+package=libs/gst-plugins-good-1.28.10
+arch=x86_64
+parts=1
+file=libs-gst-plugins-good-1.28.10-ee424c9106aa9efa.kpkbin
+release=binpkgs-2
