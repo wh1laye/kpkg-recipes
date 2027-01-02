@@ -1,0 +1,7 @@
+key=144d5b1f3c73974d74c63a3c563c8b362634045b878a4fc35fd27b3c0be3f4b1
+sha256=8823d0868596d1c2e3a2ce39fb931dfbf9007a4485ce77916d13bf8a377365a4
+package=tools/gamescope-3.17.4
+arch=x86_64
+parts=1
+file=tools-gamescope-3.17.4-144d5b1f3c73974d.kpkbin
+release=binpkgs-2
