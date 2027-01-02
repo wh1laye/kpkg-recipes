@@ -1,0 +1,7 @@
+key=e79d5cadcca24a3d2656d164ce4fd31998c23b5c0b637ec1fea8af426cdb1273
+sha256=8ec5c783ce3c390b517242cad61037857d6b34455f8eef4dd845952a1cda803b
+package=libs/ladspa-sdk-1.17
+arch=x86_64
+parts=1
+file=libs-ladspa-sdk-1.17-e79d5cadcca24a3d.kpkbin
+release=binpkgs-2
