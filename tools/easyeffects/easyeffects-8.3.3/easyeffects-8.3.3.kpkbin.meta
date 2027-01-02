@@ -1,0 +1,7 @@
+key=d07f40064cbe2ad0291f008af680ce660b07f3b9eed45be738353a62fd5522ca
+sha256=ddbaee4b81586f56327c71280281635b1a8d48a1218734fc74d995ba389e4f00
+package=tools/easyeffects-8.3.3
+arch=x86_64
+parts=1
+file=tools-easyeffects-8.3.3-d07f40064cbe2ad0.kpkbin
+release=binpkgs-2
