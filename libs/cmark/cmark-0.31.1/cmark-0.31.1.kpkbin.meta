@@ -1,0 +1,7 @@
+key=eaa5639e90d79b598ab769f2c0d97853295c27aabbfa8f288f268b6f21368d2d
+sha256=4bf919d5133a85a2535b14a7a00cab5da36d94d84d9d235a73d95d773f792bca
+package=libs/cmark-0.31.1
+arch=x86_64
+parts=1
+file=libs-cmark-0.31.1-eaa5639e90d79b59.kpkbin
+release=binpkgs-2
