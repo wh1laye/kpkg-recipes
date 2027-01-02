@@ -1,0 +1,7 @@
+key=86bb91b92b43d65f62c58ae3ee524f16b830b743ced5fa046b059d8e0022a422
+sha256=5eb3940d4a3d6ecbf5e860552cfeb6635552745c15e0ecfdcd7978b3023ea265
+package=libs/imagemagick-7.1.2.38
+arch=x86_64
+parts=1
+file=libs-imagemagick-7.1.2.38-86bb91b92b43d65f.kpkbin
+release=binpkgs-2
