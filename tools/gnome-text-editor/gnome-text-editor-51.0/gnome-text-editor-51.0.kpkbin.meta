@@ -1,0 +1,7 @@
+key=d9891f3812e9a7ad3c5264b06ee0abb6c4febb2e48e3a52d2988a7cb79ff8943
+sha256=37f8a51f83a732e8066b029d0465792c76d6f14e15419d0fe5e779b3b8f1a063
+package=tools/gnome-text-editor-51.0
+arch=x86_64
+parts=1
+file=tools-gnome-text-editor-51.0-d9891f3812e9a7ad.kpkbin
+release=binpkgs-2
