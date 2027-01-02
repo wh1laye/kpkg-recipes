@@ -1,0 +1,7 @@
+key=75ba055ea2b5261de505f054db3a45c179c280cbf1bb406fd2ddfe29533f794e
+sha256=fa5d8e375e95f1b02b5d1efe73f7ad1188493d367c7505ca219e48ac5ead6a78
+package=toolchain/java-openjdk-25.0.6.6ea
+arch=x86_64
+parts=1
+file=toolchain-java-openjdk-25.0.6.6ea-75ba055ea2b5261d.kpkbin
+release=binpkgs-2
