@@ -1,0 +1,7 @@
+key=a92fe807ad58ed985b4667dc9e80bbf11e3ea50a2315b70025306506d944fb47
+sha256=8b649c6bdb8328c83b5a68e7895a6a3dd49dc1b818d1b0f190d8b562ab6755be
+package=libs/volume_key-0.3.12
+arch=x86_64
+parts=1
+file=libs-volume_key-0.3.12-a92fe807ad58ed98.kpkbin
+release=binpkgs-2
