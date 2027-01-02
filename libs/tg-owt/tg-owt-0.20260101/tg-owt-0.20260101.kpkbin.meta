@@ -1,6 +1,7 @@
-key=9b5c2e96de2df45fbfdee02fb63f6383c6d6a2deabdd6eda418d5fc5abdcf338
-sha256=d9f2e9f493f7c2b92da801ffb41161d3e60accaaa5959483d49a7a86950bbc09
+key=d287eba43bf4da7f88055adde5112f95939409b809046e6531adb46993d4ba6a
+sha256=6fbdee1af6eac4f4e9396a1d9fb35fa8b55311527876400b682292e1f3908356
 package=libs/tg-owt-0.20260101
 arch=x86_64
 parts=1
-file=libs-tg-owt-0.20260101-9b5c2e96de2df45f.kpkbin
+file=libs-tg-owt-0.20260101-d287eba43bf4da7f.kpkbin
+release=binpkgs-2
