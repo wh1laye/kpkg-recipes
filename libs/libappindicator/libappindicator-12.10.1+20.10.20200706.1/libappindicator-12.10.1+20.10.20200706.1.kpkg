@@ -6,6 +6,7 @@ SRC_URI="https://archive.ubuntu.com/ubuntu/pool/universe/liba/libappindicator/li
 SHA256="94e7096a49c400628ecddcafe313d63bf917d95a90ab994930909de724604e0a"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/make toolchain/autoconf toolchain/automake toolchain/libtool toolchain/m4 libs/gobject-introspection toolchain/intltool libs/libxml2 toolchain/vala libs/glib libs/gtk3 libs/dbus-glib libs/libdbusmenu libs/glib-gir"
 RDEPEND="libs/gobject-introspection libs/libxml2 libs/glib libs/gtk3 libs/dbus-glib libs/libdbusmenu system/glibc"
+BUILD_FLAGS="--with-gtk=3"
 
 configure() {
   [ -x ./configure ] || NOCONFIGURE=1 ./autogen.sh || autoreconf -fi

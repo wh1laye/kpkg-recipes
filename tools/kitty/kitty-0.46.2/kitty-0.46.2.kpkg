@@ -20,3 +20,7 @@ install() {
   mkdir -p "$DESTDIR/usr"
   cp -a _pkg/. "$DESTDIR/usr/"
 }
+
+prepare() {
+  mkdir -p docs/_build/html docs/_build/man
+}
