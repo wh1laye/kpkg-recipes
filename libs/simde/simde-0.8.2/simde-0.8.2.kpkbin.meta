@@ -1,0 +1,7 @@
+key=ca007edacd475192cde091cb039bf1bb9aff7b743469234a43de91fffda33437
+sha256=96989a1c2f0027b79162657b9d7fa9ea0e1bbb75fa2c6b546a7ca6dc78b3996b
+package=libs/simde-0.8.2
+arch=x86_64
+parts=1
+file=libs-simde-0.8.2-ca007edacd475192.kpkbin
+release=binpkgs-2
