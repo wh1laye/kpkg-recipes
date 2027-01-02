@@ -1,0 +1,21 @@
+PACKAGE=simde
+VERSION=0.8.2
+DESCRIPTION="Header only SIMD portability library"
+LICENSE="MIT"
+SRC_URI="https://github.com/simd-everywhere/simde/archive/refs/tags/v0.8.2.tar.gz -> simde-0.8.2.tar.gz"
+SHA256="ed2a3268658f2f2a9b5367628a85ccd4cf9516460ed8604eed369653d49b25fb"
+DEPEND="toolchain/make"
+RDEPEND="system/glibc"
+
+configure() {
+  :
+}
+
+build() {
+  :
+}
+
+install() {
+  mkdir -p "$DESTDIR/usr/include"
+  cp -r simde "$DESTDIR/usr/include/"
+}

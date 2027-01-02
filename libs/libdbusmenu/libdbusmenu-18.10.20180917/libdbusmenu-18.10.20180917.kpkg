@@ -24,5 +24,6 @@ install() {
 
 prepare() {
   sed -i 's/^GTK_DOC_CHECK.*/AM_CONDITIONAL([ENABLE_GTK_DOC], [false])/;/^docs\//d' configure.ac
+  sed -i '/AM_CONDITIONAL(\[HAVE_VALGRIND\]/d;/^AM_CONDITIONAL(\[WANT_TESTS\]/a AM_CONDITIONAL([HAVE_VALGRIND], [false])' configure.ac
   sed -i '/^[[:space:]]*docs \\$/d' Makefile.am
 }

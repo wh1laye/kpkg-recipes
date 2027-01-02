@@ -8,10 +8,12 @@ DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja libs/ext
 RDEPEND="libs/extra-cmake-modules libs/qtbase libs/qtsvg libs/qt5compat libs/tomlplusplus libs/qrencode libs/libarchive system/zlib libs/qt6-networkauth libs/cmark system/glibc"
 
 configure() {
+  export JAVA_HOME=/usr/lib/jvm/openjdk
   cmake -S . -B _build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF ${BUILD_FLAGS}
 }
 
 build() {
+  export JAVA_HOME=/usr/lib/jvm/openjdk
   cmake --build _build -j "${JOBS:-$(nproc)}"
 }
 

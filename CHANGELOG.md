@@ -4,6 +4,7 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Fixed the binary builds of webrtc-audio-processing-2, kitty, gtkmm-4.0, qt5-base (sqlite column metadata), libdbusmenu, prismlauncher, qemu and gamescope, added simde
 - Fixed the binary builds of gsl, webrtc-audio-processing-2, zita-convolver (fftw now installs shared double and float libraries), kitty, pangomm-2.48, qt5-base, libdbusmenu, spice, tg-owt, timeshift, prismlauncher, gamescope and gvfs, added cmark
 
 - Removed `tg-owt` from `vendor.list`, vendoring overwrote its two checksums with one and broke the release
