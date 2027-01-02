@@ -1,6 +1,7 @@
-key=c4c514ff4919bd702039b1019e7c099f17f4cdb227f347bd2246322f4a028a6d
-sha256=72de7f67a74f2caf58a6b64be9415b7c746e9c339c9ef3d2338ec70184b8c8e1
+key=fa27f978faeddd1f37d63adf33bdcdf1b3b487598cc812fa59426956907ca4e5
+sha256=aab5d0d8181e29e7a21185377d3ed37eb5906dcf4d304ecf9215eea7886a6ecd
 package=toolchain/meson-1.8.5
 arch=x86_64
 parts=1
-file=toolchain-meson-1.8.5-c4c514ff4919bd70.kpkbin
+file=toolchain-meson-1.8.5-fa27f978faeddd1f.kpkbin
+release=binpkgs-2
