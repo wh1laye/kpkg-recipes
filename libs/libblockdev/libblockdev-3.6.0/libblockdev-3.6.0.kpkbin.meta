@@ -1,0 +1,7 @@
+key=1f24336331e2b933ba089fd7f9cf877c643d58f6f87706f9599f7b93b1a6d91a
+sha256=88d782decd8fed583807b9d1330b24b0ae4488faee9b83b5ddeb4c1a14720e19
+package=libs/libblockdev-3.6.0
+arch=x86_64
+parts=1
+file=libs-libblockdev-3.6.0-1f24336331e2b933.kpkbin
+release=binpkgs-2
