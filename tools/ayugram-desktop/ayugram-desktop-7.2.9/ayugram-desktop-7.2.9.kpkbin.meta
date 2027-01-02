@@ -1,0 +1,7 @@
+key=04a4735072489f4e3231a916c386955732a3c7fc84e9aaacf1472174e215cee9
+sha256=2effa681b7e911c1d3db4246a9db43d556eeb15900195ccfae8fd06905196944
+package=tools/ayugram-desktop-7.2.9
+arch=x86_64
+parts=1
+file=tools-ayugram-desktop-7.2.9-04a4735072489f4e.kpkbin
+release=binpkgs-2
