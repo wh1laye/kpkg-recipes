@@ -1,0 +1,7 @@
+key=855201f012745f274b609a3c471ac24af49520635296c8b9d53590c888687e09
+sha256=12300e4d931ec243563eee384210b6e393dd7b92a72298c62be2f30e20571c3b
+package=libs/libayatana-appindicator-0.6.1
+arch=x86_64
+parts=1
+file=libs-libayatana-appindicator-0.6.1-855201f012745f27.kpkbin
+release=binpkgs-2
