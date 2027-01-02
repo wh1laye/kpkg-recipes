@@ -1,0 +1,7 @@
+key=cb1e0cd709f81fb25d2640b9221b5e66f1e69259ddf91390fa191f23e320e2a7
+sha256=ab68e838101919773c0c8ef46c3d5027db124740568ff821b364cc2bc0072e47
+package=libs/gsl-2.8
+arch=x86_64
+parts=1
+file=libs-gsl-2.8-cb1e0cd709f81fb2.kpkbin
+release=binpkgs-2
