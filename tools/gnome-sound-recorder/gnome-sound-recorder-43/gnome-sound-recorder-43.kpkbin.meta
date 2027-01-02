@@ -1,0 +1,7 @@
+key=c9649c3cc89bc6c071e412534bab44d29153298f40b83816b48383525d180c4d
+sha256=04955e150eb36dd7e3b666d40f9838387a246661d1087ac09698fd6e2477d984
+package=tools/gnome-sound-recorder-43
+arch=x86_64
+parts=1
+file=tools-gnome-sound-recorder-43-c9649c3cc89bc6c0.kpkbin
+release=binpkgs-2
