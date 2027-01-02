@@ -1,0 +1,7 @@
+key=661087891fbacd549055489fb82794a3e1583d69924f3b9f1a30d2e86e13f54b
+sha256=67fdb390301b5d1751229dc94f0e8a6d449c91927a1f7d3c3d315b6c06d48cd7
+package=tools/qt5ct-1.9
+arch=x86_64
+parts=1
+file=tools-qt5ct-1.9-661087891fbacd54.kpkbin
+release=binpkgs-2
