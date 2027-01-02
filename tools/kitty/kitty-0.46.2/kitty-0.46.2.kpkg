@@ -3,6 +3,7 @@ VERSION=0.46.2
 DESCRIPTION="kitty for Kryonux"
 LICENSE="GPL-3.0-only"
 SRC_URI="https://github.com/wh1laye/kpkg-recipes/releases/download/vendor/kitty-0.46.2-vendored.tar.gz -> kitty-0.46.2-vendored.tar.gz"
+SHA256="c12453a86bc91b16dc19a78382dda40a63dcdd59270c25d97e51959015e1b846"
 DEPEND="libs/cairo toolchain/gcc toolchain/pkgconf toolchain/go toolchain/python libs/harfbuzz libs/fontconfig libs/freetype libs/lcms2 libs/libpng libs/libxkbcommon libs/wayland libs/wayland-protocols libs/mesa libs/libX11 libs/libXrandr libs/libXinerama libs/libXcursor libs/libXi system/dbus system/openssl system/zlib libs/xxhash libs/ttf-nerd-fonts-symbols libs/simde"
 RDEPEND="libs/cairo libs/harfbuzz libs/fontconfig libs/freetype libs/lcms2 libs/libpng libs/libxkbcommon libs/wayland libs/wayland-protocols libs/mesa libs/libX11 libs/libXrandr libs/libXinerama libs/libXcursor libs/libXi system/dbus system/openssl system/zlib libs/xxhash libs/ttf-nerd-fonts-symbols system/glibc"
 
