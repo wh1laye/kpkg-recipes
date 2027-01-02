@@ -1,0 +1,7 @@
+key=db6af7aa03727a6979272feeaed219673f61e2e3704ab52cdbede1272512d9d1
+sha256=ac8182816947e55a87a1ec555a06e790725e2e88474d2ef9028a269bb4ecef5a
+package=libs/qt5-base-5.15.19
+arch=x86_64
+parts=1
+file=libs-qt5-base-5.15.19-db6af7aa03727a69.kpkbin
+release=binpkgs-2
