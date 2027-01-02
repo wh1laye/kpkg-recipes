@@ -1,0 +1,7 @@
+key=b3be2d7db302eae576f2389a6136ec236476e8d11eb49de27b7b0b404fd53049
+sha256=3147ddf8153b70977194c898a419f6ffe459fe0bc41ef26167e217d2147a875a
+package=system/udisks2-2.12.1
+arch=x86_64
+parts=1
+file=system-udisks2-2.12.1-b3be2d7db302eae5.kpkbin
+release=binpkgs-2
