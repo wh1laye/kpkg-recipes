@@ -1,0 +1,7 @@
+key=bfb1358a839bba335123add92ac211b991f67aaee637b28133d8ada78396c8f2
+sha256=cdb835d1f18f7f593007064b22e832d64e5b6c3bcaacf21e7fcbb65855948464
+package=libs/pixman-0.46.4
+arch=x86_64
+parts=1
+file=libs-pixman-0.46.4-bfb1358a839bba33.kpkbin
+release=binpkgs-2
