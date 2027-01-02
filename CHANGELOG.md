@@ -4,6 +4,8 @@ All notable changes to the Kryonux recipe tree are recorded here.
 
 ## Unreleased
 
+- Removed `tg-owt` from `vendor.list`, vendoring overwrote its two checksums with one and broke the release
+
 - Fixed the binary builds of libdbusmenu, volume_key, java-openjdk, gstreamer for spice, timeshift, gnome-text-editor, kitty, powertop, pangomm-2.48, easyeffects, gamescope and ayugram-desktop, added mm-common, gsl, zita-convolver and webrtc-audio-processing-2, updated pixman to 0.46.4 and pinned tg-owt to the commit AyuGram expects
 - `bin-build.sh` prints make and linker failures of a failed build
 

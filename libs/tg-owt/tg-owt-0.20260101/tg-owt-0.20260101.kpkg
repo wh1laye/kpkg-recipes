@@ -3,7 +3,7 @@ VERSION=0.20260101
 DESCRIPTION="tg-owt for Kryonux"
 LICENSE="BSD-3-Clause"
 SRC_URI="https://github.com/desktop-app/tg_owt/archive/89df288dd6ba5b2ec95b3c5eaf1e7e0c3a870fc4.tar.gz -> tg-owt-89df288dd6ba5b2ec95b3c5eaf1e7e0c3a870fc4.tar.gz https://github.com/cisco/libsrtp/archive/a566a9cfcd619e8327784aa7cff4a1276dc1e895.tar.gz -> libsrtp-a566a9cfcd619e8327784aa7cff4a1276dc1e895.tar.gz"
-SHA256="a9b1aaa6dea4b49bbe1e93f46f61c949146c7da51284358d1a47349bdacf1e20"
+SHA256="a6bae167e9a3422ada52e88bdde898db489367de4238d8565102b9d16fa86952 e9ea6288246f3cb21954393a19fda09f4dd252147967a30bb8824c2168620c61"
 DEPEND="toolchain/gcc toolchain/pkgconf toolchain/cmake toolchain/ninja toolchain/python libs/abseil-cpp system/openssl libs/opus libs/ffmpeg libs/libjpeg-turbo libs/libvpx libs/openh264 libs/libyuv libs/libX11 libs/libXcomposite libs/libXdamage libs/libXext libs/libXfixes libs/libXrandr libs/libXrender libs/libXtst libs/mesa libs/libdrm system/pipewire libs/alsa-lib libs/pulseaudio libs/glib toolchain/nasm"
 RDEPEND="libs/abseil-cpp system/openssl libs/opus libs/ffmpeg libs/libjpeg-turbo libs/libvpx libs/openh264 libs/libyuv libs/libX11 libs/libXcomposite libs/libXdamage libs/libXext libs/libXfixes libs/libXrandr libs/libXrender libs/libXtst libs/mesa libs/libdrm system/pipewire libs/alsa-lib libs/pulseaudio libs/glib system/glibc"
 
