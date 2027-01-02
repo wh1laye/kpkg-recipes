@@ -1,0 +1,7 @@
+key=4bd06b269cf9930d7899ccb057b41b3d453ad2edd0c33fd76c3842980d0af673
+sha256=33f6645e0b7e03f8af1eae30fd906b9cb65be284bc8aa2279967b6d76fb6194e
+package=libs/libdbusmenu-18.10.20180917
+arch=x86_64
+parts=1
+file=libs-libdbusmenu-18.10.20180917-4bd06b269cf9930d.kpkbin
+release=binpkgs-2
