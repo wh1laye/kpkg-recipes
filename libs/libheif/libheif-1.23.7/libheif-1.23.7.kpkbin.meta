@@ -1,0 +1,7 @@
+key=b475f9163a7abd020f891bb9645cc63fd29ff54535b071a42ff6d30386ca2277
+sha256=fd29596e3513c998b1c7ab2fa4a2c033294a9b080ded03e32bcf755f3beba9f7
+package=libs/libheif-1.23.7
+arch=x86_64
+parts=1
+file=libs-libheif-1.23.7-b475f9163a7abd02.kpkbin
+release=binpkgs-2
